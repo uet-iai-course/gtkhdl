@@ -1,0 +1,341 @@
+
+      <section>
+        <section>
+          <h1><span class="text-light">Phần 3</span><br>Thảo luận</h1>
+          <p class="text-light">19 chủ đề để sinh viên tự xây dựng mô phỏng, thử nghiệm và thảo luận<br>toán học đứng sau mỗi bài toán.</p>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 1 · Xác suất và mô phỏng</span>
+          <h2>Mô phỏng giao thông bằng xác suất</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Tại sao một con đường có thể tắc nghẽn dù không xảy ra tai nạn?</p>
+              <p><span class="lab r">Sinh viên xây dựng</span></p>
+              <ul class="cols2"><li>Mỗi xe có vận tốc và khoảng cách an toàn</li><li>Xác suất giảm tốc</li><li>Xác suất tăng tốc</li><li>Quy tắc chuyển làn</li><li>Mật độ phương tiện ảnh hưởng đến lưu lượng</li></ul>
+              <p><span class="lab m">Toán học</span>Probability Distribution, Markov Chain, Cellular Automata, Monte Carlo Simulation.</p>
+              <p><span class="lab i">Ứng dụng</span>Tối ưu đèn giao thông, dự báo ùn tắc, mô phỏng giao thông đô thị.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/traffic.png" alt="Mô phỏng giao thông bằng xác suất" style="max-height:380px">
+              <figcaption>Mô hình Nagel–Schreckenberg do mã Python của chúng tôi chạy: các vệt đỏ là sóng ùn tắc lan ngược chiều xe chạy.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 2 · Xác suất và mô phỏng</span>
+          <h2>Lan truyền thông tin trên mạng xã hội</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Một bài viết có thể lan truyền đến hàng triệu người như thế nào?</p>
+              <p><span class="lab r">Mô hình hóa</span></p>
+              <ul class="cols2"><li>Mỗi người là một node</li><li>Mỗi quan hệ là một edge</li><li>Mỗi người có xác suất chia sẻ bài viết</li><li>Người đã xem có xác suất tiếp tục chia sẻ</li><li>Một số người có mức độ ảnh hưởng cao hơn</li></ul>
+              <p><span class="lab m">Thuật toán</span>Independent Cascade Model, Linear Threshold Model, Monte Carlo Simulation, Epidemic Models (SIR).</p>
+              <p><span class="lab i">Ứng dụng</span>Viral Marketing, quảng cáo, phát hiện tin giả, phân tích hành vi người dùng.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/cascade.png" alt="Lan truyền thông tin trên mạng xã hội" style="max-height:380px">
+              <figcaption>Mô hình Independent Cascade trên đồ thị ngẫu nhiên; node càng lớn càng có nhiều quan hệ.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 3 · Xác suất và mô phỏng</span>
+          <h2>Phát hiện gian lận bằng Anomaly Detection</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Một giao dịch có bình thường hay không?</p>
+              <p><span class="lab r">Dữ liệu giả lập</span>Số tiền, thời gian, địa điểm, tần suất giao dịch, khoảng cách giữa các giao dịch.</p>
+              <p><span class="lab m">Sinh viên khám phá</span>Gaussian Distribution, Z-score, Bayesian Probability, Multivariate Gaussian, Isolation Forest.</p>
+              <p><span class="lab i">Ứng dụng</span>Phát hiện gian lận ngân hàng, giao dịch bất thường, xâm nhập hệ thống.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/fraud.png" alt="Phát hiện gian lận bằng Anomaly Detection" style="max-height:380px">
+              <figcaption>Dữ liệu giao dịch giả lập; đường nét đứt là ranh giới Mahalanobis, các dấu × đỏ là giao dịch bất thường.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 4 · Xác suất và mô phỏng</span>
+          <h2>Mê cung ngẫu nhiên và tìm đường</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Làm thế nào tạo ra vô số mê cung khác nhau và tìm đường đi ngắn nhất?</p>
+              <p><span class="lab r">Hai phần</span></p>
+              <ul class=""><li>Sinh mê cung ngẫu nhiên bằng Randomized DFS hoặc Randomized Prim</li><li>Tìm đường bằng BFS, Dijkstra, A*</li></ul>
+              <p><span class="lab m">Có thể bổ sung</span>Monte Carlo Tree Search, Randomized Backtracking.</p>
+              <p><span class="lab i">Ứng dụng</span>Game AI, robot navigation, lập kế hoạch đường đi.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/maze.png" alt="Mê cung ngẫu nhiên và tìm đường" style="max-height:380px">
+              <figcaption>Mê cung do Randomized DFS sinh ra; đường đỏ là lối đi ngắn nhất tìm bằng BFS.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 5 · Xác suất và mô phỏng</span>
+          <h2>Hệ thống đề xuất bằng Multi-Armed Bandit</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Một website có 5 quảng cáo, làm sao biết quảng cáo nào hiệu quả nhất mà không cần thử toàn bộ?</p>
+              <p><span class="lab r">Mỗi quảng cáo là một máy đánh bạc</span></p>
+              <ul class=""><li>Mỗi lần hiển thị có xác suất người dùng click</li><li>Thuật toán quan sát kết quả</li><li>Tự điều chỉnh lựa chọn quảng cáo</li></ul>
+              <p><span class="lab m">Sinh viên so sánh</span>Epsilon-Greedy, UCB, Thompson Sampling.</p>
+              <p><span class="lab i">Ứng dụng</span>A/B Testing, quảng cáo trực tuyến, recommendation system, tối ưu trải nghiệm người dùng.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/bandit.png" alt="Hệ thống đề xuất bằng Multi-Armed Bandit" style="max-height:380px">
+              <figcaption>Mô phỏng 5 quảng cáo có tỉ lệ click khác nhau; đường càng thấp càng ít "tiếc nuối".</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 6 · Xác suất và mô phỏng</span>
+          <h2>Ước lượng số Pi bằng Monte Carlo</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Bài dễ triển khai nhưng rất tốt để mở đầu: phát sinh hàng triệu điểm ngẫu nhiên trong hình vuông chứa đường tròn đơn vị.</p>
+              <div class="formula">\(\pi\approx 4\,\dfrac{N_{\text{inside}}}{N_{\text{total}}}\)</div>
+              <p><span class="lab m">Sinh viên nghiên cứu</span>Luật số lớn, hội tụ xác suất, sai số ước lượng, Confidence Interval, Importance Sampling.</p>
+              <p><span class="lab i">Ứng dụng</span>Mô phỏng tài chính, vật lý, rendering, tích phân số.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/pi.png" alt="Ước lượng số Pi bằng Monte Carlo" style="max-height:380px">
+              <figcaption>3000 điểm ngẫu nhiên trong hình vuông đơn vị; điểm xanh nằm trong đường tròn.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 7 · Xác suất và mô phỏng</span>
+          <h2>Mô phỏng hàng đợi và tối ưu quầy phục vụ</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Một siêu thị có 3 quầy thanh toán. Nên phân khách vào từng quầy hay dùng một hàng đợi chung?</p>
+              <p><span class="lab r">Sinh viên tự mô phỏng</span></p>
+              <ul class=""><li>Khách đến theo phân phối Poisson</li><li>Thời gian phục vụ theo phân phối Exponential</li><li>Số quầy phục vụ thay đổi</li><li>Khách có thể bỏ hàng nếu chờ quá lâu</li></ul>
+              <p><span class="lab m">Toán học</span>Poisson Process, Exponential Distribution, Markov Chain, Queueing Theory (M/M/1, M/M/c).</p>
+              <p><span class="lab i">Ứng dụng</span>Bệnh viện, ngân hàng, tổng đài, máy chủ web, hệ thống xử lý request.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/queue.png" alt="Mô phỏng hàng đợi và tối ưu quầy phục vụ" style="max-height:380px">
+              <figcaption>So sánh lý thuyết: 3 hàng riêng (3 × M/M/1) với 1 hàng chung (M/M/3) khi quầy ngày càng bận.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 8 · Xác suất và mô phỏng</span>
+          <h2>Tạo mật khẩu và kiểm tra độ an toàn</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Hai mật khẩu có cùng độ dài nhưng tại sao độ an toàn khác nhau?</p>
+              <p><span class="lab r">Sinh viên tìm hiểu</span></p>
+              <ul class="cols2"><li>Xác suất đoán trúng mật khẩu</li><li>Entropy của Shannon</li><li>Phân phối xác suất của ký tự</li><li>Brute-force search</li><li>Birthday Paradox</li></ul>
+              <p><span class="lab m">Có thể làm</span>Công cụ tính entropy và mô phỏng thời gian dò mật khẩu.</p>
+              <p><span class="lab i">Ứng dụng</span>Cybersecurity, xác thực, bảo mật dữ liệu.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/password.png" alt="Tạo mật khẩu và kiểm tra độ an toàn" style="max-height:380px">
+              <figcaption>Entropy lý thuyết của mật khẩu chọn ngẫu nhiên đều; mật khẩu do người đặt thường thấp hơn nhiều.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 9 · Xác suất và mô phỏng</span>
+          <h2>Bản đồ nhiệt và vị trí người dùng</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Từ vài nghìn vị trí check-in, làm sao biết khu vực nào đông người nhất?</p>
+              <p><span class="lab r">Sinh viên</span></p>
+              <ul class="cols2"><li>Sinh dữ liệu vị trí</li><li>Tạo histogram 2D</li><li>Dùng Kernel Density Estimation</li><li>Thử Gaussian Kernel</li><li>So sánh bandwidth</li><li>Phát hiện các vùng tập trung</li></ul>
+              <p><span class="lab i">Ứng dụng</span>Phân tích vị trí khách hàng, quy hoạch đô thị, tối ưu vị trí cửa hàng, phân tích mật độ dân cư.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/heatmap.png" alt="Bản đồ nhiệt và vị trí người dùng" style="max-height:380px">
+              <figcaption>Từ các điểm check-in rời rạc (trái) đến bản đồ mật độ liên tục bằng KDE (phải).</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 10 · Đại số tuyến tính và đồ thị</span>
+          <h2>Xây dựng Google PageRank từ đầu</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Có 1.000 trang web, làm thế nào xác định trang nào quan trọng nhất?</p>
+              <p><span class="lab m">Cần khám phá</span>Directed Graph, Transition Probability Matrix, Markov Chain, Eigenvector, Power Iteration, Damping Factor.</p>
+              <div class="formula">\(\mathbf{r}=dP^{T}\mathbf{r}+\dfrac{1-d}{N}\mathbf{1}\)</div>
+              <p><span class="lab r">Thử nghiệm</span>Thay đổi cấu trúc mạng và damping factor, thêm các trang có nhiều liên kết, quan sát thứ hạng thay đổi.</p>
+              <p><span class="lab i">Ứng dụng</span>Search Engine, xếp hạng tài liệu, đánh giá độ quan trọng của node trong mạng.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/pagerank.png" alt="Xây dựng Google PageRank từ đầu" style="max-height:380px">
+              <figcaption>Đồ thị 10 trang; kích thước và màu node tỉ lệ với PageRank tính bằng Power Iteration (d = 0,85).</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 11 · Đại số tuyến tính và đồ thị</span>
+          <h2>Tìm ảnh tương tự bằng Vector Space</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Người dùng tải ảnh chiếc giày lên, hệ thống tìm những chiếc giày tương tự trong kho sản phẩm (không cần Deep Learning).</p>
+              <p><span class="lab r">Các bước</span></p>
+              <ul class="cols2"><li>Biểu diễn mỗi ảnh bằng vectơ đặc trưng màu sắc</li><li>Chuẩn hóa vectơ</li><li>Tính khoảng cách giữa các vectơ</li><li>Tìm Top-K ảnh gần nhất</li></ul>
+              <p><span class="lab m">Khái niệm</span>Vector Representation, Euclidean Distance, Cosine Similarity, Dot Product, Nearest Neighbor, Matrix Operations.</p>
+              <p><span class="lab t">Nâng cấp</span>Dùng PCA hoặc embedding từ một mô hình pretrained.</p>
+              <p><span class="lab i">Ứng dụng</span>E-commerce, tìm kiếm hình ảnh, recommendation, tìm kiếm tài liệu.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/imgsim.png" alt="Tìm ảnh tương tự bằng Vector Space" style="max-height:380px">
+              <figcaption>Mỗi ảnh là một điểm trong không gian đặc trưng; các ảnh gần ảnh truy vấn nhất được chọn ra.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 12 · Đại số tuyến tính và đồ thị</span>
+          <h2>Hệ gợi ý bằng Matrix Factorization</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Netflix làm thế nào đề xuất phim khi chưa biết người dùng thích phim nào?</p>
+              <div class="formula">\(R\in\mathbb{R}^{m\times n},\qquad R\approx UV^{T}\)</div>
+              <p><span class="lab ">Ký hiệu</span>\(m\) là số người dùng, \(n\) là số sản phẩm, \(R_{ij}\) là đánh giá của người dùng \(i\) cho sản phẩm \(j\).</p>
+              <p><span class="lab m">Sinh viên tìm hiểu</span>Matrix Factorization, Low-rank Approximation, Gradient Descent, Mean Squared Error, Regularization; sau đó dự đoán các ô còn trống và đề xuất sản phẩm.</p>
+              <p><span class="lab i">Ứng dụng</span>Netflix, Spotify, Shopee, TikTok, thương mại điện tử.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/matfac.png" alt="Hệ gợi ý bằng Matrix Factorization" style="max-height:380px">
+              <figcaption>Giấu 60% đánh giá, phân rã hạng 2 bằng Gradient Descent rồi dự đoán các ô còn trống.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 13 · Đại số tuyến tính và đồ thị</span>
+          <h2>Phát hiện cộng đồng bằng Eigenvectors</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Một mạng xã hội có hàng nghìn người, làm sao tìm ra những nhóm người thường xuyên tương tác với nhau?</p>
+              <p><span class="lab m">Sinh viên nghiên cứu</span>Adjacency Matrix, Degree Matrix, Graph Laplacian, Eigenvalues, Eigenvectors, Spectral Clustering.</p>
+              <div class="formula">\(L=D-A\)</div>
+              <p><span class="lab r">Cách làm</span>Dùng các eigenvectors ứng với những eigenvalues nhỏ nhất để biểu diễn các node, rồi thực hiện clustering.</p>
+              <p><span class="lab i">Ứng dụng</span>Social Network Analysis, phát hiện nhóm khách hàng, phát hiện cộng đồng, phân tích mạng lưới tội phạm.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/spectral.png" alt="Phát hiện cộng đồng bằng Eigenvectors" style="max-height:380px">
+              <figcaption>Ba nhóm sinh ngẫu nhiên; vectơ riêng của Laplacian tách các node thành ba cụm rõ rệt.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 14 · Vectơ, xác suất và xếp hạng</span>
+          <h2>Đàn chim: chuyển động tự nhiên</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Làm thế nào mô phỏng hàng nghìn con chim bay thành đàn mà không cần điều khiển từng con?</p>
+              <p><span class="lab r">Mỗi đối tượng có vectơ vị trí và vận tốc; ba quy tắc</span></p>
+              <ul class=""><li>Separation: tránh va chạm</li><li>Alignment: điều chỉnh hướng theo hàng xóm</li><li>Cohesion: di chuyển về trung tâm nhóm</li></ul>
+              <p><span class="lab m">Toán học</span>Vector Algebra, Probability, Random Walk, Spatial Neighborhood, Vector Normalization; thêm nhiễu ngẫu nhiên để chuyển động tự nhiên hơn.</p>
+              <p><span class="lab i">Ứng dụng</span>Game, phim hoạt hình, mô phỏng đám đông, robotics.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/boids.png" alt="Đàn chim: chuyển động tự nhiên" style="max-height:380px">
+              <figcaption>Mô phỏng 140 đối tượng theo ba quy tắc Separation, Alignment, Cohesion cộng nhiễu ngẫu nhiên.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 15 · Vectơ, xác suất và xếp hạng</span>
+          <h2>Tìm kiếm và xếp hạng sản phẩm</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Khi tìm kiếm từ khóa "giày thể thao", làm sao xếp hạng 100.000 sản phẩm?</p>
+              <p><span class="lab r">Sinh viên tự xây dựng</span></p>
+              <ul class=""><li>Biểu diễn sản phẩm và truy vấn bằng vectơ</li><li>Tính Cosine Similarity</li><li>Kết hợp độ tương đồng, độ phổ biến và xác suất click</li><li>Xếp hạng Top-K</li></ul>
+              <p><span class="lab m">Mở rộng</span>TF-IDF, BM25, Vector Search, Learning to Rank, Bayesian Ranking.</p>
+              <p><span class="lab i">Ứng dụng</span>Shopee, Amazon, Google Search, hệ thống tìm kiếm nội bộ.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/ranking.png" alt="Tìm kiếm và xếp hạng sản phẩm" style="max-height:380px">
+              <figcaption>Điểm xếp hạng là tổ hợp có trọng số của độ tương đồng, độ phổ biến và xác suất click (số liệu minh họa).</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 16 · Vectơ, xác suất và xếp hạng</span>
+          <h2>Phát hiện tin giả bằng Bayesian Network</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Một tin tức có khả năng là giả hay thật dựa trên nguồn tin, nội dung, số lượng người chia sẻ và lịch sử của tác giả?</p>
+              <p><span class="lab r">Mô hình xác suất</span></p>
+              <ul class=""><li>Nguồn tin đáng tin cậy hay không</li><li>Tác giả có lịch sử đăng tin sai hay không</li><li>Có bao nhiêu người chia sẻ</li><li>Nội dung có chứa các dấu hiệu đáng ngờ</li></ul>
+              <p><span class="lab m">Sinh viên tìm hiểu</span>Conditional Probability, Bayes' Theorem, Bayesian Network, Naive Bayes, Probabilistic Graphical Models.</p>
+              <p><span class="lab i">Ứng dụng</span>Kiểm duyệt nội dung, phát hiện spam, phân tích rủi ro.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/bayes.png" alt="Phát hiện tin giả bằng Bayesian Network" style="max-height:380px">
+              <figcaption>Sơ đồ minh họa: bốn yếu tố quan sát được cùng tác động lên xác suất một tin là giả.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 17 · Phân cụm và độ tương đồng</span>
+          <h2>Tối ưu vị trí đặt kho hàng</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Có vài trăm khách hàng rải trên bản đồ, nên đặt 3 kho ở đâu để tổng quãng đường giao hàng nhỏ nhất?</p>
+              <p><span class="lab m">Toán học</span>K-means, Geometry, Optimization.</p>
+              <p><span class="lab r">Cách làm</span>Sinh vị trí khách hàng giả lập, chạy K-means, rồi so sánh với các vị trí kho chọn bằng tay.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/warehouse.png" alt="Tối ưu vị trí đặt kho hàng" style="max-height:380px">
+              <figcaption>K-means đặt 3 kho (ngôi sao đỏ) sao cho khoảng cách từ khách hàng đến kho gần nhất nhỏ.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 18 · Phân cụm và độ tương đồng</span>
+          <h2>Phân cụm khách hàng</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Từ lịch sử mua hàng, làm sao chia khách hàng thành vài nhóm có hành vi giống nhau?</p>
+              <p><span class="lab m">Toán học</span>K-means, Euclidean Distance.</p>
+              <p><span class="lab r">Cách làm</span>Chuẩn hóa các đặc trưng (tần suất mua, chi tiêu), chạy K-means rồi đặt tên và mô tả từng nhóm.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/customers.png" alt="Phân cụm khách hàng" style="max-height:380px">
+              <figcaption>K-means chia khách hàng theo tần suất mua và mức chi tiêu; dấu X đỏ là tâm cụm.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 19 · Phân cụm và độ tương đồng</span>
+          <h2>Phát hiện đạo văn</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Làm sao tìm hai văn bản giống nhau trong hàng triệu văn bản mà không phải so sánh từng cặp?</p>
+              <p><span class="lab m">Toán học</span>TF-IDF, Cosine Similarity, MinHash.</p>
+              <p><span class="lab r">Cách làm</span>Cắt văn bản thành các cụm từ (shingle), tính độ tương đồng Jaccard, rồi dùng MinHash để rút gọn.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/plagiarism.png" alt="Phát hiện đạo văn" style="max-height:380px">
+              <figcaption>Độ tương đồng Jaccard giữa các cụm 3 từ: văn bản A và B gần như trùng, E chép một phần của A.</figcaption>
+            </figure>
+          </div>
+        </section>
+      </section>

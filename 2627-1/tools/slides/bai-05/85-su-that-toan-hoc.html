@@ -1,0 +1,316 @@
+
+      <section>
+        <section>
+          <h1><span class="text-light">Phần 2</span><br>Các sự thật toán học thú vị</h1>
+          <p class="text-light">Mười hai câu chuyện ngắn: mỗi câu chuyện có một cú twist,<br>một kết quả và một tầm ảnh hưởng vượt ra ngoài toán học.</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 1 · Thuật toán</span>
+          <h2>Nhân nhanh nhờ "ăn gian" một phép nhân</h2>
+          <div class="fact-body">
+            <div class="fact-text">
+              <p><span class="lab">Câu chuyện</span>Năm 1960, Kolmogorov, một trong những nhà toán học lớn nhất thế kỷ XX, tuyên bố tại một hội thảo ở Đại học Tổng hợp Moskva rằng nhân hai số \(n\) chữ số cần ít nhất cỡ \(n^2\) phép tính. Cách nhân dọc ta học ở trường được cho là tối ưu.</p>
+              <p><span class="lab t">Cú twist</span>Chưa đầy một tuần sau, Anatoly Karatsuba, sinh viên 23 tuổi, bác bỏ giả thuyết đó. Viết \(x=aB^m+b\) và \(y=cB^m+d\) thì chỉ cần ba phép nhân \(ac\), \(bd\), \((a+b)(c+d)\) thay vì bốn, đổi lại bằng vài phép cộng, trừ:</p>
+              <div class="formula">\(xy=ac\,B^{2m}+\big[(a+b)(c+d)-ac-bd\big]B^{m}+bd\)</div>
+              <p><span class="lab r">Kết quả</span>Áp dụng đệ quy, độ phức tạp giảm còn \(O(n^{\log_2 3})\approx O(n^{1{,}585})\).</p>
+              <p><span class="lab i">Ảnh hưởng</span>Đây là thuật toán "chia để trị" đầu tiên cho số học, mở đường cho Toom–Cook và các thuật toán nhân dùng FFT. Python vẫn dùng Karatsuba khi nhân hai số nguyên rất lớn.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="{{i:karatsuba}}" alt="Anatoly Karatsuba">
+              <figcaption>{{cap:karatsuba|Anatoly Karatsuba}}</figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: Wikipedia, Karatsuba algorithm.</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 2 · Xác suất và thống kê</span>
+          <h2>Luật Benford: chữ số đầu không đều</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Phân phối logarit của chữ số đầu \(d\):</p>
+              <div class="formula">\(P(d)=\log_{10}\!\left(1+\dfrac{1}{d}\right)\)</div>
+              <p><span class="lab">Câu chuyện</span>Năm 1881, Simon Newcomb thấy các trang đầu của cuốn bảng logarit nhàu nát hơn hẳn các trang cuối. Năm 1938, Frank Benford kiểm tra hơn 20 nghìn số (diện tích sông, dân số, hằng số vật lý...) và thấy cùng quy luật: chữ số 1 mở đầu khoảng 30,1% số, chữ số 9 chỉ khoảng 4,6%.</p>
+              <p><span class="lab t">Cú twist</span>Ta tưởng chín chữ số đầu có cơ hội như nhau (khoảng 11,1% mỗi chữ số), nhưng dữ liệu trải trên nhiều bậc độ lớn lại không như vậy. Dãy \(2^n\) cũng tuân theo luật này, như kết quả chạy thử bên cạnh.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Kiểm toán viên và cơ quan thuế dùng luật này để phát hiện số liệu bịa: người làm giả thường chọn các chữ số đầu gần như đều nhau. Đó chỉ là dấu hiệu cần kiểm tra thêm, không phải bằng chứng gian lận.</p>
+            </div>
+            <div>
+              <figure class="fact-fig">
+                <img src="{{i:benford}}" alt="Biểu đồ phân phối Benford của chữ số đầu" style="max-height:170px">
+                <figcaption>{{cap:benford|Phân phối Benford của chữ số đầu}}</figcaption>
+              </figure>
+              {{out:b5_benford|cls=sm}}
+            </div>
+          </div>
+          <p class="source">Nguồn: Wikipedia, Benford's law.</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 3 · Xác suất</span>
+          <h2>Nghịch lý ngày sinh: 23 người là đủ</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Xác suất có ít nhất hai người trùng ngày sinh trong \(n\) người:</p>
+              <div class="formula">\(P=1-\dfrac{365\cdot 364\cdots(365-n+1)}{365^n}\)</div>
+              <p><span class="lab">Câu chuyện</span>Trong một lớp 23 người, khả năng có hai người cùng ngày sinh là bao nhiêu? Trực giác nói rất thấp: năm có 365 ngày, nên phải cỡ một nửa, tức khoảng 183 người mới đủ.</p>
+              <p><span class="lab t">Cú twist</span>Với chỉ 23 người, xác suất đã vượt 50%; với 70 người là 99,9%. Lý do: ta không so mỗi người với ngày sinh của riêng mình mà so mọi cặp. Hai mươi ba người tạo ra \(\binom{23}{2}=253\) cặp.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Đây là "tấn công ngày sinh" trong mật mã: hàm băm \(n\) bit bị tìm ra va chạm sau cỡ \(2^{n/2}\) lần thử thay vì \(2^n\), nên hàm băm phải dài gấp đôi mức ta tưởng. Nó cũng giải thích vì sao bảng băm va chạm sớm.</p>
+            </div>
+            <div>
+              <figure class="fact-fig">
+                <img src="{{i:birthday}}" alt="Đồ thị xác suất trùng ngày sinh theo số người" style="max-height:175px">
+                <figcaption>{{cap:birthday|Xác suất trùng ngày sinh theo số người}}</figcaption>
+              </figure>
+              {{out:b5_birthday|cls=sm}}
+            </div>
+          </div>
+          <p class="source">Nguồn: Wikipedia, Birthday problem.</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 4 · Thống kê</span>
+          <h2>Nghịch lý Simpson: gộp nhóm đảo kết luận</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Có thể xảy ra đồng thời:</p>
+              <div class="formula">\(\dfrac{a_1}{b_1}>\dfrac{c_1}{d_1},\ \ \dfrac{a_2}{b_2}>\dfrac{c_2}{d_2}\ \ \text{nhưng}\ \ \dfrac{a_1+a_2}{b_1+b_2}<\dfrac{c_1+c_2}{d_1+d_2}\)</div>
+              <p><span class="lab">Câu chuyện</span>Một nghiên cứu năm 1986 so sánh hai cách chữa sỏi thận. Gộp chung, cách B thành công 83%, cao hơn cách A (78%). Vậy B tốt hơn?</p>
+              <p><span class="lab t">Cú twist</span>Tách theo kích thước sỏi thì A tốt hơn ở cả hai nhóm: 93% so với 87% (sỏi nhỏ) và 73% so với 69% (sỏi lớn). Lý do: cách A được dùng cho nhiều ca sỏi lớn, vốn khó chữa hơn (263 trên 350 ca), còn cách B chủ yếu cho sỏi nhỏ. Kích thước sỏi là biến gây nhiễu.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Với khoa học dữ liệu: gộp dữ liệu có thể đảo ngược kết luận, nên cần phân tầng và suy luận nhân quả thay vì chỉ nhìn trung bình chung.</p>
+            </div>
+            <div>
+              <figure class="fact-fig">
+                <img src="{{i:simpson}}" alt="Hai nhóm có xu hướng tăng nhưng gộp lại có xu hướng giảm" style="max-height:175px">
+                <figcaption>{{cap:simpson|Mỗi nhóm có xu hướng tăng, nhưng gộp lại xu hướng giảm}}</figcaption>
+              </figure>
+              {{out:b5_simpson|cls=sm}}
+            </div>
+          </div>
+          <p class="source">Nguồn: Wikipedia, Simpson's paradox (dữ liệu của Charig và cs., 1986). Tên gọi theo Edward Simpson (1951); Pearson và Yule đã mô tả hiện tượng này từ trước.</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 5 · Thiên kiến chọn mẫu</span>
+          <h2>Thiên kiến kẻ sống sót: lỗ đạn nào thiếu?</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Ta chỉ quan sát được \(P(\text{vùng bị trúng}\mid\text{máy bay về được})\), chứ không phải \(P(\text{vùng bị trúng})\).</p>
+              <p><span class="lab">Câu chuyện</span>Trong Thế chiến II, quân đội Mỹ kiểm tra các máy bay ném bom trở về, thấy lỗ đạn tập trung ở cánh và thân, và định gia cố giáp ở đó.</p>
+              <p><span class="lab t">Cú twist</span>Nhà thống kê Abraham Wald chỉ ra họ nhìn nhầm: máy bay bị trúng ở động cơ hay buồng lái đã không bao giờ quay về. Chỗ không có lỗ đạn trên máy bay trở về mới là chỗ cần thêm giáp. Mô phỏng bên cạnh (giả định minh họa của chúng tôi): động cơ chiếm 20% phát trúng nhưng chỉ 14% số lỗ đạn trên máy bay về được.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Cùng lỗi này xuất hiện khi chỉ nghiên cứu các startup thành công, các quỹ đầu tư còn tồn tại (quỹ đã đóng cửa biến mất khỏi dữ liệu), hay chỉ khảo sát người chịu trả lời: dữ liệu bị thiếu không ngẫu nhiên.</p>
+            </div>
+            <div>
+              <figure class="fact-fig">
+                <img src="{{i:survivor}}" alt="Sơ đồ máy bay với các chấm đỏ là lỗ đạn" style="max-height:175px">
+                <figcaption>{{cap:survivor|Lỗ đạn giả định trên máy bay ném bom trở về}}</figcaption>
+              </figure>
+              {{out:b5_survivor|cls=sm}}
+            </div>
+          </div>
+          <p class="source">Nguồn: Wikipedia, Survivorship bias.</p>
+        </section>
+        <section class="fact">
+          <span class="fact-no">Sự thật 6 · Lý thuyết số và máy tính lượng tử</span>
+          <h2>Shor: phá RSA trước khi có máy lượng tử</h2>
+          <div class="fact-body wide-fig">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Lý thuyết số (phân tích thừa số, tìm chu kỳ của \(a^x \bmod N\)) và biến đổi Fourier lượng tử.</p>
+              <p><span class="lab">Câu chuyện</span>Mật mã RSA bảo vệ giao dịch ngân hàng và trang web https. An toàn của nó dựa vào giả định: tách số \(N=p\cdot q\) rất lớn thành hai thừa số nguyên tố là việc máy tính thường không làm nổi trong thời gian thực tế.</p>
+              <p><span class="lab t">Cú twist</span>Năm 1994, Peter Shor viết thuật toán cho máy tính lượng tử, tách \(N\) trong thời gian đa thức. Ông làm vậy khi máy tính lượng tử còn chưa tồn tại. Ý tưởng: đưa bài toán về tìm chu kỳ của \(a^x \bmod N\), việc mà biến đổi Fourier lượng tử làm rất nhanh.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Năm 2001, máy lượng tử 7 qubit của IBM mới tách được \(15=3\times5\). Máy đủ lớn để phá khóa RSA thật vẫn chưa có, nhưng năm 2024 NIST đã công bố các chuẩn mật mã hậu lượng tử để chuẩn bị trước.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="{{i:ibm-quantum}}" alt="Máy tính lượng tử IBM Quantum System One" style="max-height:390px">
+              <figcaption>{{cap:ibm-quantum|Máy tính lượng tử IBM Quantum System One}}</figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: Wikipedia, Shor's algorithm; NIST, Post-Quantum Cryptography.</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 7 · Số nguyên tố</span>
+          <h2>Số nguyên tố lớn nhất thường là \(2^p-1\)</h2>
+          <div class="fact-body">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Số Mersenne \(M_p=2^p-1\). Trong hệ nhị phân, mọi chữ số đều là 1:</p>
+              <div class="formula">\(2^3-1=7=111_2,\qquad 2^5-1=31=11111_2\)</div>
+              <p><span class="lab">Câu chuyện</span>Tháng 10/2024, Luke Durant (dự án GIMPS) dùng mạng GPU đám mây tìm ra số nguyên tố lớn nhất từng biết, \(2^{136279841}-1\), dài 41.024.320 chữ số. Viết nhị phân, đó là hơn 136 triệu chữ số 1 liên tiếp.</p>
+              <p><span class="lab t">Cú twist</span>Không phải vì số Mersenne dễ là số nguyên tố, mà vì chúng dễ kiểm tra. Phép thử Lucas–Lehmer chỉ cần lặp \(s_{k+1}=s_k^2-2 \bmod M_p\) bắt đầu từ \(s_0=4\); \(M_p\) là số nguyên tố khi và chỉ khi \(s_{p-2}\equiv 0\). Phép nhân số khổng lồ được tăng tốc bằng FFT.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Mỗi số Mersenne nguyên tố cho một số hoàn hảo \(2^{p-1}(2^p-1)\).</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="{{i:mersenne}}" alt="Marin Mersenne" style="max-height:340px">
+              <figcaption>{{cap:mersenne|Marin Mersenne (1588–1648), người nghiên cứu các số dạng \(2^p-1\)}}</figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: GIMPS, thông cáo 21/10/2024 (mersenne.org).</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 8 · Lý thuyết số và mật mã</span>
+          <h2>Miller–Rabin: xác suất hay tất định?</h2>
+          <div class="fact-body">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Hợp số \(n\) luôn có "nhân chứng" \(a\). Giả thuyết Riemann mở rộng (GRH) bảo đảm nhân chứng nhỏ nhất thỏa:</p>
+              <div class="formula">\(a\le 2(\ln n)^2\)</div>
+              <p><span class="lab">Câu chuyện</span>Sinh khóa RSA cần số nguyên tố hàng trăm chữ số. Phép thử Miller–Rabin (Rabin, 1980) chọn \(a\) ngẫu nhiên: với hợp số, mỗi lần thử bị lừa không quá \(1/4\), nên sau \(k\) lần sai số chỉ còn \(4^{-k}\).</p>
+              <p><span class="lab t">Cú twist</span>Bản gốc của Gary Miller (1976) vốn là thuật toán tất định: thử mọi \(a\) từ 2 đến \(2(\ln n)^2\). Nó đúng nếu GRH đúng. Rabin đổi "giả thuyết chưa chứng minh" lấy "may rủi có kiểm soát". Nếu GRH được chứng minh, thuật toán xác suất này trở thành tất định, chạy trong thời gian đa thức.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Với \(n<2^{64}\), chỉ cần thử 12 cơ số cố định (2, 3, 5, ..., 37) là đã tất định mà không cần Riemann. Thuật toán AKS (2002) cũng tất định mà không cần giả thuyết nào, nhưng chậm hơn nhiều.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="{{i:riemann}}" alt="Chân dung Bernhard Riemann" style="max-height:340px">
+              <figcaption>{{cap:riemann|Bernhard Riemann (1826–1866), người đặt ra giả thuyết mang tên ông}}</figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: Wikipedia, Miller–Rabin primality test; G. Miller (1976), "Riemann's Hypothesis and Tests for Primality".</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 8 · Mã Python</span>
+          <h2>Phép thử Miller chạy thử bằng Python</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div>
+              {{code:b5_millerrabin|1-21|cls=xs}}
+            </div>
+            <div class="fact-text">
+              <p><span class="lab r">Kết quả</span>Chạy phép thử Miller (thử \(a\le 2(\ln n)^2\)) và so với chia thử:</p>
+              {{out:b5_millerrabin|cls=sm}}
+              <p>Nhân chứng nhỏ nhất chỉ là 3, cách xa cận lý thuyết. Số 561 vượt qua phép thử Fermat cơ số 2 nhưng bị Miller–Rabin vạch mặt.</p>
+              <p style="color:#555">Kiểm tra này chỉ cho thấy phép thử đúng với \(n<30000\), không chứng minh GRH.</p>
+            </div>
+          </div>
+        </section>
+        <section class="fact">
+          <span class="fact-no">Sự thật 9 · Độ phức tạp tính toán</span>
+          <h2>P và NP: bài toán một triệu đô la</h2>
+          <div class="fact-body wide-fig">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Lý thuyết độ phức tạp tính toán.</p>
+              <p><span class="lab">Câu chuyện</span>Điền một ô Sudoku lớn rất khó, nhưng kiểm tra một lời giải thì chỉ mất vài giây. Nếu một bài toán có lời giải kiểm tra nhanh (lớp NP), liệu nó có luôn giải được nhanh (lớp P)? Đây là một trong bảy Bài toán Thiên niên kỷ của Viện Toán Clay (năm 2000), mỗi bài có giải thưởng 1 triệu đô la Mỹ.</p>
+              <p><span class="lab t">Cú twist</span>Hầu hết nhà khoa học tin rằng \(P\neq NP\), nhưng sau hơn nửa thế kỷ vẫn chưa ai chứng minh được.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Nếu \(P=NP\): mật mã khóa công khai sụp đổ, đồng thời việc thiết kế thuốc, lập lịch vận chuyển và chứng minh định lý đều có thể được tự động hóa. Với khoa học dữ liệu, nhiều bài toán quen thuộc (người bán hàng rong, chọn tập đặc trưng) thuộc lớp NP-khó, nên ta thường dùng thuật toán xấp xỉ và heuristic.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="{{i:p-np}}" alt="Biểu đồ Euler của P, NP, NP-đầy đủ và NP-khó">
+              <figcaption>{{cap:p-np|Biểu đồ Euler của P, NP, NP-đầy đủ và NP-khó (nếu \(P\neq NP\))}}</figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: Clay Mathematics Institute, P vs NP Problem.</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 10 · Mô phỏng ngẫu nhiên</span>
+          <h2>Ngọn lửa trong Doom chỉ là một mảng số</h2>
+          <div class="fact-body wide-fig">
+            <div class="fact-text">
+              <p><span class="lab">Câu chuyện</span>Bản Doom cho PlayStation còn dư vài chu kỳ CPU, nên nhóm làm game thêm hiệu ứng lửa chuyển động. Không có vật lý nhiệt nào cả: màn hình là một mảng số từ 0 đến 36, mỗi số là một màu (trắng, vàng, cam, đỏ, đen).</p>
+              <p><span class="lab t">Cú twist</span>Hàng dưới cùng luôn là 36 (nóng nhất). Mỗi điểm truyền nhiệt cho điểm phía trên, lệch trái hay phải ngẫu nhiên và nguội đi 0 hoặc 1 mức. Chỉ một quy tắc cục bộ ấy là đủ để lửa bốc lên, lắc lư và tắt dần.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Đây là hiệu ứng demoscene kinh điển, ví dụ cho việc các quy tắc đơn giản, ngẫu nhiên, sinh ra hình dạng phức tạp.</p>
+            </div>
+            <figure class="fact-fig pix">
+              <img src="img/bai05/doomfire.png" alt="Ngọn lửa mô phỏng bằng quy tắc truyền nhiệt ngẫu nhiên">
+              <figcaption>Ảnh do chính đoạn mã bên cạnh sinh ra sau 70 bước.</figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: Fabien Sanglard, "How DOOM fire was done" (2018).</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 10 · Mã Python</span>
+          <h2>Cả ngọn lửa nằm trong 11 dòng mã</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)">
+            <div>
+              {{code:b5_doomfire|4-14|cls=xs}}
+            </div>
+            <div class="fact-text">
+              <p><span class="lab m">Quy tắc</span>Với mỗi điểm \((x,y)\) và số ngẫu nhiên \(r\in\{0,1,2,3\}\):</p>
+              <div class="formula">\(\begin{aligned}\text{ô mới}&=(x-r+1,\;y-1)\\ \text{nhiệt mới}&=\text{nhiệt}-(r \bmod 2)\end{aligned}\)</div>
+              <p>Nhiệt đi lên một hàng, lệch ngang tối đa một ô, và nguội đi 0 hoặc 1 mức. Hàng đáy giữ nguyên ở mức 36 nên lửa không bao giờ tắt.</p>
+              <p><span class="lab r">Kết quả</span>Sau 70 bước, nhiệt độ ở cột giữa giảm dần từ đáy lên đỉnh, đúng như ngọn lửa thật:</p>
+              {{out:b5_doomfire|cls=sm wrap}}
+            </div>
+          </div>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 11 · Xấp xỉ số học</span>
+          <h2>Căn bậc hai nghịch đảo nhanh của Quake III</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Đồ họa 3D cần \(1/\sqrt{x}\) để chuẩn hóa hàng triệu vectơ mỗi khung hình. Các bit của số thực dấu phẩy động xấp xỉ \(\log_2 x\), mà \(\log_2\frac{1}{\sqrt x}=-\tfrac12\log_2 x\). Nên chỉ cần dịch bit sang phải một vị trí rồi lấy hằng số trừ đi.</p>
+              <p><span class="lab">Câu chuyện</span>Mã nguồn <em>Quake III Arena</em>, công bố năm 2005, chứa một hàm với con số kỳ lạ <code>0x5F3759DF</code> và dòng chú thích "what the fuck?".</p>
+              <p><span class="lab t">Cú twist</span>Hàm không chia, không khai căn; chỉ dùng phép dịch bit, phép trừ và một bước lặp Newton. Mã thường bị gán cho John Carmack, nhưng tác giả gốc đến nay vẫn chưa rõ.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Giúp game thời đó chạy mượt hơn. Ngày nay phần cứng đã có lệnh căn nghịch đảo riêng nên thủ thuật chủ yếu còn giá trị lịch sử và giáo dục.</p>
+            </div>
+            <div class="fact-text">
+              <pre class="demo-code xs"><code class="language-c" data-trim>
+float Q_rsqrt( float number )
+{
+    long i;
+    float x2, y;
+    const float threehalfs = 1.5F;
+
+    x2 = number * 0.5F;
+    y  = number;
+    i  = * ( long * ) &amp;y;                 // đọc bit của số thực
+    i  = 0x5f3759df - ( i &gt;&gt; 1 );        // con số ma thuật
+    y  = * ( float * ) &amp;i;
+    y  = y * ( threehalfs - ( x2 * y * y ) ); // lặp Newton lần 1
+    return y;
+}
+</code></pre>
+              <p style="font-size:0.78em;color:#555">Mã C gốc của id Software (giữ nguyên, chú thích dịch sang tiếng Việt).</p>
+            </div>
+          </div>
+          <p class="source">Nguồn: Wikipedia, Fast inverse square root.</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 11 · Kiểm chứng bằng Python</span>
+          <h2>Chạy thử: sai số chỉ 0,175%</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+            <div>
+              {{code:b5_fisqrt|1-8|cls=xs}}
+              <p class="fact-text" style="margin-top:0.6em"><span class="lab r">Kết quả</span>Giá trị thô sai tới 3,44%, nhưng chỉ một bước Newton kéo sai số xuống 0,175%, đủ tốt cho đồ họa thời gian thực.</p>
+            </div>
+            <div>
+              {{out:b5_fisqrt|cls=sm}}
+              <p class="fact-text" style="margin-top:0.6em"><span class="lab m">Kiểm tra</span>Sai số quét trên \(x\) từ 0,01 đến 2000.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 12 · Mã sửa lỗi</span>
+          <h2>Mã QR bị che một phần tư vẫn đọc được</h2>
+          <div class="fact-body wide-fig">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Mã Reed–Solomon trên trường hữu hạn \(GF(2^8)\): thêm \(2t\) byte dư thừa thì sửa được \(t\) byte sai.</p>
+              <p><span class="lab">Câu chuyện</span>Mã QR bị rách, bẩn hay in đè logo ở giữa mà điện thoại vẫn quét được. Có bốn mức sửa lỗi: L khoảng 7%, M 15%, Q 25% và H 30% số byte dữ liệu.</p>
+              <p><span class="lab t">Cú twist</span>"Mất 30%" là mất 30% số <em>byte</em>, không phải che đâu cũng được 30% diện tích. Ảnh bên cạnh là mã mức Q bị hỏng 15 trong 70 byte vẫn đọc được: mã sửa theo byte, không theo từng bit.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Cùng nền tảng toán học ấy đứng sau đĩa CD, DVD và truyền thông với tàu vũ trụ.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="{{i:qr-damaged}}" alt="Mã QR bị hỏng một góc vẫn đọc được" style="max-height:330px">
+              <figcaption>{{cap:qr-damaged|Mã QR mức Q bị hỏng 15 trong 70 byte vẫn đọc được}}</figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: Wikipedia, QR code (Error correction).</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 12 · Thí nghiệm</span>
+          <h2>Thử che mã QR bằng một hình vuông ở góc</h2>
+          <div class="fact-body wide-fig">
+            <div>
+              {{out:b5_qr|cls=sm}}
+              <p class="fact-text"><span class="lab r">Kết quả</span>Mức H đọc đúng khi mất 25% diện tích mã, nhưng không đọc được ở 30%. Giới hạn lý thuyết 30% là số byte, còn hình vuông che cả mẫu căn chỉnh, nên bộ giải mã của OpenCV thất bại sớm hơn. Điện thoại có thể khác.</p>
+            </div>
+            <figure class="fact-fig pix">
+              <img src="img/bai05/qr-damaged-h.png" alt="Mã QR mức H bị che 25% diện tích" style="max-height:360px">
+              <figcaption>Mã mức H bị che 25% diện tích, vẫn đọc đúng. Ảnh do mã Python tạo ra.</figcaption>
+            </figure>
+          </div>
+        </section>
+      </section>

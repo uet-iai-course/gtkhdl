@@ -1,0 +1,219 @@
+/* Bài 5 — Thảo luận về toán học trong khoa học dữ liệu. Chỉ dùng cho bai-05. */
+
+.reveal section.bj { --c: #2A7291; }
+.reveal section.bj.j1 { --c: #2A7291; }
+.reveal section.bj.j2 { --c: #6D4AA8; }
+.reveal section.bj.j3 { --c: #E8890C; }
+.reveal section.bj.j4 { --c: #2E8B57; }
+.reveal section.bj.j5 { --c: #B8467A; }
+.reveal section.bj.j6 { --c: #1F5F73; }
+.reveal section.bj.j7 { --c: #8A5A08; }
+.reveal section.bj.j8 { --c: #9E1C1C; }
+
+.reveal section.bj h2 {
+    margin: 0 0 0.25em;
+    font-size: 1.25em;
+}
+
+.reveal h2 .bno {
+    display: inline-block;
+    width: 1.5em;
+    height: 1.5em;
+    margin-right: 0.3em;
+    border-radius: 50%;
+    background: var(--c, #2A7291);
+    color: #fff;
+    font-size: 0.8em;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.5em;
+    vertical-align: 0.08em;
+}
+
+.reveal .jobs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4em;
+    margin: 0.1em 0 0.25em;
+    text-align: left;
+}
+
+.reveal .job {
+    padding: 0.4em 0.55em 0.45em;
+    border-top: 5px solid var(--c, #2A7291);
+    border-radius: 8px;
+    background: #F6F4EF;
+    font-size: 0.5em;
+    line-height: 1.32;
+}
+
+.reveal .job h4 {
+    margin: 0.25em 0 0;
+    color: #222;
+    font-size: 1.12em;
+    line-height: 1.2;
+    text-transform: none;
+}
+
+.reveal .job .org {
+    margin: 0.05em 0 0.25em;
+    color: var(--c, #2A7291);
+    font-size: 1em;
+    font-weight: 800;
+}
+
+.reveal .job ul {
+    display: block;
+    margin: 0 0 0.3em 1.1em;
+}
+
+.reveal .job li {
+    margin: 0.12em 0;
+}
+
+.reveal .job .math {
+    margin: 0.2em 0 0;
+    padding: 0.2em 0.45em;
+    border-left: 4px solid var(--c, #2A7291);
+    border-radius: 4px;
+    background: #fff;
+    color: #333;
+    font-weight: 700;
+}
+
+.reveal .tag {
+    display: inline-block;
+    padding: 0.05em 0.55em;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 0.86em;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.reveal .tag.jd { background: #1F5F73; }
+.reveal .tag.pj { background: #C26A00; }
+
+.reveal .more {
+    margin: 0.15em 0;
+    padding: 0.25em 0.55em;
+    border-radius: 8px;
+    background: #F3F2EC;
+    font-size: 0.47em;
+    line-height: 1.32;
+    text-align: left;
+}
+
+.reveal .note-box {
+    margin: 0.2em 0;
+    padding: 0.3em 0.6em;
+    border-left: 6px solid #E8890C;
+    border-radius: 6px;
+    background: #FDF3E3;
+    font-size: 0.5em;
+    line-height: 1.35;
+    text-align: left;
+}
+
+.reveal .src-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.3em 0.6em;
+    text-align: left;
+}
+
+.reveal .src-cols div {
+    font-size: 0.36em;
+    line-height: 1.32;
+    word-break: break-word;
+}
+
+.reveal .src-cols b {
+    display: block;
+    color: #1F5F73;
+}
+
+.reveal .src-cols a {
+    color: #2A7291;
+}
+
+.reveal ul.obs {
+    font-size: 0.62em;
+}
+
+.reveal ul.obs li {
+    margin: 0.3em 0;
+}
+
+.reveal ul.obs li span {
+    color: #553582;
+    font-weight: 700;
+}
+
+.reveal section.bj .kw { font-size: 0.46em; }
+.reveal section.bj .source { font-size: 0.42em; }
+
+
+/* ===== Phần 2: Các sự thật toán học thú vị ===== */
+.reveal section.fact h2 { margin-bottom: 0.25em; }
+
+.reveal .fact-no {
+    display: inline-block;
+    font-size: 0.42em;
+    font-weight: 700;
+    color: #fff;
+    background: #2A7291;
+    border-radius: 0.3em;
+    padding: 0.1em 0.6em;
+    margin-bottom: 0.3em;
+    letter-spacing: 0.02em;
+}
+
+.reveal .fact-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 0 0.9em;
+    align-items: start;
+    text-align: left;
+}
+
+.reveal .fact-body.wide-fig { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+
+.reveal .fact-text { font-size: 0.56em; line-height: 1.38; }
+.reveal .fact-text p { margin: 0.5em 0; }
+
+.reveal .fact-text .lab {
+    display: inline-block;
+    font-size: 0.78em;
+    font-weight: 700;
+    color: #fff;
+    border-radius: 0.3em;
+    padding: 0 0.5em;
+    margin-right: 0.45em;
+    background: #2A7291;
+}
+.reveal .fact-text .lab.t { background: #D9822B; }
+.reveal .fact-text .lab.r { background: #3E8E5A; }
+.reveal .fact-text .lab.i { background: #6D4AA8; }
+.reveal .fact-text .lab.m { background: #6B7280; }
+
+.reveal .fact-text .formula { font-size: 0.95em; margin: 0.3em 0; }
+
+.reveal .fact-fig { margin: 0; text-align: center; }
+.reveal .fact-fig img { max-height: 400px; max-width: 100%; border: 0; box-shadow: none; margin: 0 auto; display: block; }
+.reveal .fact-fig .caption, .reveal .fact-fig figcaption { font-size: 0.36em; line-height: 1.3; margin-top: 0.4em; color: #555; }
+.reveal .fact-fig.pix img { image-rendering: pixelated; }
+
+.reveal section.fact pre.demo-code { margin: 0.3em 0; }
+.reveal .fact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35em 0.7em; text-align: left; font-size: 0.5em; }
+.reveal .fact-list div { border-left: 0.3em solid #2A7291; background: #F3F8FA; padding: 0.3em 0.6em; border-radius: 0.2em; }
+.reveal .fact-list b { color: #1F5F73; }
+.reveal .fact-list span { display: block; font-size: 0.82em; color: #444; }
+.reveal section.fact pre.demo-code code { font-size: 13px !important; line-height: 1.35 !important; }
+.reveal section.fact pre.result-out { font-size: 13px !important; }
+/* ===== Phần 3: chủ đề thảo luận ===== */
+.reveal .fact-text ul { margin: 0.1em 0 0.35em 0; padding-left: 1.2em; }
+.reveal .fact-text ul li { margin: 0.05em 0; line-height: 1.3; }
+.reveal .fact-text ul.cols2 { column-count: 2; column-gap: 1.2em; }
+.reveal .fact-text ul.cols2 li { break-inside: avoid; }
+.reveal section.topic .fact-text p { margin: 0.35em 0; }

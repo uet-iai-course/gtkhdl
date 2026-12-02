@@ -1,0 +1,6 @@
+n < 30000, đoán sai so với chia thử: 0
+Nhân chứng nhỏ nhất lớn nhất: a = 3
+(tại n = 29341, cận 2(ln n)^2 = 212)
+2^127 - 1 là số nguyên tố: True
+561 qua phép thử Fermat cơ số 2: True
+561 có a = 2 là nhân chứng: True

@@ -1,0 +1,18 @@
+ Mức  diện tích mất  kết quả
+   L           10%  không đọc được
+   L           20%  không đọc được
+   L           25%  không đọc được
+   L           30%  không đọc được
+   M           10%  đọc đúng
+   M           20%  không đọc được
+   M           25%  không đọc được
+   M           30%  không đọc được
+   Q           10%  đọc đúng
+   Q           20%  đọc đúng
+   Q           25%  không đọc được
+   Q           30%  không đọc được
+   H           10%  đọc đúng
+   H           20%  đọc đúng
+   H           25%  đọc đúng
+   H           30%  không đọc được
+Mức H: đọc đúng đến khoảng 25% diện tích bị che

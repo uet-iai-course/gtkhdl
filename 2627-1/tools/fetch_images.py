@@ -87,6 +87,22 @@ ITEMS = {
     "turing": ("lec04", ["Alan Turing (1951) (crop).jpg","Alan Turing (1912-1954) in 1936 at Princeton University.jpg"], "Alan Turing", 500),
     "dijkstra-person": ("lec04", ["Edsger Wybe Dijkstra.jpg","Edsger Dijkstra 1994.jpg"], "Edsger Dijkstra", 500),
     "pytorch": ("lec04", ["PyTorch logo icon.svg"], "PyTorch logo icon", 300),
+    # ---- Bài 5: các sự thật toán học thú vị
+    "karatsuba": ("bai05", ["A.A.Karatsuba.jpg", "Anatolii Karatsuba.jpg"], "Anatoly Karatsuba", 500),
+    "odometer": ("bai05", ["Odometer rollover.jpg"], "odometer rollover", 700),
+    "shor": ("bai05", ["Peter Shor 2017 Dirac Medal Award Ceremony.png"], "Peter Shor", 500),
+    "ibm-quantum": ("bai05", ["IBM Quantum System One.jpg"], "IBM Quantum System One", 700),
+    "mersenne": ("bai05", ["MarinMersenne.jpg"], "Marin Mersenne", 500),
+    "benford": ("bai05", ["Rozklad benforda.svg"], "Benford law", 700),
+    "benford-2": ("bai05", ["Benforddistrp.png"], "Benford law", 700),
+    "riemann": ("bai05", ["C.F Bernhard Riemann.jpg"], "Bernhard Riemann", 500),
+    "riemann-zeta": ("bai05", ["RiemannCriticalLine.svg"], "Riemann critical line", 700),
+    "birthday": ("bai05", ["Birthday paradox probability.svg"], "Birthday paradox probability", 700),
+    "simpson": ("bai05", ["Simpson's paradox continuous.svg"], "Simpson paradox", 700),
+    "survivor": ("bai05", ["Survivorship-bias.png"], "Survivorship bias", 700),
+    "p-np": ("bai05", ["P np np-complete np-hard.svg"], "P NP NP-complete diagram", 700),
+    "qr-damaged": ("bai05", ["QR Code Damaged.jpg"], "QR code damaged", 600),
+    "qr-damaged-2": ("bai05", ["QR code version 2-M damaged not yet.png"], "QR code damaged", 600),
 }
 
 

@@ -1,0 +1,7 @@
+Máy bay về được căn cứ: 51%
+vùng        mọi phát trúng  trên máy bay về
+động cơ                20%              14%
+buồng lái              20%              17%
+thân                   20%              22%
+cánh                   20%              24%
+đuôi                   20%              23%

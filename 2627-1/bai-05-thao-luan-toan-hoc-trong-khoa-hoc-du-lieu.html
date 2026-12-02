@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Khoa học dữ liệu | Bài 5: Thảo luận về toán học trong khoa học dữ liệu</title>
+  <link rel="stylesheet" href="revealjs/dist/reset.css">
+  <link rel="stylesheet" href="revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="revealjs/dist/theme/white.css">
+  <link rel="stylesheet" href="plugin/highlight/zenburn.css">
+  <link rel="stylesheet" href="lecture-style.css">
+  <link rel="stylesheet" href="lecture-03.css?v=3">
+  <link rel="stylesheet" href="bai-05.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <section>
+        <section>
+          <h1>Giới thiệu<br>khoa học dữ liệu</h1>
+          <p class="text-light">Học kỳ I, năm học 2026–2027</p>
+          <p class="text-light">Trường Đại học Công nghệ, ĐHQGHN</p>
+        </section>
+
+        <section>
+          <h1><span class="text-light">Bài 5</span><br>Thảo luận về toán học<br>trong khoa học dữ liệu</h1>
+          <p class="text-light">Phần 1: kiến thức toán học trong các công việc khoa học dữ liệu thực tế.<br>Phần 2: các sự thật toán học thú vị.<br>Phần 3: các chủ đề để sinh viên thảo luận.</p>
+        </section>
+
+        <section>
+          <h2>Tổng quan buổi học</h2>
+          <ol>
+            <li>Kiến thức toán học trong các công việc khoa học dữ liệu thực tế: tám nhánh, mỗi nhánh hai công việc</li>
+            <li>Mười hai sự thật toán học thú vị, mỗi sự thật là một câu chuyện</li>
+            <li>Mười chín chủ đề để sinh viên tự xây dựng mô phỏng và thảo luận</li>
+          </ol>
+          <p class="source">Nguồn được tra cứu và đọc lại ngày 02/11/2026; nội dung có thể đã đổi sau ngày đó.</p>
+        </section>
+
+      </section>
+
+
+      <section>
+        <section>
+          <h1><span class="text-light">Phần 1</span><br>Kiến thức toán học trong các công việc<br>khoa học dữ liệu thực tế</h1>
+          <p class="text-light">Tám nhánh toán học, mỗi nhánh đi qua hai vị trí công việc cụ thể.</p>
+        </section>
+
+        <section>
+          <h2>Tám nhánh, tám nhóm vị trí công việc</h2>
+          <div class="branch-grid">
+            <div class="branch-card b1"><span class="no">1</span><b>Xác suất &amp; Thống kê</b><i>Phân tích thí nghiệm, đánh giá mô hình</i></div>
+            <div class="branch-card b2"><span class="no">2</span><b>Đại số tuyến tính</b><i>Thư viện toán GPU, hệ khuyến nghị</i></div>
+            <div class="branch-card b3"><span class="no">3</span><b>Giải tích</b><i>AI cho mô phỏng vật lý, PDE</i></div>
+            <div class="branch-card b4"><span class="no">4</span><b>Tối ưu hóa</b><i>Vận trù học, chuỗi cung ứng</i></div>
+            <div class="branch-card b5"><span class="no">5</span><b>Toán rời rạc &amp; Đồ thị</b><i>Phát hiện gian lận bằng đồ thị</i></div>
+            <div class="branch-card b6"><span class="no">6</span><b>Lý thuyết thông tin</b><i>Entropy, thông tin tương hỗ</i></div>
+            <div class="branch-card b7"><span class="no">7</span><b>Toán học tính toán</b><i>Bộ giải PDE, ODE, ma trận thưa</i></div>
+            <div class="branch-card b8"><span class="no">8</span><b>Hình học &amp; Tô pô</b><i>Lưới hình học, phân tích dữ liệu tô pô</i></div>
+          </div>
+        </section>
+
+        <section class="bj j1">
+          <h2><span class="bno">1</span>Xác suất &amp; Thống kê</h2>
+          <div class="jobs">
+            <article class="job">
+              <h4>Chuyên viên phân tích dữ liệu cao cấp, mảng Storefront</h4>
+              <p class="org">(Quince)</p>
+              <ul>
+                <li>Thiết kế và chạy các thí nghiệm với cỡ mẫu phù hợp, ngưỡng bảo vệ (guardrail) và bản báo cáo sẵn sàng để ra quyết định. Dùng suy luận nhân quả (khác biệt trong khác biệt, đối chứng tổng hợp, mức gia tăng) khi không thể chọn ngẫu nhiên.</li>
+                <li>Chẩn đoán chỗ rò rỉ của phễu mua hàng và nguyên nhân gốc ở các bước bỏ giỏ, rời trang và khó khăn khi trả hàng, chia theo thiết bị, nguồn truy cập, khu vực địa lý và nhóm khách hàng.</li>
+                <li>Xây dựng các chỉ số làm nguồn sự thật duy nhất và bảng điều khiển tự phục vụ.</li>
+              </ul>
+              <p class="math">Công cụ: Python, SQL</p>
+            </article>
+            <article class="job">
+              <h4>Chuyên gia khoa học dữ liệu cao cấp</h4>
+              <p class="org">(VinFast)</p>
+              <ul>
+                <li>Thiết kế và chạy đánh giá mô hình trên bộ dữ liệu tham chiếu được kiểm soát, chia theo từng lớp và từng điều kiện.</li>
+                <li>Đo mức đồng thuận giữa những người gán nhãn, và so với chuẩn tham chiếu.</li>
+                <li>Xây dựng các bước kiểm tra tự động để phát hiện lỗi gán nhãn, sự không nhất quán và sự trôi dạt phân phối.</li>
+              </ul>
+              <p class="math">Công cụ: Python với pandas và numpy, PyTorch, SQL, các công cụ dựng bảng điều khiển</p>
+            </article>
+          </div>
+        </section>
+
+
+        <section class="bj j2">
+          <h2><span class="bno">2</span>Đại số tuyến tính</h2>
+          <div class="jobs">
+            <article class="job">
+              <h4>Kỹ sư cao cấp thư viện toán học – Đại số tuyến tính thưa</h4>
+              <p class="org">(NVIDIA)</p>
+              <ul>
+                <li>Thiết kế, cài đặt và tối ưu phần mềm đại số tuyến tính thưa hiệu năng cao, có khả năng mở rộng, cho các kiến trúc GPU hiện tại và tương lai.</li>
+                <li>Thiết kế, phát triển và tối ưu các nhân tính toán cho nhiều thuật toán, gồm các phép toán BLAS thưa cơ bản như nhân ma trận với vectơ và nhân ma trận với ma trận, bộ giải trực tiếp thưa, bộ giải lặp thưa, tiền điều kiện hóa và đa lưới đại số (AMG).</li>
+              </ul>
+              <p class="math">Công cụ: C++ và lập trình song song; lý tưởng là CUDA, MPI, OpenMP, OpenACC, pthreads; thư viện cuSPARSE, cuDSS</p>
+            </article>
+            <article class="job">
+              <h4>Kỹ sư học máy cao cấp, mảng Premium Discovery</h4>
+              <p class="org">(Scribd, Inc.)</p>
+              <ul>
+                <li>Mở rộng các bộ xếp hạng, kho đặc trưng và truy hồi dựa trên vectơ nhúng của hệ Orion để hỗ trợ Fable.</li>
+                <li>Thiết kế và phân tích các thử nghiệm A/B cùng quản lý sản phẩm và nhà phân tích để quyết định tính năng nào được phát hành.</li>
+                <li>Có kinh nghiệm thực tế xây dựng và vận hành hệ khuyến nghị trong sản xuất, chẳng hạn lọc cộng tác hoặc phân rã ma trận, truy hồi hai tháp hoặc truy hồi theo vectơ nhúng, và xếp hạng bằng mô hình học.</li>
+              </ul>
+              <p class="math">Công cụ: Spark, Databricks, BigQuery hoặc tương đương; AWS hoặc GCP; Kubernetes, ECS hoặc tương đương</p>
+            </article>
+          </div>
+        </section>
+
+
+        <section class="bj j3">
+          <h2><span class="bno">3</span>Giải tích</h2>
+          <div class="jobs">
+            <article class="job">
+              <h4>Nhà nghiên cứu AI cao cấp</h4>
+              <p class="org">(BeyondMath)</p>
+              <ul>
+                <li>Dẫn dắt nghiên cứu và phát triển các kiến trúc học máy mới (như Transformer, GNN hay mô hình khuếch tán) được thiết kế riêng để giải các phương trình đạo hàm riêng (PDE) phức tạp, kể cả mô phỏng khí động học.</li>
+                <li>Chuyển các khái niệm toán học cấp cao thành mã sạch, hiệu năng cao.</li>
+                <li>Thành thạo ở mức chuyên gia PyTorch, JAX hoặc TensorFlow, tập trung vào việc xây dựng lớp mạng, hàm mất mát và vòng lặp tối ưu tự viết.</li>
+              </ul>
+              <p class="math">Công cụ: PyTorch, JAX, TensorFlow; C++, CUDA</p>
+            </article>
+            <article class="job">
+              <h4>Kỹ sư học máy</h4>
+              <p class="org">(BeyondMath)</p>
+              <ul>
+                <li>Thiết kế và huấn luyện các mô hình học sâu cho mô phỏng vật lý trong các lĩnh vực khí động học và kỹ thuật.</li>
+                <li>Nghiên cứu cách biểu diễn hiệu quả các biến thể hình học của thiết kế để mô hình học máy sử dụng.</li>
+                <li>Hiểu sâu lý thuyết học máy, gồm tối ưu hóa, khả năng tổng quát hóa và các kiến trúc mô hình khác nhau.</li>
+              </ul>
+              <p class="math">Công cụ: Python, TensorFlow/PyTorch/JAX</p>
+            </article>
+          </div>
+        </section>
+
+
+        <section class="bj j4">
+          <h2><span class="bno">4</span>Tối ưu hóa</h2>
+          <div class="jobs">
+            <article class="job">
+              <h4>Trưởng nhóm khoa học dữ liệu</h4>
+              <p class="org">(Wipro)</p>
+              <ul>
+                <li>Biến các bài toán kinh doanh thực tế thành mô hình tối ưu hóa toán học.</li>
+                <li>Phát triển và triển khai các mô hình tối ưu quy mô lớn cho: thiết kế mạng chuỗi cung ứng, tối ưu tồn kho, định tuyến và lập lịch.</li>
+                <li>Áp dụng kỹ thuật thuật toán phù hợp (chính xác, heuristic, ngẫu nhiên) tùy độ phức tạp và quy mô của bài toán.</li>
+              </ul>
+              <p class="math">Công cụ: Python (Pandas, NumPy, SciPy, Scikit-learn); Pyomo, PuLP, OR-Tools, CVXPY, Gurobi, CPLEX</p>
+            </article>
+            <article class="job">
+              <h4>Nhà khoa học vận trù học, nhóm ROW SHARP Research</h4>
+              <p class="org">(Amazon)</p>
+              <ul>
+                <li>Phát triển và hỗ trợ các sáng kiến lập kế hoạch năng lực ngắn hạn bằng mô phỏng, quy hoạch nguyên, quy hoạch tuyến tính hoặc tìm kiếm heuristic.</li>
+                <li>Xác định yêu cầu kinh doanh, xây dựng đường ống dữ liệu, viết mã tối ưu, đi sâu vào chất lượng lời giải và thúc đẩy việc áp dụng trong vận hành.</li>
+              </ul>
+              <p class="math">Công cụ: các bộ giải MIP như Gurobi, Xpress hoặc CPLEX; R, MATLAB, Python</p>
+            </article>
+          </div>
+        </section>
+
+
+        <section class="bj j5">
+          <h2><span class="bno">5</span>Toán rời rạc &amp; Đồ thị</h2>
+          <div class="jobs">
+            <article class="job">
+              <h4>Kỹ sư phát triển phần mềm cấp 3 – Kỹ thuật đồ thị</h4>
+              <p class="org">(Adobe)</p>
+              <ul>
+                <li>Áp dụng các thuật toán khoa học dữ liệu trên đồ thị (GDS) gồm phát hiện cộng đồng (WCC, Louvain, Label Propagation), độ trung tâm (PageRank) và vectơ nhúng nút (FastRP, Node2Vec) để nhận diện các vòng lạm dụng, các cụm thực thể dùng chung và gian lận có phối hợp.</li>
+                <li>Phát triển các mô hình học máy trên đồ thị, gồm mạng nơ-ron đồ thị (GNN), để rút ra các tín hiệu rủi ro giá trị cao từ cấu trúc mạng lưới.</li>
+              </ul>
+              <p class="math">Công cụ: Python, Databricks, Spark; Neo4j, Amazon Neptune, TigerGraph, Memgraph; thư viện Graph Data Science (GDS)</p>
+            </article>
+            <article class="job">
+              <h4>Trưởng nhóm khoa học dữ liệu (Phân tích đồ thị)</h4>
+              <p class="org">(Mastercard)</p>
+              <ul>
+                <li>Dẫn dắt kỹ thuật cho phân tích và mô hình hóa đồ thị, gồm thiết kế lược đồ đồ thị, mô hình hóa quan hệ, phát hiện cộng đồng, phân tích liên kết, vectơ nhúng đồ thị và mạng nơ-ron đồ thị.</li>
+                <li>Áp dụng thuật toán đồ thị và kỹ thuật học máy để nhận diện các cộng đồng ẩn, hạ tầng dùng chung, quan hệ bất thường, đường xâm nhập và các mẫu mà mô hình ở cấp giao dịch hay cấp thực thể không nắm bắt đủ.</li>
+              </ul>
+              <p class="math">Công cụ: không nêu trong phần đã đọc được</p>
+            </article>
+          </div>
+        </section>
+
+
+        <section class="bj j6">
+          <h2><span class="bno">6</span>Lý thuyết thông tin</h2>
+          <div class="jobs">
+            <article class="job">
+              <h4>Nhà khoa học toán ứng dụng và lý thuyết thông tin</h4>
+              <p class="org">(Arcadia Science)</p>
+              <ul>
+                <li>Phát triển lý thuyết gốc, gồm chứng minh, cận và phản ví dụ cho biết một phương pháp khôi phục được gì và trong điều kiện nào.</li>
+                <li>Phát triển hoặc cải tiến các bộ ước lượng và quy trình suy luận cho thông tin tương hỗ, thông tin tương hỗ có điều kiện và các đại lượng liên quan.</li>
+                <li>Dùng mô phỏng và các bộ dữ liệu sinh học để nghiên cứu hành vi với mẫu hữu hạn, kiểm tra việc hiệu chỉnh dưới giả thuyết không, và xác định lựa chọn mô hình hóa ảnh hưởng thế nào đến kết luận khoa học.</li>
+              </ul>
+              <p class="math">Công cụ: không nêu trong tin</p>
+            </article>
+            <article class="job">
+              <h4>Nhà khoa học nghiên cứu – Lý thuyết thông tin và suy luận thống kê</h4>
+              <p class="org">(Evolver)</p>
+              <ul>
+                <li>Phát triển phương pháp định lượng nội dung thông tin, độ lợi thông tin, độ bất định, độ dư thừa và mất mát thông tin trong các hệ dữ liệu phức tạp.</li>
+                <li>Áp dụng lý thuyết thông tin, suy luận Bayes, thống kê và mô hình xác suất cho dữ liệu doanh nghiệp không đồng nhất.</li>
+                <li>Phát triển phương pháp xác định khoảng trống thông tin và đánh giá giá trị của việc thu thêm bằng chứng.</li>
+              </ul>
+              <p class="math">Công cụ: Python, MATLAB hoặc kỹ năng tính toán khoa học tương đương</p>
+            </article>
+          </div>
+        </section>
+
+
+        <section class="bj j7">
+          <h2><span class="bno">7</span>Toán học tính toán</h2>
+          <div class="jobs">
+            <article class="job">
+              <h4>Lập trình viên – Thuật toán số</h4>
+              <p class="org">(COMSOL, Inc.)</p>
+              <ul>
+                <li>Phát triển các phương pháp số chính của phần mềm COMSOL Multiphysics và các sản phẩm bổ trợ. Việc này gồm phát triển các phương pháp giải phương trình đạo hàm riêng và phương trình vi phân thường.</li>
+                <li>Làm việc với phân tích, đặc tả, cài đặt bằng C++/Java, kiểm thử và viết tài liệu.</li>
+              </ul>
+              <p class="math">Công cụ: C++, Java; OpenMP hoặc MPI</p>
+            </article>
+            <article class="job">
+              <h4>Kỹ sư cao cấp thư viện toán học – Bộ giải thưa trực tiếp</h4>
+              <p class="org">(NVIDIA)</p>
+              <ul>
+                <li>Thiết kế, cài đặt và tối ưu các bộ giải trực tiếp thưa cho các kiến trúc GPU hiện tại và tương lai.</li>
+                <li>Nền tảng vững về số học dấu phẩy động, giải tích số và cài đặt các phép toán đại số tuyến tính thưa cơ bản như nhân ma trận với vectơ, nhân ma trận với ma trận và giải hệ tam giác.</li>
+              </ul>
+              <p class="math">Công cụ: C++ và lập trình song song; lý tưởng là CUDA, MPI, OpenMP, OpenACC, pthreads; cuDSS</p>
+            </article>
+          </div>
+        </section>
+
+
+        <section class="bj j8">
+          <h2><span class="bno">8</span>Hình học &amp; Tô pô</h2>
+          <div class="jobs">
+            <article class="job">
+              <h4>Kỹ sư phần mềm trưởng nhóm – Sinh lưới</h4>
+              <p class="org">(Cadence)</p>
+              <ul>
+                <li>Nghiên cứu, thiết kế và phát triển các thuật toán sinh lưới vững chắc và hiệu quả.</li>
+                <li>Phát triển các thuật toán hình học tính toán cho mô hình 2D và 3D phức tạp.</li>
+                <li>Điều tra và xử lý các vấn đề về hình học, tô pô và số.</li>
+              </ul>
+              <p class="math">Công cụ: C++, Python</p>
+            </article>
+            <article class="job">
+              <h4>Cán bộ nghiên cứu sau tiến sĩ</h4>
+              <p class="org">(University of Augsburg, Max Planck Institute of Biochemistry)</p>
+              <ul>
+                <li>Phát triển và nâng cao các phương pháp phân tích dữ liệu tô pô để cải thiện khả năng giải thích của các mô hình học sâu.</li>
+                <li>Đóng góp vào nghiên cứu liên ngành ở giao điểm giữa khoa học dữ liệu và khoa học sự sống, với cơ hội làm việc trên nhiều ứng dụng tiên tiến dùng các bộ dữ liệu y sinh độc đáo.</li>
+              </ul>
+              <p class="math">Công cụ: không nêu trong tin</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+
+      <section>
+        <section>
+          <h1><span class="text-light">Phần 2</span><br>Các sự thật toán học thú vị</h1>
+          <p class="text-light">Mười hai câu chuyện ngắn: mỗi câu chuyện có một cú twist,<br>một kết quả và một tầm ảnh hưởng vượt ra ngoài toán học.</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 1 · Thuật toán</span>
+          <h2>Nhân nhanh nhờ "ăn gian" một phép nhân</h2>
+          <div class="fact-body">
+            <div class="fact-text">
+              <p><span class="lab">Câu chuyện</span>Năm 1960, Kolmogorov, một trong những nhà toán học lớn nhất thế kỷ XX, tuyên bố tại một hội thảo ở Đại học Tổng hợp Moskva rằng nhân hai số \(n\) chữ số cần ít nhất cỡ \(n^2\) phép tính. Cách nhân dọc ta học ở trường được cho là tối ưu.</p>
+              <p><span class="lab t">Cú twist</span>Chưa đầy một tuần sau, Anatoly Karatsuba, sinh viên 23 tuổi, bác bỏ giả thuyết đó. Viết \(x=aB^m+b\) và \(y=cB^m+d\) thì chỉ cần ba phép nhân \(ac\), \(bd\), \((a+b)(c+d)\) thay vì bốn, đổi lại bằng vài phép cộng, trừ:</p>
+              <div class="formula">\(xy=ac\,B^{2m}+\big[(a+b)(c+d)-ac-bd\big]B^{m}+bd\)</div>
+              <p><span class="lab r">Kết quả</span>Áp dụng đệ quy, độ phức tạp giảm còn \(O(n^{\log_2 3})\approx O(n^{1{,}585})\).</p>
+              <p><span class="lab i">Ảnh hưởng</span>Đây là thuật toán "chia để trị" đầu tiên cho số học, mở đường cho Toom–Cook và các thuật toán nhân dùng FFT. Python vẫn dùng Karatsuba khi nhân hai số nguyên rất lớn.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/karatsuba.jpg" alt="Anatoly Karatsuba">
+              <figcaption>Anatoly Karatsuba. AliceNovak, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:A.A.Karatsuba.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: Wikipedia, Karatsuba algorithm.</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 2 · Xác suất và thống kê</span>
+          <h2>Luật Benford: chữ số đầu không đều</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Phân phối logarit của chữ số đầu \(d\):</p>
+              <div class="formula">\(P(d)=\log_{10}\!\left(1+\dfrac{1}{d}\right)\)</div>
+              <p><span class="lab">Câu chuyện</span>Năm 1881, Simon Newcomb thấy các trang đầu của cuốn bảng logarit nhàu nát hơn hẳn các trang cuối. Năm 1938, Frank Benford kiểm tra hơn 20 nghìn số (diện tích sông, dân số, hằng số vật lý...) và thấy cùng quy luật: chữ số 1 mở đầu khoảng 30,1% số, chữ số 9 chỉ khoảng 4,6%.</p>
+              <p><span class="lab t">Cú twist</span>Ta tưởng chín chữ số đầu có cơ hội như nhau (khoảng 11,1% mỗi chữ số), nhưng dữ liệu trải trên nhiều bậc độ lớn lại không như vậy. Dãy \(2^n\) cũng tuân theo luật này, như kết quả chạy thử bên cạnh.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Kiểm toán viên và cơ quan thuế dùng luật này để phát hiện số liệu bịa: người làm giả thường chọn các chữ số đầu gần như đều nhau. Đó chỉ là dấu hiệu cần kiểm tra thêm, không phải bằng chứng gian lận.</p>
+            </div>
+            <div>
+              <figure class="fact-fig">
+                <img src="img/bai05/benford.svg" alt="Biểu đồ phân phối Benford của chữ số đầu" style="max-height:170px">
+                <figcaption>Phân phối Benford của chữ số đầu. Phạm vi công cộng, <a href="https://commons.wikimedia.org/wiki/File:Rozklad_benforda.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+              </figure>
+              <pre class="result-out sm">Chữ số đầu của 2^n, n = 1..1000
+ d  thực tế  log10(1+1/d)
+ 1    30.1%         30.1%
+ 2    17.6%         17.6%
+ 3    12.5%         12.5%
+ 4     9.7%          9.7%
+ 5     7.9%          7.9%
+ 6     6.9%          6.7%
+ 7     5.6%          5.8%
+ 8     5.2%          5.1%
+ 9     4.5%          4.6%</pre>
+            </div>
+          </div>
+          <p class="source">Nguồn: Wikipedia, Benford's law.</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 3 · Xác suất</span>
+          <h2>Nghịch lý ngày sinh: 23 người là đủ</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Xác suất có ít nhất hai người trùng ngày sinh trong \(n\) người:</p>
+              <div class="formula">\(P=1-\dfrac{365\cdot 364\cdots(365-n+1)}{365^n}\)</div>
+              <p><span class="lab">Câu chuyện</span>Trong một lớp 23 người, khả năng có hai người cùng ngày sinh là bao nhiêu? Trực giác nói rất thấp: năm có 365 ngày, nên phải cỡ một nửa, tức khoảng 183 người mới đủ.</p>
+              <p><span class="lab t">Cú twist</span>Với chỉ 23 người, xác suất đã vượt 50%; với 70 người là 99,9%. Lý do: ta không so mỗi người với ngày sinh của riêng mình mà so mọi cặp. Hai mươi ba người tạo ra \(\binom{23}{2}=253\) cặp.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Đây là "tấn công ngày sinh" trong mật mã: hàm băm \(n\) bit bị tìm ra va chạm sau cỡ \(2^{n/2}\) lần thử thay vì \(2^n\), nên hàm băm phải dài gấp đôi mức ta tưởng. Nó cũng giải thích vì sao bảng băm va chạm sớm.</p>
+            </div>
+            <div>
+              <figure class="fact-fig">
+                <img src="img/bai05/birthday.svg" alt="Đồ thị xác suất trùng ngày sinh theo số người" style="max-height:175px">
+                <figcaption>Xác suất trùng ngày sinh theo số người. Guillaume Jacquenot, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Birthday_paradox_probability.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+              </figure>
+              <pre class="result-out sm">  n  công thức  mô phỏng
+ 10      11.7%     11.5%
+ 23      50.7%     50.6%
+ 30      70.6%     70.9%
+ 50      97.0%     97.3%
+ 70      99.9%     99.9%</pre>
+            </div>
+          </div>
+          <p class="source">Nguồn: Wikipedia, Birthday problem.</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 4 · Thống kê</span>
+          <h2>Nghịch lý Simpson: gộp nhóm đảo kết luận</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Có thể xảy ra đồng thời:</p>
+              <div class="formula">\(\dfrac{a_1}{b_1}>\dfrac{c_1}{d_1},\ \ \dfrac{a_2}{b_2}>\dfrac{c_2}{d_2}\ \ \text{nhưng}\ \ \dfrac{a_1+a_2}{b_1+b_2}<\dfrac{c_1+c_2}{d_1+d_2}\)</div>
+              <p><span class="lab">Câu chuyện</span>Một nghiên cứu năm 1986 so sánh hai cách chữa sỏi thận. Gộp chung, cách B thành công 83%, cao hơn cách A (78%). Vậy B tốt hơn?</p>
+              <p><span class="lab t">Cú twist</span>Tách theo kích thước sỏi thì A tốt hơn ở cả hai nhóm: 93% so với 87% (sỏi nhỏ) và 73% so với 69% (sỏi lớn). Lý do: cách A được dùng cho nhiều ca sỏi lớn, vốn khó chữa hơn (263 trên 350 ca), còn cách B chủ yếu cho sỏi nhỏ. Kích thước sỏi là biến gây nhiễu.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Với khoa học dữ liệu: gộp dữ liệu có thể đảo ngược kết luận, nên cần phân tầng và suy luận nhân quả thay vì chỉ nhìn trung bình chung.</p>
+            </div>
+            <div>
+              <figure class="fact-fig">
+                <img src="img/bai05/simpson.svg" alt="Hai nhóm có xu hướng tăng nhưng gộp lại có xu hướng giảm" style="max-height:175px">
+                <figcaption>Mỗi nhóm có xu hướng tăng, nhưng gộp lại xu hướng giảm. Phạm vi công cộng, <a href="https://commons.wikimedia.org/wiki/File:Simpson%27s_paradox_continuous.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+              </figure>
+              <pre class="result-out sm">A (mổ hở): sỏi nhỏ 93%, sỏi lớn 73%
+           gộp chung 78%
+B (qua da): sỏi nhỏ 87%, sỏi lớn 69%
+           gộp chung 83%</pre>
+            </div>
+          </div>
+          <p class="source">Nguồn: Wikipedia, Simpson's paradox (dữ liệu của Charig và cs., 1986). Tên gọi theo Edward Simpson (1951); Pearson và Yule đã mô tả hiện tượng này từ trước.</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 5 · Thiên kiến chọn mẫu</span>
+          <h2>Thiên kiến kẻ sống sót: lỗ đạn nào thiếu?</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Ta chỉ quan sát được \(P(\text{vùng bị trúng}\mid\text{máy bay về được})\), chứ không phải \(P(\text{vùng bị trúng})\).</p>
+              <p><span class="lab">Câu chuyện</span>Trong Thế chiến II, quân đội Mỹ kiểm tra các máy bay ném bom trở về, thấy lỗ đạn tập trung ở cánh và thân, và định gia cố giáp ở đó.</p>
+              <p><span class="lab t">Cú twist</span>Nhà thống kê Abraham Wald chỉ ra họ nhìn nhầm: máy bay bị trúng ở động cơ hay buồng lái đã không bao giờ quay về. Chỗ không có lỗ đạn trên máy bay trở về mới là chỗ cần thêm giáp. Mô phỏng bên cạnh (giả định minh họa của chúng tôi): động cơ chiếm 20% phát trúng nhưng chỉ 14% số lỗ đạn trên máy bay về được.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Cùng lỗi này xuất hiện khi chỉ nghiên cứu các startup thành công, các quỹ đầu tư còn tồn tại (quỹ đã đóng cửa biến mất khỏi dữ liệu), hay chỉ khảo sát người chịu trả lời: dữ liệu bị thiếu không ngẫu nhiên.</p>
+            </div>
+            <div>
+              <figure class="fact-fig">
+                <img src="img/bai05/survivor.png" alt="Sơ đồ máy bay với các chấm đỏ là lỗ đạn" style="max-height:175px">
+                <figcaption>Lỗ đạn giả định trên máy bay ném bom trở về. McGeddon, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Survivorship-bias.png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+              </figure>
+              <pre class="result-out sm">Máy bay về được căn cứ: 51%
+vùng        mọi phát trúng  trên máy bay về
+động cơ                20%              14%
+buồng lái              20%              17%
+thân                   20%              22%
+cánh                   20%              24%
+đuôi                   20%              23%</pre>
+            </div>
+          </div>
+          <p class="source">Nguồn: Wikipedia, Survivorship bias.</p>
+        </section>
+        <section class="fact">
+          <span class="fact-no">Sự thật 6 · Lý thuyết số và máy tính lượng tử</span>
+          <h2>Shor: phá RSA trước khi có máy lượng tử</h2>
+          <div class="fact-body wide-fig">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Lý thuyết số (phân tích thừa số, tìm chu kỳ của \(a^x \bmod N\)) và biến đổi Fourier lượng tử.</p>
+              <p><span class="lab">Câu chuyện</span>Mật mã RSA bảo vệ giao dịch ngân hàng và trang web https. An toàn của nó dựa vào giả định: tách số \(N=p\cdot q\) rất lớn thành hai thừa số nguyên tố là việc máy tính thường không làm nổi trong thời gian thực tế.</p>
+              <p><span class="lab t">Cú twist</span>Năm 1994, Peter Shor viết thuật toán cho máy tính lượng tử, tách \(N\) trong thời gian đa thức. Ông làm vậy khi máy tính lượng tử còn chưa tồn tại. Ý tưởng: đưa bài toán về tìm chu kỳ của \(a^x \bmod N\), việc mà biến đổi Fourier lượng tử làm rất nhanh.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Năm 2001, máy lượng tử 7 qubit của IBM mới tách được \(15=3\times5\). Máy đủ lớn để phá khóa RSA thật vẫn chưa có, nhưng năm 2024 NIST đã công bố các chuẩn mật mã hậu lượng tử để chuẩn bị trước.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/ibm-quantum.jpg" alt="Máy tính lượng tử IBM Quantum System One" style="max-height:390px">
+              <figcaption>Máy tính lượng tử IBM Quantum System One. OJB Quantum, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:IBM_Quantum_System_One.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: Wikipedia, Shor's algorithm; NIST, Post-Quantum Cryptography.</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 7 · Số nguyên tố</span>
+          <h2>Số nguyên tố lớn nhất thường là \(2^p-1\)</h2>
+          <div class="fact-body">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Số Mersenne \(M_p=2^p-1\). Trong hệ nhị phân, mọi chữ số đều là 1:</p>
+              <div class="formula">\(2^3-1=7=111_2,\qquad 2^5-1=31=11111_2\)</div>
+              <p><span class="lab">Câu chuyện</span>Tháng 10/2024, Luke Durant (dự án GIMPS) dùng mạng GPU đám mây tìm ra số nguyên tố lớn nhất từng biết, \(2^{136279841}-1\), dài 41.024.320 chữ số. Viết nhị phân, đó là hơn 136 triệu chữ số 1 liên tiếp.</p>
+              <p><span class="lab t">Cú twist</span>Không phải vì số Mersenne dễ là số nguyên tố, mà vì chúng dễ kiểm tra. Phép thử Lucas–Lehmer chỉ cần lặp \(s_{k+1}=s_k^2-2 \bmod M_p\) bắt đầu từ \(s_0=4\); \(M_p\) là số nguyên tố khi và chỉ khi \(s_{p-2}\equiv 0\). Phép nhân số khổng lồ được tăng tốc bằng FFT.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Mỗi số Mersenne nguyên tố cho một số hoàn hảo \(2^{p-1}(2^p-1)\).</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/mersenne.jpg" alt="Marin Mersenne" style="max-height:340px">
+              <figcaption>Marin Mersenne (1588–1648), người nghiên cứu các số dạng \(2^p-1\). Phạm vi công cộng, <a href="https://commons.wikimedia.org/wiki/File:MarinMersenne.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: GIMPS, thông cáo 21/10/2024 (mersenne.org).</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 8 · Lý thuyết số và mật mã</span>
+          <h2>Miller–Rabin: xác suất hay tất định?</h2>
+          <div class="fact-body">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Hợp số \(n\) luôn có "nhân chứng" \(a\). Giả thuyết Riemann mở rộng (GRH) bảo đảm nhân chứng nhỏ nhất thỏa:</p>
+              <div class="formula">\(a\le 2(\ln n)^2\)</div>
+              <p><span class="lab">Câu chuyện</span>Sinh khóa RSA cần số nguyên tố hàng trăm chữ số. Phép thử Miller–Rabin (Rabin, 1980) chọn \(a\) ngẫu nhiên: với hợp số, mỗi lần thử bị lừa không quá \(1/4\), nên sau \(k\) lần sai số chỉ còn \(4^{-k}\).</p>
+              <p><span class="lab t">Cú twist</span>Bản gốc của Gary Miller (1976) vốn là thuật toán tất định: thử mọi \(a\) từ 2 đến \(2(\ln n)^2\). Nó đúng nếu GRH đúng. Rabin đổi "giả thuyết chưa chứng minh" lấy "may rủi có kiểm soát". Nếu GRH được chứng minh, thuật toán xác suất này trở thành tất định, chạy trong thời gian đa thức.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Với \(n<2^{64}\), chỉ cần thử 12 cơ số cố định (2, 3, 5, ..., 37) là đã tất định mà không cần Riemann. Thuật toán AKS (2002) cũng tất định mà không cần giả thuyết nào, nhưng chậm hơn nhiều.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/riemann.jpg" alt="Chân dung Bernhard Riemann" style="max-height:340px">
+              <figcaption>Bernhard Riemann (1826–1866), người đặt ra giả thuyết mang tên ông. Aliva Sahoo, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:C.F_Bernhard_Riemann.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: Wikipedia, Miller–Rabin primality test; G. Miller (1976), "Riemann's Hypothesis and Tests for Primality".</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 8 · Mã Python</span>
+          <h2>Phép thử Miller chạy thử bằng Python</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div>
+              <pre class="demo-code xs"><code class="language-python" data-trim>
+import math
+
+def is_witness(a, n):                       # True nếu a chứng minh n là hợp số
+    d, s = n - 1, 0
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+    x = pow(a, d, n)
+    if x in (1, n - 1):
+        return False
+    for _ in range(s - 1):
+        x = x * x % n
+        if x == n - 1:
+            return False
+    return True
+
+def miller_test(n):                         # tất định, NẾU giả thuyết Riemann mở rộng đúng
+    if n &lt; 4 or n % 2 == 0:
+        return n in (2, 3)
+    bound = min(n - 2, int(2 * math.log(n) ** 2))
+    return not any(is_witness(a, n) for a in range(2, bound + 1))
+</code></pre>
+            </div>
+            <div class="fact-text">
+              <p><span class="lab r">Kết quả</span>Chạy phép thử Miller (thử \(a\le 2(\ln n)^2\)) và so với chia thử:</p>
+              <pre class="result-out sm">n &lt; 30000, đoán sai so với chia thử: 0
+Nhân chứng nhỏ nhất lớn nhất: a = 3
+(tại n = 29341, cận 2(ln n)^2 = 212)
+2^127 - 1 là số nguyên tố: True
+561 qua phép thử Fermat cơ số 2: True
+561 có a = 2 là nhân chứng: True</pre>
+              <p>Nhân chứng nhỏ nhất chỉ là 3, cách xa cận lý thuyết. Số 561 vượt qua phép thử Fermat cơ số 2 nhưng bị Miller–Rabin vạch mặt.</p>
+              <p style="color:#555">Kiểm tra này chỉ cho thấy phép thử đúng với \(n<30000\), không chứng minh GRH.</p>
+            </div>
+          </div>
+        </section>
+        <section class="fact">
+          <span class="fact-no">Sự thật 9 · Độ phức tạp tính toán</span>
+          <h2>P và NP: bài toán một triệu đô la</h2>
+          <div class="fact-body wide-fig">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Lý thuyết độ phức tạp tính toán.</p>
+              <p><span class="lab">Câu chuyện</span>Điền một ô Sudoku lớn rất khó, nhưng kiểm tra một lời giải thì chỉ mất vài giây. Nếu một bài toán có lời giải kiểm tra nhanh (lớp NP), liệu nó có luôn giải được nhanh (lớp P)? Đây là một trong bảy Bài toán Thiên niên kỷ của Viện Toán Clay (năm 2000), mỗi bài có giải thưởng 1 triệu đô la Mỹ.</p>
+              <p><span class="lab t">Cú twist</span>Hầu hết nhà khoa học tin rằng \(P\neq NP\), nhưng sau hơn nửa thế kỷ vẫn chưa ai chứng minh được.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Nếu \(P=NP\): mật mã khóa công khai sụp đổ, đồng thời việc thiết kế thuốc, lập lịch vận chuyển và chứng minh định lý đều có thể được tự động hóa. Với khoa học dữ liệu, nhiều bài toán quen thuộc (người bán hàng rong, chọn tập đặc trưng) thuộc lớp NP-khó, nên ta thường dùng thuật toán xấp xỉ và heuristic.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/p-np.svg" alt="Biểu đồ Euler của P, NP, NP-đầy đủ và NP-khó">
+              <figcaption>Biểu đồ Euler của P, NP, NP-đầy đủ và NP-khó (nếu \(P\neq NP\)). Behnam Esfahbod, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:P_np_np-complete_np-hard.svg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: Clay Mathematics Institute, P vs NP Problem.</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 10 · Mô phỏng ngẫu nhiên</span>
+          <h2>Ngọn lửa trong Doom chỉ là một mảng số</h2>
+          <div class="fact-body wide-fig">
+            <div class="fact-text">
+              <p><span class="lab">Câu chuyện</span>Bản Doom cho PlayStation còn dư vài chu kỳ CPU, nên nhóm làm game thêm hiệu ứng lửa chuyển động. Không có vật lý nhiệt nào cả: màn hình là một mảng số từ 0 đến 36, mỗi số là một màu (trắng, vàng, cam, đỏ, đen).</p>
+              <p><span class="lab t">Cú twist</span>Hàng dưới cùng luôn là 36 (nóng nhất). Mỗi điểm truyền nhiệt cho điểm phía trên, lệch trái hay phải ngẫu nhiên và nguội đi 0 hoặc 1 mức. Chỉ một quy tắc cục bộ ấy là đủ để lửa bốc lên, lắc lư và tắt dần.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Đây là hiệu ứng demoscene kinh điển, ví dụ cho việc các quy tắc đơn giản, ngẫu nhiên, sinh ra hình dạng phức tạp.</p>
+            </div>
+            <figure class="fact-fig pix">
+              <img src="img/bai05/doomfire.png" alt="Ngọn lửa mô phỏng bằng quy tắc truyền nhiệt ngẫu nhiên">
+              <figcaption>Ảnh do chính đoạn mã bên cạnh sinh ra sau 70 bước.</figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: Fabien Sanglard, "How DOOM fire was done" (2018).</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 10 · Mã Python</span>
+          <h2>Cả ngọn lửa nằm trong 11 dòng mã</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)">
+            <div>
+              <pre class="demo-code xs"><code class="language-python" data-trim>
+W, H, MAX = 110, 64, 36                  # rộng, cao, nhiệt độ tối đa
+rng = np.random.default_rng(7)
+fire = np.zeros((H, W), int)
+fire[-1, :] = MAX                        # hàng dưới cùng: nguồn nhiệt cực đại
+
+for frame in range(70):
+    for y in range(1, H):
+        for x in range(W):
+            r = int(rng.integers(0, 4))  # 0..3
+            to = x - r + 1               # lệch ngang ngẫu nhiên
+            if 0 &lt;= to &lt; W:
+</code></pre>
+            </div>
+            <div class="fact-text">
+              <p><span class="lab m">Quy tắc</span>Với mỗi điểm \((x,y)\) và số ngẫu nhiên \(r\in\{0,1,2,3\}\):</p>
+              <div class="formula">\(\begin{aligned}\text{ô mới}&=(x-r+1,\;y-1)\\ \text{nhiệt mới}&=\text{nhiệt}-(r \bmod 2)\end{aligned}\)</div>
+              <p>Nhiệt đi lên một hàng, lệch ngang tối đa một ô, và nguội đi 0 hoặc 1 mức. Hàng đáy giữ nguyên ở mức 36 nên lửa không bao giờ tắt.</p>
+              <p><span class="lab r">Kết quả</span>Sau 70 bước, nhiệt độ ở cột giữa giảm dần từ đáy lên đỉnh, đúng như ngọn lửa thật:</p>
+              <pre class="result-out sm wrap">Nhiệt độ cột giữa (từ đáy lên đỉnh):
+[36, 28, 25, 22, 15, 0, 0, 0]</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 11 · Xấp xỉ số học</span>
+          <h2>Căn bậc hai nghịch đảo nhanh của Quake III</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Đồ họa 3D cần \(1/\sqrt{x}\) để chuẩn hóa hàng triệu vectơ mỗi khung hình. Các bit của số thực dấu phẩy động xấp xỉ \(\log_2 x\), mà \(\log_2\frac{1}{\sqrt x}=-\tfrac12\log_2 x\). Nên chỉ cần dịch bit sang phải một vị trí rồi lấy hằng số trừ đi.</p>
+              <p><span class="lab">Câu chuyện</span>Mã nguồn <em>Quake III Arena</em>, công bố năm 2005, chứa một hàm với con số kỳ lạ <code>0x5F3759DF</code> và dòng chú thích "what the fuck?".</p>
+              <p><span class="lab t">Cú twist</span>Hàm không chia, không khai căn; chỉ dùng phép dịch bit, phép trừ và một bước lặp Newton. Mã thường bị gán cho John Carmack, nhưng tác giả gốc đến nay vẫn chưa rõ.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Giúp game thời đó chạy mượt hơn. Ngày nay phần cứng đã có lệnh căn nghịch đảo riêng nên thủ thuật chủ yếu còn giá trị lịch sử và giáo dục.</p>
+            </div>
+            <div class="fact-text">
+              <pre class="demo-code xs"><code class="language-c" data-trim>
+float Q_rsqrt( float number )
+{
+    long i;
+    float x2, y;
+    const float threehalfs = 1.5F;
+
+    x2 = number * 0.5F;
+    y  = number;
+    i  = * ( long * ) &amp;y;                 // đọc bit của số thực
+    i  = 0x5f3759df - ( i &gt;&gt; 1 );        // con số ma thuật
+    y  = * ( float * ) &amp;i;
+    y  = y * ( threehalfs - ( x2 * y * y ) ); // lặp Newton lần 1
+    return y;
+}
+</code></pre>
+              <p style="font-size:0.78em;color:#555">Mã C gốc của id Software (giữ nguyên, chú thích dịch sang tiếng Việt).</p>
+            </div>
+          </div>
+          <p class="source">Nguồn: Wikipedia, Fast inverse square root.</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 11 · Kiểm chứng bằng Python</span>
+          <h2>Chạy thử: sai số chỉ 0,175%</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+            <div>
+              <pre class="demo-code xs"><code class="language-python" data-trim>
+import struct
+
+def fast_inv_sqrt(x):
+    i = struct.unpack(&quot;&lt;i&quot;, struct.pack(&quot;&lt;f&quot;, x))[0]   # đọc 32 bit của số thực như số nguyên
+    i = 0x5F3759DF - (i &gt;&gt; 1)                          # &quot;con số ma thuật&quot;
+    y = struct.unpack(&quot;&lt;f&quot;, struct.pack(&quot;&lt;i&quot;, i))[0]   # đọc ngược lại thành số thực
+    return y, y * (1.5 - 0.5 * x * y * y)              # xấp xỉ thô, sau 1 bước Newton
+
+</code></pre>
+              <p class="fact-text" style="margin-top:0.6em"><span class="lab r">Kết quả</span>Giá trị thô sai tới 3,44%, nhưng chỉ một bước Newton kéo sai số xuống 0,175%, đủ tốt cho đồ họa thời gian thực.</p>
+            </div>
+            <div>
+              <pre class="result-out sm">        x        thô  sau Newton  chính xác
+     0.25   1.932430    1.996614   2.000000
+     2.00   0.716215    0.706930   0.707107
+    10.00   0.326858    0.315686   0.316228
+   100.00   0.103199    0.099845   0.100000
+ 12345.00   0.009211    0.008993   0.009000
+Sai số tương đối lớn nhất: thô 3.44%, sau 1 bước Newton 0.175%</pre>
+              <p class="fact-text" style="margin-top:0.6em"><span class="lab m">Kiểm tra</span>Sai số quét trên \(x\) từ 0,01 đến 2000.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 12 · Mã sửa lỗi</span>
+          <h2>Mã QR bị che một phần tư vẫn đọc được</h2>
+          <div class="fact-body wide-fig">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Mã Reed–Solomon trên trường hữu hạn \(GF(2^8)\): thêm \(2t\) byte dư thừa thì sửa được \(t\) byte sai.</p>
+              <p><span class="lab">Câu chuyện</span>Mã QR bị rách, bẩn hay in đè logo ở giữa mà điện thoại vẫn quét được. Có bốn mức sửa lỗi: L khoảng 7%, M 15%, Q 25% và H 30% số byte dữ liệu.</p>
+              <p><span class="lab t">Cú twist</span>"Mất 30%" là mất 30% số <em>byte</em>, không phải che đâu cũng được 30% diện tích. Ảnh bên cạnh là mã mức Q bị hỏng 15 trong 70 byte vẫn đọc được: mã sửa theo byte, không theo từng bit.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Cùng nền tảng toán học ấy đứng sau đĩa CD, DVD và truyền thông với tàu vũ trụ.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/qr-damaged.jpg" alt="Mã QR bị hỏng một góc vẫn đọc được" style="max-height:330px">
+              <figcaption>Mã QR mức Q bị hỏng 15 trong 70 byte vẫn đọc được. CC0, <a href="https://commons.wikimedia.org/wiki/File:QR_Code_Damaged.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: Wikipedia, QR code (Error correction).</p>
+        </section>
+
+        <section class="fact">
+          <span class="fact-no">Sự thật 12 · Thí nghiệm</span>
+          <h2>Thử che mã QR bằng một hình vuông ở góc</h2>
+          <div class="fact-body wide-fig">
+            <div>
+              <pre class="result-out sm"> Mức  diện tích mất  kết quả
+   L           10%  không đọc được
+   L           20%  không đọc được
+   L           25%  không đọc được
+   L           30%  không đọc được
+   M           10%  đọc đúng
+   M           20%  không đọc được
+   M           25%  không đọc được
+   M           30%  không đọc được
+   Q           10%  đọc đúng
+   Q           20%  đọc đúng
+   Q           25%  không đọc được
+   Q           30%  không đọc được
+   H           10%  đọc đúng
+   H           20%  đọc đúng
+   H           25%  đọc đúng
+   H           30%  không đọc được
+Mức H: đọc đúng đến khoảng 25% diện tích bị che</pre>
+              <p class="fact-text"><span class="lab r">Kết quả</span>Mức H đọc đúng khi mất 25% diện tích mã, nhưng không đọc được ở 30%. Giới hạn lý thuyết 30% là số byte, còn hình vuông che cả mẫu căn chỉnh, nên bộ giải mã của OpenCV thất bại sớm hơn. Điện thoại có thể khác.</p>
+            </div>
+            <figure class="fact-fig pix">
+              <img src="img/bai05/qr-damaged-h.png" alt="Mã QR mức H bị che 25% diện tích" style="max-height:360px">
+              <figcaption>Mã mức H bị che 25% diện tích, vẫn đọc đúng. Ảnh do mã Python tạo ra.</figcaption>
+            </figure>
+          </div>
+        </section>
+      </section>
+
+
+      <section>
+        <section>
+          <h1><span class="text-light">Phần 3</span><br>Thảo luận</h1>
+          <p class="text-light">19 chủ đề để sinh viên tự xây dựng mô phỏng, thử nghiệm và thảo luận<br>toán học đứng sau mỗi bài toán.</p>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 1 · Xác suất và mô phỏng</span>
+          <h2>Mô phỏng giao thông bằng xác suất</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Tại sao một con đường có thể tắc nghẽn dù không xảy ra tai nạn?</p>
+              <p><span class="lab r">Sinh viên xây dựng</span></p>
+              <ul class="cols2"><li>Mỗi xe có vận tốc và khoảng cách an toàn</li><li>Xác suất giảm tốc</li><li>Xác suất tăng tốc</li><li>Quy tắc chuyển làn</li><li>Mật độ phương tiện ảnh hưởng đến lưu lượng</li></ul>
+              <p><span class="lab m">Toán học</span>Probability Distribution, Markov Chain, Cellular Automata, Monte Carlo Simulation.</p>
+              <p><span class="lab i">Ứng dụng</span>Tối ưu đèn giao thông, dự báo ùn tắc, mô phỏng giao thông đô thị.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/traffic.png" alt="Mô phỏng giao thông bằng xác suất" style="max-height:380px">
+              <figcaption>Mô hình Nagel–Schreckenberg do mã Python của chúng tôi chạy: các vệt đỏ là sóng ùn tắc lan ngược chiều xe chạy.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 2 · Xác suất và mô phỏng</span>
+          <h2>Lan truyền thông tin trên mạng xã hội</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Một bài viết có thể lan truyền đến hàng triệu người như thế nào?</p>
+              <p><span class="lab r">Mô hình hóa</span></p>
+              <ul class="cols2"><li>Mỗi người là một node</li><li>Mỗi quan hệ là một edge</li><li>Mỗi người có xác suất chia sẻ bài viết</li><li>Người đã xem có xác suất tiếp tục chia sẻ</li><li>Một số người có mức độ ảnh hưởng cao hơn</li></ul>
+              <p><span class="lab m">Thuật toán</span>Independent Cascade Model, Linear Threshold Model, Monte Carlo Simulation, Epidemic Models (SIR).</p>
+              <p><span class="lab i">Ứng dụng</span>Viral Marketing, quảng cáo, phát hiện tin giả, phân tích hành vi người dùng.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/cascade.png" alt="Lan truyền thông tin trên mạng xã hội" style="max-height:380px">
+              <figcaption>Mô hình Independent Cascade trên đồ thị ngẫu nhiên; node càng lớn càng có nhiều quan hệ.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 3 · Xác suất và mô phỏng</span>
+          <h2>Phát hiện gian lận bằng Anomaly Detection</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Một giao dịch có bình thường hay không?</p>
+              <p><span class="lab r">Dữ liệu giả lập</span>Số tiền, thời gian, địa điểm, tần suất giao dịch, khoảng cách giữa các giao dịch.</p>
+              <p><span class="lab m">Sinh viên khám phá</span>Gaussian Distribution, Z-score, Bayesian Probability, Multivariate Gaussian, Isolation Forest.</p>
+              <p><span class="lab i">Ứng dụng</span>Phát hiện gian lận ngân hàng, giao dịch bất thường, xâm nhập hệ thống.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/fraud.png" alt="Phát hiện gian lận bằng Anomaly Detection" style="max-height:380px">
+              <figcaption>Dữ liệu giao dịch giả lập; đường nét đứt là ranh giới Mahalanobis, các dấu × đỏ là giao dịch bất thường.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 4 · Xác suất và mô phỏng</span>
+          <h2>Mê cung ngẫu nhiên và tìm đường</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Làm thế nào tạo ra vô số mê cung khác nhau và tìm đường đi ngắn nhất?</p>
+              <p><span class="lab r">Hai phần</span></p>
+              <ul class=""><li>Sinh mê cung ngẫu nhiên bằng Randomized DFS hoặc Randomized Prim</li><li>Tìm đường bằng BFS, Dijkstra, A*</li></ul>
+              <p><span class="lab m">Có thể bổ sung</span>Monte Carlo Tree Search, Randomized Backtracking.</p>
+              <p><span class="lab i">Ứng dụng</span>Game AI, robot navigation, lập kế hoạch đường đi.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/maze.png" alt="Mê cung ngẫu nhiên và tìm đường" style="max-height:380px">
+              <figcaption>Mê cung do Randomized DFS sinh ra; đường đỏ là lối đi ngắn nhất tìm bằng BFS.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 5 · Xác suất và mô phỏng</span>
+          <h2>Hệ thống đề xuất bằng Multi-Armed Bandit</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Một website có 5 quảng cáo, làm sao biết quảng cáo nào hiệu quả nhất mà không cần thử toàn bộ?</p>
+              <p><span class="lab r">Mỗi quảng cáo là một máy đánh bạc</span></p>
+              <ul class=""><li>Mỗi lần hiển thị có xác suất người dùng click</li><li>Thuật toán quan sát kết quả</li><li>Tự điều chỉnh lựa chọn quảng cáo</li></ul>
+              <p><span class="lab m">Sinh viên so sánh</span>Epsilon-Greedy, UCB, Thompson Sampling.</p>
+              <p><span class="lab i">Ứng dụng</span>A/B Testing, quảng cáo trực tuyến, recommendation system, tối ưu trải nghiệm người dùng.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/bandit.png" alt="Hệ thống đề xuất bằng Multi-Armed Bandit" style="max-height:380px">
+              <figcaption>Mô phỏng 5 quảng cáo có tỉ lệ click khác nhau; đường càng thấp càng ít "tiếc nuối".</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 6 · Xác suất và mô phỏng</span>
+          <h2>Ước lượng số Pi bằng Monte Carlo</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Bài dễ triển khai nhưng rất tốt để mở đầu: phát sinh hàng triệu điểm ngẫu nhiên trong hình vuông chứa đường tròn đơn vị.</p>
+              <div class="formula">\(\pi\approx 4\,\dfrac{N_{\text{inside}}}{N_{\text{total}}}\)</div>
+              <p><span class="lab m">Sinh viên nghiên cứu</span>Luật số lớn, hội tụ xác suất, sai số ước lượng, Confidence Interval, Importance Sampling.</p>
+              <p><span class="lab i">Ứng dụng</span>Mô phỏng tài chính, vật lý, rendering, tích phân số.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/pi.png" alt="Ước lượng số Pi bằng Monte Carlo" style="max-height:380px">
+              <figcaption>3000 điểm ngẫu nhiên trong hình vuông đơn vị; điểm xanh nằm trong đường tròn.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 7 · Xác suất và mô phỏng</span>
+          <h2>Mô phỏng hàng đợi và tối ưu quầy phục vụ</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Một siêu thị có 3 quầy thanh toán. Nên phân khách vào từng quầy hay dùng một hàng đợi chung?</p>
+              <p><span class="lab r">Sinh viên tự mô phỏng</span></p>
+              <ul class=""><li>Khách đến theo phân phối Poisson</li><li>Thời gian phục vụ theo phân phối Exponential</li><li>Số quầy phục vụ thay đổi</li><li>Khách có thể bỏ hàng nếu chờ quá lâu</li></ul>
+              <p><span class="lab m">Toán học</span>Poisson Process, Exponential Distribution, Markov Chain, Queueing Theory (M/M/1, M/M/c).</p>
+              <p><span class="lab i">Ứng dụng</span>Bệnh viện, ngân hàng, tổng đài, máy chủ web, hệ thống xử lý request.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/queue.png" alt="Mô phỏng hàng đợi và tối ưu quầy phục vụ" style="max-height:380px">
+              <figcaption>So sánh lý thuyết: 3 hàng riêng (3 × M/M/1) với 1 hàng chung (M/M/3) khi quầy ngày càng bận.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 8 · Xác suất và mô phỏng</span>
+          <h2>Tạo mật khẩu và kiểm tra độ an toàn</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Hai mật khẩu có cùng độ dài nhưng tại sao độ an toàn khác nhau?</p>
+              <p><span class="lab r">Sinh viên tìm hiểu</span></p>
+              <ul class="cols2"><li>Xác suất đoán trúng mật khẩu</li><li>Entropy của Shannon</li><li>Phân phối xác suất của ký tự</li><li>Brute-force search</li><li>Birthday Paradox</li></ul>
+              <p><span class="lab m">Có thể làm</span>Công cụ tính entropy và mô phỏng thời gian dò mật khẩu.</p>
+              <p><span class="lab i">Ứng dụng</span>Cybersecurity, xác thực, bảo mật dữ liệu.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/password.png" alt="Tạo mật khẩu và kiểm tra độ an toàn" style="max-height:380px">
+              <figcaption>Entropy lý thuyết của mật khẩu chọn ngẫu nhiên đều; mật khẩu do người đặt thường thấp hơn nhiều.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 9 · Xác suất và mô phỏng</span>
+          <h2>Bản đồ nhiệt và vị trí người dùng</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Từ vài nghìn vị trí check-in, làm sao biết khu vực nào đông người nhất?</p>
+              <p><span class="lab r">Sinh viên</span></p>
+              <ul class="cols2"><li>Sinh dữ liệu vị trí</li><li>Tạo histogram 2D</li><li>Dùng Kernel Density Estimation</li><li>Thử Gaussian Kernel</li><li>So sánh bandwidth</li><li>Phát hiện các vùng tập trung</li></ul>
+              <p><span class="lab i">Ứng dụng</span>Phân tích vị trí khách hàng, quy hoạch đô thị, tối ưu vị trí cửa hàng, phân tích mật độ dân cư.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/heatmap.png" alt="Bản đồ nhiệt và vị trí người dùng" style="max-height:380px">
+              <figcaption>Từ các điểm check-in rời rạc (trái) đến bản đồ mật độ liên tục bằng KDE (phải).</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 10 · Đại số tuyến tính và đồ thị</span>
+          <h2>Xây dựng Google PageRank từ đầu</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Có 1.000 trang web, làm thế nào xác định trang nào quan trọng nhất?</p>
+              <p><span class="lab m">Cần khám phá</span>Directed Graph, Transition Probability Matrix, Markov Chain, Eigenvector, Power Iteration, Damping Factor.</p>
+              <div class="formula">\(\mathbf{r}=dP^{T}\mathbf{r}+\dfrac{1-d}{N}\mathbf{1}\)</div>
+              <p><span class="lab r">Thử nghiệm</span>Thay đổi cấu trúc mạng và damping factor, thêm các trang có nhiều liên kết, quan sát thứ hạng thay đổi.</p>
+              <p><span class="lab i">Ứng dụng</span>Search Engine, xếp hạng tài liệu, đánh giá độ quan trọng của node trong mạng.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/pagerank.png" alt="Xây dựng Google PageRank từ đầu" style="max-height:380px">
+              <figcaption>Đồ thị 10 trang; kích thước và màu node tỉ lệ với PageRank tính bằng Power Iteration (d = 0,85).</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 11 · Đại số tuyến tính và đồ thị</span>
+          <h2>Tìm ảnh tương tự bằng Vector Space</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Người dùng tải ảnh chiếc giày lên, hệ thống tìm những chiếc giày tương tự trong kho sản phẩm (không cần Deep Learning).</p>
+              <p><span class="lab r">Các bước</span></p>
+              <ul class="cols2"><li>Biểu diễn mỗi ảnh bằng vectơ đặc trưng màu sắc</li><li>Chuẩn hóa vectơ</li><li>Tính khoảng cách giữa các vectơ</li><li>Tìm Top-K ảnh gần nhất</li></ul>
+              <p><span class="lab m">Khái niệm</span>Vector Representation, Euclidean Distance, Cosine Similarity, Dot Product, Nearest Neighbor, Matrix Operations.</p>
+              <p><span class="lab t">Nâng cấp</span>Dùng PCA hoặc embedding từ một mô hình pretrained.</p>
+              <p><span class="lab i">Ứng dụng</span>E-commerce, tìm kiếm hình ảnh, recommendation, tìm kiếm tài liệu.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/imgsim.png" alt="Tìm ảnh tương tự bằng Vector Space" style="max-height:380px">
+              <figcaption>Mỗi ảnh là một điểm trong không gian đặc trưng; các ảnh gần ảnh truy vấn nhất được chọn ra.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 12 · Đại số tuyến tính và đồ thị</span>
+          <h2>Hệ gợi ý bằng Matrix Factorization</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Netflix làm thế nào đề xuất phim khi chưa biết người dùng thích phim nào?</p>
+              <div class="formula">\(R\in\mathbb{R}^{m\times n},\qquad R\approx UV^{T}\)</div>
+              <p><span class="lab ">Ký hiệu</span>\(m\) là số người dùng, \(n\) là số sản phẩm, \(R_{ij}\) là đánh giá của người dùng \(i\) cho sản phẩm \(j\).</p>
+              <p><span class="lab m">Sinh viên tìm hiểu</span>Matrix Factorization, Low-rank Approximation, Gradient Descent, Mean Squared Error, Regularization; sau đó dự đoán các ô còn trống và đề xuất sản phẩm.</p>
+              <p><span class="lab i">Ứng dụng</span>Netflix, Spotify, Shopee, TikTok, thương mại điện tử.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/matfac.png" alt="Hệ gợi ý bằng Matrix Factorization" style="max-height:380px">
+              <figcaption>Giấu 60% đánh giá, phân rã hạng 2 bằng Gradient Descent rồi dự đoán các ô còn trống.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 13 · Đại số tuyến tính và đồ thị</span>
+          <h2>Phát hiện cộng đồng bằng Eigenvectors</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Một mạng xã hội có hàng nghìn người, làm sao tìm ra những nhóm người thường xuyên tương tác với nhau?</p>
+              <p><span class="lab m">Sinh viên nghiên cứu</span>Adjacency Matrix, Degree Matrix, Graph Laplacian, Eigenvalues, Eigenvectors, Spectral Clustering.</p>
+              <div class="formula">\(L=D-A\)</div>
+              <p><span class="lab r">Cách làm</span>Dùng các eigenvectors ứng với những eigenvalues nhỏ nhất để biểu diễn các node, rồi thực hiện clustering.</p>
+              <p><span class="lab i">Ứng dụng</span>Social Network Analysis, phát hiện nhóm khách hàng, phát hiện cộng đồng, phân tích mạng lưới tội phạm.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/spectral.png" alt="Phát hiện cộng đồng bằng Eigenvectors" style="max-height:380px">
+              <figcaption>Ba nhóm sinh ngẫu nhiên; vectơ riêng của Laplacian tách các node thành ba cụm rõ rệt.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 14 · Vectơ, xác suất và xếp hạng</span>
+          <h2>Đàn chim: chuyển động tự nhiên</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Làm thế nào mô phỏng hàng nghìn con chim bay thành đàn mà không cần điều khiển từng con?</p>
+              <p><span class="lab r">Mỗi đối tượng có vectơ vị trí và vận tốc; ba quy tắc</span></p>
+              <ul class=""><li>Separation: tránh va chạm</li><li>Alignment: điều chỉnh hướng theo hàng xóm</li><li>Cohesion: di chuyển về trung tâm nhóm</li></ul>
+              <p><span class="lab m">Toán học</span>Vector Algebra, Probability, Random Walk, Spatial Neighborhood, Vector Normalization; thêm nhiễu ngẫu nhiên để chuyển động tự nhiên hơn.</p>
+              <p><span class="lab i">Ứng dụng</span>Game, phim hoạt hình, mô phỏng đám đông, robotics.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/boids.png" alt="Đàn chim: chuyển động tự nhiên" style="max-height:380px">
+              <figcaption>Mô phỏng 140 đối tượng theo ba quy tắc Separation, Alignment, Cohesion cộng nhiễu ngẫu nhiên.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 15 · Vectơ, xác suất và xếp hạng</span>
+          <h2>Tìm kiếm và xếp hạng sản phẩm</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Khi tìm kiếm từ khóa "giày thể thao", làm sao xếp hạng 100.000 sản phẩm?</p>
+              <p><span class="lab r">Sinh viên tự xây dựng</span></p>
+              <ul class=""><li>Biểu diễn sản phẩm và truy vấn bằng vectơ</li><li>Tính Cosine Similarity</li><li>Kết hợp độ tương đồng, độ phổ biến và xác suất click</li><li>Xếp hạng Top-K</li></ul>
+              <p><span class="lab m">Mở rộng</span>TF-IDF, BM25, Vector Search, Learning to Rank, Bayesian Ranking.</p>
+              <p><span class="lab i">Ứng dụng</span>Shopee, Amazon, Google Search, hệ thống tìm kiếm nội bộ.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/ranking.png" alt="Tìm kiếm và xếp hạng sản phẩm" style="max-height:380px">
+              <figcaption>Điểm xếp hạng là tổ hợp có trọng số của độ tương đồng, độ phổ biến và xác suất click (số liệu minh họa).</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 16 · Vectơ, xác suất và xếp hạng</span>
+          <h2>Phát hiện tin giả bằng Bayesian Network</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Một tin tức có khả năng là giả hay thật dựa trên nguồn tin, nội dung, số lượng người chia sẻ và lịch sử của tác giả?</p>
+              <p><span class="lab r">Mô hình xác suất</span></p>
+              <ul class=""><li>Nguồn tin đáng tin cậy hay không</li><li>Tác giả có lịch sử đăng tin sai hay không</li><li>Có bao nhiêu người chia sẻ</li><li>Nội dung có chứa các dấu hiệu đáng ngờ</li></ul>
+              <p><span class="lab m">Sinh viên tìm hiểu</span>Conditional Probability, Bayes' Theorem, Bayesian Network, Naive Bayes, Probabilistic Graphical Models.</p>
+              <p><span class="lab i">Ứng dụng</span>Kiểm duyệt nội dung, phát hiện spam, phân tích rủi ro.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/bayes.png" alt="Phát hiện tin giả bằng Bayesian Network" style="max-height:380px">
+              <figcaption>Sơ đồ minh họa: bốn yếu tố quan sát được cùng tác động lên xác suất một tin là giả.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 17 · Phân cụm và độ tương đồng</span>
+          <h2>Tối ưu vị trí đặt kho hàng</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Có vài trăm khách hàng rải trên bản đồ, nên đặt 3 kho ở đâu để tổng quãng đường giao hàng nhỏ nhất?</p>
+              <p><span class="lab m">Toán học</span>K-means, Geometry, Optimization.</p>
+              <p><span class="lab r">Cách làm</span>Sinh vị trí khách hàng giả lập, chạy K-means, rồi so sánh với các vị trí kho chọn bằng tay.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/warehouse.png" alt="Tối ưu vị trí đặt kho hàng" style="max-height:380px">
+              <figcaption>K-means đặt 3 kho (ngôi sao đỏ) sao cho khoảng cách từ khách hàng đến kho gần nhất nhỏ.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 18 · Phân cụm và độ tương đồng</span>
+          <h2>Phân cụm khách hàng</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Từ lịch sử mua hàng, làm sao chia khách hàng thành vài nhóm có hành vi giống nhau?</p>
+              <p><span class="lab m">Toán học</span>K-means, Euclidean Distance.</p>
+              <p><span class="lab r">Cách làm</span>Chuẩn hóa các đặc trưng (tần suất mua, chi tiêu), chạy K-means rồi đặt tên và mô tả từng nhóm.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/customers.png" alt="Phân cụm khách hàng" style="max-height:380px">
+              <figcaption>K-means chia khách hàng theo tần suất mua và mức chi tiêu; dấu X đỏ là tâm cụm.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fact topic">
+          <span class="fact-no">Chủ đề 19 · Phân cụm và độ tương đồng</span>
+          <h2>Phát hiện đạo văn</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab ">Bài toán</span>Làm sao tìm hai văn bản giống nhau trong hàng triệu văn bản mà không phải so sánh từng cặp?</p>
+              <p><span class="lab m">Toán học</span>TF-IDF, Cosine Similarity, MinHash.</p>
+              <p><span class="lab r">Cách làm</span>Cắt văn bản thành các cụm từ (shingle), tính độ tương đồng Jaccard, rồi dùng MinHash để rút gọn.</p>
+            </div>
+            <figure class="fact-fig">
+              <img src="img/bai05/topics/plagiarism.png" alt="Phát hiện đạo văn" style="max-height:380px">
+              <figcaption>Độ tương đồng Jaccard giữa các cụm 3 từ: văn bản A và B gần như trùng, E chép một phần của A.</figcaption>
+            </figure>
+          </div>
+        </section>
+      </section>
+
+      <div class="footer">
+        Giới thiệu khoa học dữ liệu · Bài 5: Thảo luận về toán học trong khoa học dữ liệu
+      </div>
+    </div>
+  </div>
+
+  <script src="revealjs/dist/reveal.js"></script>
+  <script src="plugin/highlight/highlight.js"></script>
+  <script src="plugin/math/math.js"></script>
+  <script>
+    Reveal.initialize({
+      controlsLayout: "edges",
+      slideNumber: true,
+      hash: true,
+      hashOneBasedIndex: true,
+      katex: { local: "plugin/katex" },
+      plugins: [RevealHighlight, RevealMath.KaTeX],
+      width: 1100,
+      height: 700,
+      margin: 0.04
+    });
+  </script>
+</body>
+
+</html>

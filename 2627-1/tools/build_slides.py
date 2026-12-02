@@ -31,6 +31,12 @@ DECKS = {
         "title": "Khoa học dữ liệu | Bài 4: Toán học trong khoa học dữ liệu (phần 2)",
         "footer": "Giới thiệu khoa học dữ liệu · Bài 4: Toán học trong khoa học dữ liệu (phần 2)",
     },
+    "bai-05": {
+        "out": "bai-05-thao-luan-toan-hoc-trong-khoa-hoc-du-lieu.html",
+        "title": "Khoa học dữ liệu | Bài 5: Thảo luận về toán học trong khoa học dữ liệu",
+        "footer": "Giới thiệu khoa học dữ liệu · Bài 5: Thảo luận về toán học trong khoa học dữ liệu",
+        "css": "bai-05.css",
+    },
     "vast": {
         "out": "vastopolis-dieu-tra-dich-benh.html",
         "title": "Khoa học dữ liệu | Vụ án Vastopolis: điều tra dịch bệnh bằng dữ liệu",

@@ -385,15 +385,15 @@
   "bytes": 20533
  },
  "riemann": {
-  "file": "riemann.jpeg",
-  "folder": "lec04",
-  "commons_title": "File:Georg Friedrich Bernhard Riemann.jpeg",
-  "page": "https://commons.wikimedia.org/wiki/File:Georg_Friedrich_Bernhard_Riemann.jpeg",
-  "artist": "",
-  "license": "Public domain",
-  "date": "1863",
-  "description": "An Image of en:Georg Friedrich Bernhard Riemann taken in 1863",
-  "bytes": 71098
+  "file": "riemann.jpg",
+  "folder": "bai05",
+  "commons_title": "File:C.F Bernhard Riemann.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:C.F_Bernhard_Riemann.jpg",
+  "artist": "Aliva Sahoo",
+  "license": "CC BY-SA 4.0",
+  "date": "2025-11-04",
+  "description": "The image is a portrait of Bernhard Riemann, a 19th-century German mathematician. He is known for his significant contributions to several fields of mathematics, including analysis, number theory, and",
+  "bytes": 71133
  },
  "poincare": {
   "file": "poincare.jpg",
@@ -614,5 +614,159 @@
   "date": "1 Aug 2002 (as metadata)",
   "description": "Portrait of en:Edsger W. Dijkstra, one of the greatest mathematicians in the history of modern mathematics.",
   "bytes": 113506
+ },
+ "karatsuba": {
+  "file": "karatsuba.jpg",
+  "folder": "bai05",
+  "commons_title": "File:A.A.Karatsuba.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A.A.Karatsuba.jpg",
+  "artist": "AliceNovak",
+  "license": "CC BY-SA 3.0",
+  "date": "2000",
+  "description": "Anatolii Alexeevich Karatsuba",
+  "bytes": 89401
+ },
+ "odometer": {
+  "file": "odometer.jpg",
+  "folder": "bai05",
+  "commons_title": "File:Odometer rollover.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Odometer_rollover.jpg",
+  "artist": "Hellbus",
+  "license": "Public domain",
+  "date": "2006-01-24",
+  "description": "After 99,999.9 miles the odometer in my 1976 Nova rolls back to all zeroes. Everything old is new again! If you're wondering why the transmission indicator is in park it's because I'd drive a short di",
+  "bytes": 326164
+ },
+ "shor": {
+  "file": "shor.png",
+  "folder": "bai05",
+  "commons_title": "File:Peter Shor 2017 Dirac Medal Award Ceremony.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Peter_Shor_2017_Dirac_Medal_Award_Ceremony.png",
+  "artist": "International Centre for Theoretical Physics",
+  "license": "CC BY 3.0",
+  "date": "2018-03-14",
+  "description": "Peter Shor speaking after receiving the 2017 Dirac Medal from the ICTP.",
+  "bytes": 398249
+ },
+ "ibm-quantum": {
+  "file": "ibm-quantum.jpg",
+  "folder": "bai05",
+  "commons_title": "File:IBM Quantum System One.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:IBM_Quantum_System_One.jpg",
+  "artist": "OJB Quantum",
+  "license": "CC BY 4.0",
+  "date": "2024-05-22 11:25:29",
+  "description": "Photo of an IBM Quantum System One, taken at the ThinkLab of IBM's TJ Watson Research Center in Yorktown Heights, New York.",
+  "bytes": 369138
+ },
+ "mersenne": {
+  "file": "mersenne.jpg",
+  "folder": "bai05",
+  "commons_title": "File:MarinMersenne.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:MarinMersenne.jpg",
+  "artist": "Philippe de Champaigne",
+  "license": "Public domain",
+  "date": "",
+  "description": "Marin Mersenne (1588-1648)",
+  "bytes": 26898
+ },
+ "p-np": {
+  "file": "p-np.svg",
+  "folder": "bai05",
+  "commons_title": "File:P np np-complete np-hard.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:P_np_np-complete_np-hard.svg",
+  "artist": "Behnam Esfahbod",
+  "license": "CC BY-SA 3.0",
+  "date": "2007-11-01",
+  "description": "Euler diagram for P, NP, NP-Complete, and NP-Hard set of problems.",
+  "bytes": 19551
+ },
+ "qr-damaged": {
+  "file": "qr-damaged.jpg",
+  "folder": "bai05",
+  "commons_title": "File:QR Code Damaged.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:QR_Code_Damaged.jpg",
+  "artist": "",
+  "license": "CC0",
+  "date": "2012-02-27 16:45",
+  "description": "Still readable QR Code, with error correction level \"Q\" (25%), damaged in 15 bytes of a total 70 split into two blocks. The damage is within the allowed limit of 9 bytes per block of 35. The content i",
+  "bytes": 239015
+ },
+ "qr-damaged-2": {
+  "file": "qr-damaged-2.png",
+  "folder": "bai05",
+  "commons_title": "File:QR code version 2-M damaged not yet.png",
+  "page": "https://commons.wikimedia.org/wiki/File:QR_code_version_2-M_damaged_not_yet.png",
+  "artist": "Tim2007viatge",
+  "license": "CC BY-SA 4.0",
+  "date": "2022-05-13",
+  "description": "QR code (version 2-M) for comparison with other images where the same QR code is damaged. The series of 4 images shows that correction considers bytes, not bits.  QR code content = \"QRRedundantRobust\"",
+  "bytes": 63291
+ },
+ "benford": {
+  "file": "benford.svg",
+  "folder": "bai05",
+  "commons_title": "File:Rozklad benforda.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rozklad_benforda.svg",
+  "artist": "Gknor",
+  "license": "Public domain",
+  "date": "2008-08-06",
+  "description": "Benford's distribution",
+  "bytes": 13742
+ },
+ "benford-2": {
+  "file": "benford-2.png",
+  "folder": "bai05",
+  "commons_title": "File:Benforddistrp.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Benforddistrp.png",
+  "artist": "",
+  "license": "CC BY-SA 3.0",
+  "date": "",
+  "description": "",
+  "bytes": 10181
+ },
+ "riemann-zeta": {
+  "file": "riemann-zeta.svg",
+  "folder": "bai05",
+  "commons_title": "File:RiemannCriticalLine.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:RiemannCriticalLine.svg",
+  "artist": "Slonzor",
+  "license": "Public domain",
+  "date": "2008-11-20",
+  "description": "Graph of real (red) and imaginary (blue) parts of the critical line Re(z)=1/2 of the Riemann zeta function.",
+  "bytes": 51259
+ },
+ "birthday": {
+  "file": "birthday.svg",
+  "folder": "bai05",
+  "commons_title": "File:Birthday paradox probability.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Birthday_paradox_probability.svg",
+  "artist": "Guillaume Jacquenot",
+  "license": "CC BY-SA 3.0",
+  "date": "2012-12-16 21:58:28",
+  "description": "In probability theory, the birthday paradox concerns the probability that, in a set of n randomly chosen people, some pair of them will have the same birthday. By the pigeonhole principle, the probabi",
+  "bytes": 52556
+ },
+ "simpson": {
+  "file": "simpson.svg",
+  "folder": "bai05",
+  "commons_title": "File:Simpson's paradox continuous.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Simpson%27s_paradox_continuous.svg",
+  "artist": "Schutz",
+  "license": "Public domain",
+  "date": "2007-06-14",
+  "description": "Illustration of the quantitative version of en:Simpson's paradox: a positive trend appears for two separate groups (blue and red), whereas a negative trend (black, dashed) appears when the groups are ",
+  "bytes": 18898
+ },
+ "survivor": {
+  "file": "survivor.png",
+  "folder": "bai05",
+  "commons_title": "File:Survivorship-bias.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Survivorship-bias.png",
+  "artist": "McGeddon",
+  "license": "CC BY-SA 4.0",
+  "date": "2016-11-12",
+  "description": "Illustration of hypothetical damage pattern on a WW2 bomber, dot pattern roughly based on that given at http://www.motherjones.com/kevin-drum/2010/09/counterintuitive-world which gives credit to Camer",
+  "bytes": 181044
  }
 }
