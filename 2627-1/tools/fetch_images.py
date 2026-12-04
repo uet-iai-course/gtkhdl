@@ -100,6 +100,7 @@ ITEMS = {
     "birthday": ("bai05", ["Birthday paradox probability.svg"], "Birthday paradox probability", 700),
     "simpson": ("bai05", ["Simpson's paradox continuous.svg"], "Simpson paradox", 700),
     "survivor": ("bai05", ["Survivorship-bias.png"], "Survivorship bias", 700),
+    "efron": ("bai05", ["Bradley Efron National Medal of Science 2007 (cropped).jpg"], "Bradley Efron", 500),
     "p-np": ("bai05", ["P np np-complete np-hard.svg"], "P NP NP-complete diagram", 700),
     "qr-damaged": ("bai05", ["QR Code Damaged.jpg"], "QR code damaged", 600),
     "qr-damaged-2": ("bai05", ["QR code version 2-M damaged not yet.png"], "QR code damaged", 600),

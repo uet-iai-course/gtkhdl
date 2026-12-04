@@ -1,0 +1,4 @@
+Trung vị mẫu: 9.95
+KTC 95% (bootstrap): [7.12; 13.81]
+Quan sát khác nhau mỗi mẫu: 63.8%
+Khi n lớn: 1 - 1/e = 63.2%

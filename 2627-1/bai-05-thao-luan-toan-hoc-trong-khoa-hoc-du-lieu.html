@@ -35,7 +35,7 @@
           <h2>Tổng quan buổi học</h2>
           <ol>
             <li>Kiến thức toán học trong các công việc khoa học dữ liệu thực tế: tám nhánh, mỗi nhánh hai công việc</li>
-            <li>Mười hai sự thật toán học thú vị, mỗi sự thật là một câu chuyện</li>
+            <li>Mười ba sự thật toán học thú vị, mỗi sự thật là một câu chuyện</li>
             <li>Mười chín chủ đề để sinh viên tự xây dựng mô phỏng và thảo luận</li>
           </ol>
           <p class="source">Nguồn được tra cứu và đọc lại ngày 02/11/2026; nội dung có thể đã đổi sau ngày đó.</p>
@@ -277,7 +277,7 @@
       <section>
         <section>
           <h1><span class="text-light">Phần 2</span><br>Các sự thật toán học thú vị</h1>
-          <p class="text-light">Mười hai câu chuyện ngắn: mỗi câu chuyện có một cú twist,<br>một kết quả và một tầm ảnh hưởng vượt ra ngoài toán học.</p>
+          <p class="text-light">Mười ba câu chuyện ngắn: mỗi câu chuyện có một cú twist,<br>một kết quả và một tầm ảnh hưởng vượt ra ngoài toán học.</p>
         </section>
 
         <section class="fact">
@@ -410,7 +410,31 @@ cánh                   20%              24%
           <p class="source">Nguồn: Wikipedia, Survivorship bias.</p>
         </section>
         <section class="fact">
-          <span class="fact-no">Sự thật 6 · Lý thuyết số và máy tính lượng tử</span>
+          <span class="fact-no">Sự thật 6 · Thống kê tính toán</span>
+          <h2>Bootstrap: tự kéo mình lên bằng dữ liệu</h2>
+          <div class="fact-body" style="grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)">
+            <div class="fact-text">
+              <p><span class="lab m">Toán học</span>Lấy lại mẫu có hoàn lại \(B\) lần, tính thống kê \(\hat\theta^*_b\) mỗi lần, rồi lấy phân vị:</p>
+              <div class="formula">\(\mathrm{KTC}_{95\%}=\big[\hat\theta^*_{(2{,}5\%)},\ \hat\theta^*_{(97{,}5\%)}\big]\)</div>
+              <p><span class="lab">Câu chuyện</span>Bạn chỉ có 30 mức thu nhập và muốn biết trung vị của chúng sai lệch bao nhiêu. Với trung bình đã có công thức sai số, nhưng với trung vị, hệ số tương quan hay một mô hình phức tạp thì gần như không có. Cách chuẩn là thu thêm mẫu mới, việc thường không làm nổi.</p>
+              <p><span class="lab t">Cú twist</span>Năm 1979, Bradley Efron đề xuất coi chính mẫu là "cả quần thể": rút lại 30 quan sát có hoàn lại, lặp hàng nghìn lần. Tên gọi mượn thành ngữ "tự kéo mình lên bằng dây giày". Mỗi mẫu lặp chỉ chứa khoảng 63,2% quan sát khác nhau, phần còn lại bị lặp.</p>
+              <p><span class="lab i">Ảnh hưởng</span>Sức máy tính thay cho công thức: có khoảng tin cậy cho mọi thống kê. Bootstrap cũng là nền của bagging và rừng ngẫu nhiên; phần 36,8% quan sát bị bỏ lại dùng để đánh giá mô hình.</p>
+            </div>
+            <div>
+              <figure class="fact-fig">
+                <img src="img/bai05/efron.jpg" alt="Bradley Efron" style="max-height:150px">
+                <figcaption>Bradley Efron, người đề xuất bootstrap. Phạm vi công cộng, <a href="https://commons.wikimedia.org/wiki/File:Bradley_Efron_National_Medal_of_Science_2007_(cropped).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+              </figure>
+              <pre class="result-out sm">Trung vị mẫu: 9.95
+KTC 95% (bootstrap): [7.12; 13.81]
+Quan sát khác nhau mỗi mẫu: 63.8%
+Khi n lớn: 1 - 1/e = 63.2%</pre>
+            </div>
+          </div>
+          <p class="source">Nguồn: B. Efron (1979), "Bootstrap methods: another look at the jackknife"; Wikipedia, Bootstrapping (statistics).</p>
+        </section>
+        <section class="fact">
+          <span class="fact-no">Sự thật 7 · Lý thuyết số và máy tính lượng tử</span>
           <h2>Shor: phá RSA trước khi có máy lượng tử</h2>
           <div class="fact-body wide-fig">
             <div class="fact-text">
@@ -428,7 +452,7 @@ cánh                   20%              24%
         </section>
 
         <section class="fact">
-          <span class="fact-no">Sự thật 7 · Số nguyên tố</span>
+          <span class="fact-no">Sự thật 8 · Số nguyên tố</span>
           <h2>Số nguyên tố lớn nhất thường là \(2^p-1\)</h2>
           <div class="fact-body">
             <div class="fact-text">
@@ -447,7 +471,7 @@ cánh                   20%              24%
         </section>
 
         <section class="fact">
-          <span class="fact-no">Sự thật 8 · Lý thuyết số và mật mã</span>
+          <span class="fact-no">Sự thật 9 · Lý thuyết số và mật mã</span>
           <h2>Miller–Rabin: xác suất hay tất định?</h2>
           <div class="fact-body">
             <div class="fact-text">
@@ -466,7 +490,7 @@ cánh                   20%              24%
         </section>
 
         <section class="fact">
-          <span class="fact-no">Sự thật 8 · Mã Python</span>
+          <span class="fact-no">Sự thật 9 · Mã Python</span>
           <h2>Phép thử Miller chạy thử bằng Python</h2>
           <div class="fact-body" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
             <div>
@@ -508,7 +532,7 @@ Nhân chứng nhỏ nhất lớn nhất: a = 3
           </div>
         </section>
         <section class="fact">
-          <span class="fact-no">Sự thật 9 · Độ phức tạp tính toán</span>
+          <span class="fact-no">Sự thật 10 · Độ phức tạp tính toán</span>
           <h2>P và NP: bài toán một triệu đô la</h2>
           <div class="fact-body wide-fig">
             <div class="fact-text">
@@ -526,7 +550,7 @@ Nhân chứng nhỏ nhất lớn nhất: a = 3
         </section>
 
         <section class="fact">
-          <span class="fact-no">Sự thật 10 · Mô phỏng ngẫu nhiên</span>
+          <span class="fact-no">Sự thật 11 · Mô phỏng ngẫu nhiên</span>
           <h2>Ngọn lửa trong Doom chỉ là một mảng số</h2>
           <div class="fact-body wide-fig">
             <div class="fact-text">
@@ -543,7 +567,7 @@ Nhân chứng nhỏ nhất lớn nhất: a = 3
         </section>
 
         <section class="fact">
-          <span class="fact-no">Sự thật 10 · Mã Python</span>
+          <span class="fact-no">Sự thật 11 · Mã Python</span>
           <h2>Cả ngọn lửa nằm trong 11 dòng mã</h2>
           <div class="fact-body" style="grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)">
             <div>
@@ -573,7 +597,7 @@ for frame in range(70):
         </section>
 
         <section class="fact">
-          <span class="fact-no">Sự thật 11 · Xấp xỉ số học</span>
+          <span class="fact-no">Sự thật 12 · Xấp xỉ số học</span>
           <h2>Căn bậc hai nghịch đảo nhanh của Quake III</h2>
           <div class="fact-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
             <div class="fact-text">
@@ -606,7 +630,7 @@ float Q_rsqrt( float number )
         </section>
 
         <section class="fact">
-          <span class="fact-no">Sự thật 11 · Kiểm chứng bằng Python</span>
+          <span class="fact-no">Sự thật 12 · Kiểm chứng bằng Python</span>
           <h2>Chạy thử: sai số chỉ 0,175%</h2>
           <div class="fact-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
             <div>
@@ -636,7 +660,7 @@ Sai số tương đối lớn nhất: thô 3.44%, sau 1 bước Newton 0.175%</p
         </section>
 
         <section class="fact">
-          <span class="fact-no">Sự thật 12 · Mã sửa lỗi</span>
+          <span class="fact-no">Sự thật 13 · Mã sửa lỗi</span>
           <h2>Mã QR bị che một phần tư vẫn đọc được</h2>
           <div class="fact-body wide-fig">
             <div class="fact-text">
@@ -654,7 +678,7 @@ Sai số tương đối lớn nhất: thô 3.44%, sau 1 bước Newton 0.175%</p
         </section>
 
         <section class="fact">
-          <span class="fact-no">Sự thật 12 · Thí nghiệm</span>
+          <span class="fact-no">Sự thật 13 · Thí nghiệm</span>
           <h2>Thử che mã QR bằng một hình vuông ở góc</h2>
           <div class="fact-body wide-fig">
             <div>
