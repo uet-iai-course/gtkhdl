@@ -1,0 +1,5 @@
+h(123) = 3 | h(456) = 6
+h(12) = 2 | h(22) = 2 -> va chạm
+   10 xô: trung bình  100.0 khóa/xô, xô dài nhất 118 khóa
+  100 xô: trung bình   10.0 khóa/xô, xô dài nhất 18 khóa
+ 1009 xô: trung bình    1.0 khóa/xô, xô dài nhất 5 khóa

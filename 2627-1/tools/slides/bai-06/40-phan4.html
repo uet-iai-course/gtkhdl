@@ -1,0 +1,123 @@
+
+      <section>
+        <section>
+          <h1><span class="text-light">4.</span><br>Tổng kết<br>và thực hành</h1>
+          <p class="text-light">Chọn thuật toán phù hợp, bài tập về nhà, demo trực quan, tài liệu tham khảo</p>
+        </section>
+
+        <section class="fit" style="--k:1.16">
+          <h2>Hệ thống dữ liệu dùng thuật toán nào?</h2>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Công đoạn của sàn thương mại</th><th>Thuật toán, cấu trúc, kỹ thuật</th></tr></thead>
+            <tbody>
+              <tr><td>Thu thập dữ liệu</td><td>Crawling, lấy mẫu (Sampling)</td></tr>
+              <tr><td>Lưu trữ và truy xuất</td><td>Mảng, bảng băm, chỉ mục cơ sở dữ liệu</td></tr>
+              <tr><td>Tìm sản phẩm</td><td>Chỉ mục đảo, tìm kiếm nhị phân</td></tr>
+              <tr><td>Sắp xếp sản phẩm</td><td>Sắp xếp, xếp hạng (Ranking)</td></tr>
+              <tr><td>Tìm sản phẩm tương tự</td><td>KNN, ANN, độ tương đồng cosine</td></tr>
+              <tr><td>Xử lý dữ liệu lớn</td><td>MapReduce</td></tr>
+              <tr><td>Giảm dung lượng lưu trữ</td><td>Nén dữ liệu (RLE, Huffman, SVD)</td></tr>
+              <tr><td>Phân tích quan hệ</td><td>Thuật toán đồ thị (BFS, DFS, PageRank)</td></tr>
+              <tr><td>Gợi ý sản phẩm</td><td>Xếp hạng, hệ gợi ý</td></tr>
+            </tbody>
+          </table>
+          <div class="key-box"><span class="box-title">Thông điệp</span> Một hệ thống thực tế kết hợp nhiều thuật toán, cấu trúc dữ liệu và phương pháp toán học.</div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Bạn sẽ chọn thuật toán nào?</h2>
+          <p style="margin:0.05em 0;font-size:0.8em">Đọc đề, thảo luận nhóm, rồi bấm tiếp để xem gợi ý.</p>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Bài toán</th><th>Gợi ý</th></tr></thead>
+            <tbody>
+              <tr><td>Tìm mã sinh viên trong danh sách nhỏ, chưa sắp xếp</td><td><span class="fragment">Linear Search</span></td></tr>
+              <tr><td>Tìm một điểm số trong mảng đã sắp xếp</td><td><span class="fragment">Binary Search</span></td></tr>
+              <tr><td>Tìm sản phẩm rẻ nhất</td><td><span class="fragment">Sắp xếp hoặc Heap</span></td></tr>
+              <tr><td>Đếm số lần xuất hiện của từng từ</td><td><span class="fragment">Bảng băm (Hash Table)</span></td></tr>
+              <tr><td>Đếm từ trong hàng tỉ bản ghi</td><td><span class="fragment">MapReduce</span></td></tr>
+              <tr><td>Nén một chuỗi lặp nhiều</td><td><span class="fragment">RLE</span></td></tr>
+              <tr><td>Tìm ảnh giống một ảnh đầu vào</td><td><span class="fragment">KNN hoặc ANN</span></td></tr>
+              <tr><td>Đường đi ít cạnh nhất trong mạng không trọng số</td><td><span class="fragment">BFS</span></td></tr>
+              <tr><td>Lấy mẫu từ một luồng dữ liệu liên tục</td><td><span class="fragment">Reservoir Sampling</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="fit" style="--k:1.36">
+          <h2>Tư duy thuật toán: năm điều cần nhớ</h2>
+          <div class="cd-grid">
+            <div class="cd"><b>1. Nhiều lời giải</b>Một bài toán có thể giải bằng nhiều cách khác nhau.</div>
+            <div class="cd o"><b>2. Cấu trúc dữ liệu</b>Cách tổ chức dữ liệu ảnh hưởng trực tiếp đến hiệu năng.</div>
+            <div class="cd p"><b>3. Big O</b>Dùng để đánh giá khả năng mở rộng khi dữ liệu lớn dần.</div>
+            <div class="cd g"><b>4. Dữ liệu lớn</b>Cần xử lý phân tán, tối ưu bộ nhớ và kỹ thuật truy xuất.</div>
+            <div class="cd r" style="grid-column: span 2"><b>5. Chọn đúng quan trọng hơn thuộc nhiều</b>Hiểu bài toán, dữ liệu và ràng buộc để chọn thuật toán phù hợp, thay vì học thuộc thật nhiều thuật toán.</div>
+          </div>
+          <div class="key-box"><span class="box-title">Quay lại bốn câu hỏi mở đầu</span> Tìm đường (đồ thị), tìm trang web (chỉ mục đảo, xếp hạng), gợi ý phim (tương đồng, xếp hạng), tìm sản phẩm (chỉ mục, sắp xếp, băm). Giờ mỗi câu hỏi đã có tên thuật toán.</div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Bài tập về nhà</h2>
+          <p style="margin:0.05em 0">Thiết kế hệ thống xử lý dữ liệu sản phẩm thương mại điện tử với các trường: <code>Product ID</code>, <code>Product Name</code>, <code>Category</code>, <code>Price</code>, <code>Rating</code>, <code>Description</code>.</p>
+          <div class="cd-grid c2">
+            <div class="cd"><b>Sáu yêu cầu</b>
+              <ol style="margin:0.2em 0 0 1.1em;display:block">
+                <li>Tìm sản phẩm theo Product ID</li>
+                <li>Tìm sản phẩm theo từ khóa</li>
+                <li>Sắp xếp sản phẩm theo giá</li>
+                <li>Thống kê tần suất từ trong Description</li>
+                <li>Nén văn bản bằng RLE hoặc Huffman</li>
+                <li>So sánh hiệu năng hai phương pháp tìm kiếm</li>
+              </ol>
+            </div>
+            <div class="cd g"><b>Sản phẩm nộp</b>
+              <ul style="margin:0.2em 0 0 1.1em;display:block">
+                <li>Một Python notebook</li>
+                <li>Giải thích thuật toán đã chọn</li>
+                <li>Biểu đồ trực quan hóa</li>
+                <li>Bảng so sánh hiệu năng</li>
+                <li>Ghi chú về khả năng mở rộng khi dữ liệu tăng từ 100 lên 100.000 bản ghi</li>
+              </ul>
+              <p style="margin:0.3em 0 0"><i>Chạy được trên Google Colab, không cần GPU.</i></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.18">
+          <h2>Học liệu tham khảo</h2>
+          <div class="portrait-row two tall" style="grid-template-columns:repeat(2,1fr)">
+            <figure>
+              <img src="img/bai06/books/clrs.jpg" alt="Bìa sách Introduction to Algorithms, tái bản lần 4" style="height:270px;max-height:270px;width:auto">
+              <figcaption><b>Introduction to Algorithms</b>T. H. Cormen, C. E. Leiserson, R. L. Rivest &amp; C. Stein, MIT Press, 2022 (tái bản lần 4). Giáo trình kinh điển về thuật toán: Big O, sắp xếp, chia để trị, bảng băm, tham lam, quy hoạch động, đồ thị. Phù hợp với Ch. 2–4, 6–8, 11, 14–15, 20. Bìa sách © MIT Press, <a href="https://openlibrary.org/isbn/9780262046305" target="_blank" rel="noopener">Open Library</a>.</figcaption>
+            </figure>
+            <figure>
+              <img src="img/bai06/books/mmds.jpg" alt="Bìa sách Mining of Massive Datasets, tái bản lần 3" style="height:270px;max-height:270px;width:auto">
+              <figcaption><b>Mining of Massive Datasets</b>J. Leskovec, A. Rajaraman &amp; J. D. Ullman, Cambridge University Press, 2020 (tái bản lần 3). Thuật toán cho dữ liệu lớn: MapReduce, tìm mục tương tự, PageRank, giảm chiều. Phù hợp với Ch. 2, 3, 5, 11. Có bản PDF miễn phí tại <a href="http://www.mmds.org/" target="_blank" rel="noopener">mmds.org</a>. Bìa sách © Cambridge University Press, <a href="https://openlibrary.org/isbn/9781108476348" target="_blank" rel="noopener">Open Library</a>.</figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: <a href="https://openlibrary.org/isbn/9780262046305" target="_blank" rel="noopener">MIT Press — Introduction to Algorithms (Open Library)</a> · <a href="http://www.mmds.org/" target="_blank" rel="noopener">Mining of Massive Datasets (mmds.org)</a> · <a href="https://openlibrary.org/isbn/9781108476348" target="_blank" rel="noopener">Cambridge University Press — Mining of Massive Datasets (Open Library)</a>. Ảnh bìa dùng với mục đích giới thiệu học liệu.</p>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Tài liệu tham khảo (1)</h2>
+          <ul style="font-size:0.6em;line-height:1.4">
+            <li>Cormen, Leiserson, Rivest, Stein, <em>Introduction to Algorithms</em>, 4th ed., MIT Press, 2022.</li>
+            <li>MIT OpenCourseWare: 6.006 <em>Introduction to Algorithms</em> (2008); 6.046J <em>Design and Analysis of Algorithms</em> (2005).</li>
+            <li>NIST, <a href="https://xlinux.nist.gov/dads/" target="_blank" rel="noopener"><em>Dictionary of Algorithms and Data Structures</em></a>.</li>
+            <li>Dean &amp; Ghemawat, <a href="https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/" target="_blank" rel="noopener"><em>MapReduce: Simplified Data Processing on Large Clusters</em></a>, OSDI, 2004, tr. 137–150.</li>
+            <li><a href="https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html" target="_blank" rel="noopener">Apache Hadoop — MapReduce Tutorial</a>.</li>
+            <li>Leskovec, Rajaraman, Ullman, <a href="http://www.mmds.org/" target="_blank" rel="noopener"><em>Mining of Massive Datasets</em></a>, 3rd ed., Cambridge University Press, 2020.</li>
+          </ul>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Tài liệu tham khảo (2)</h2>
+          <ul style="font-size:0.6em;line-height:1.4">
+            <li>Huffman (1952), <a href="https://doi.org/10.1109/JRPROC.1952.273898" target="_blank" rel="noopener"><em>A Method for the Construction of Minimum-Redundancy Codes</em></a>, Proc. IRE 40(9), 1098–1101.</li>
+            <li>Golomb (1966), <a href="https://doi.org/10.1109/TIT.1966.1053907" target="_blank" rel="noopener"><em>Run-Length Encodings</em></a>, IEEE Trans. Inf. Theory 12(3), 399–401.</li>
+            <li>Jolliffe &amp; Cadima (2016), <a href="https://doi.org/10.1098/rsta.2015.0202" target="_blank" rel="noopener"><em>Principal Component Analysis: A Review and Recent Developments</em></a>, Phil. Trans. R. Soc. A 374(2065), 20150202.</li>
+            <li>Brin &amp; Page (1998), <a href="https://doi.org/10.1016/S0169-7552(98)00110-X" target="_blank" rel="noopener"><em>The Anatomy of a Large-Scale Hypertextual Web Search Engine</em></a>, Computer Networks and ISDN Systems 30(1–7), 107–117.</li>
+            <li>Indyk &amp; Motwani (1998), <a href="https://doi.org/10.1145/276698.276876" target="_blank" rel="noopener"><em>Approximate Nearest Neighbors: Towards Removing the Curse of Dimensionality</em></a>, STOC, 604–613.</li>
+          </ul>
+          <p class="source">Hình minh họa trong bài do biên soạn bằng Python và Matplotlib; chân dung Claude Shannon, Ada Lovelace, Charles Babbage và bảng Ghi chú G: Wikimedia Commons (phạm vi công cộng); ảnh Analytical Engine: Daderot, Wikimedia Commons (CC0).</p>
+        </section>
+      </section>

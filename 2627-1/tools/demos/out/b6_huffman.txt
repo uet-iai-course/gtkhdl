@@ -1,0 +1,6 @@
+A: tần suất 45% -> mã 0
+B: tần suất 25% -> mã 10
+C: tần suất 15% -> mã 110
+D: tần suất 10% -> mã 1111
+E: tần suất  5% -> mã 1110
+Trung bình 2.00 bit/ký tự (mã cố định: 3 bit)

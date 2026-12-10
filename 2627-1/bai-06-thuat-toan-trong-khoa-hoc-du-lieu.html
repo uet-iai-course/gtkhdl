@@ -1,0 +1,1908 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Khoa học dữ liệu | Bài 6: Thuật toán trong khoa học dữ liệu</title>
+  <link rel="stylesheet" href="revealjs/dist/reset.css">
+  <link rel="stylesheet" href="revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="revealjs/dist/theme/white.css">
+  <link rel="stylesheet" href="plugin/highlight/zenburn.css">
+  <link rel="stylesheet" href="lecture-style.css">
+  <link rel="stylesheet" href="lecture-03.css?v=3">
+  <link rel="stylesheet" href="bai-06.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <section>
+        <section>
+          <h1>Giới thiệu<br>khoa học dữ liệu</h1>
+          <p class="text-light">Học kỳ I, năm học 2026–2027</p>
+          <p class="text-light">Trường Đại học Công nghệ, ĐHQGHN</p>
+        </section>
+
+        <section>
+          <h1><span class="text-light">Bài 6</span><br>Thuật toán trong<br>khoa học dữ liệu</h1>
+          <p class="text-light">Algorithms in Data Science: từ tư duy thuật toán đến tìm kiếm, sắp xếp, chỉ mục, băm, MapReduce, nén dữ liệu và tìm kiếm tương đồng.</p>
+        </section>
+
+        <section style="--k:1.08">
+          <h2>Tổng quan buổi học</h2>
+          <ol>
+            <li>Giới thiệu thuật toán và tư duy giải quyết bài toán: định nghĩa, biểu diễn, Big O, thời gian và bộ nhớ</li>
+            <li>Thuật toán nền tảng của khoa học máy tính: tìm kiếm, sắp xếp, đệ quy, chia để trị, tham lam, đồ thị, quy hoạch động</li>
+            <li>Thuật toán nền tảng của khoa học dữ liệu: chỉ mục, băm, MapReduce, nén (RLE, Huffman, SVD), lấy mẫu, tìm kiếm tương đồng, xếp hạng</li>
+            <li>Tổng kết, chọn thuật toán phù hợp, bài tập và demo</li>
+          </ol>
+          <p class="source">Thời lượng gợi ý: hai buổi, mỗi buổi 75 phút. Buổi 1: phần 1 và 2. Buổi 2: phần 3 và 4.</p>
+        </section>
+      </section>
+
+
+      <section>
+        <section>
+          <h1><span class="text-light">1.</span><br>Thuật toán và tư duy<br>giải quyết bài toán</h1>
+          <p class="text-light">Algorithms &amp; Problem Solving: định nghĩa, biểu diễn, độ phức tạp, thời gian và bộ nhớ</p>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Thế giới vận hành bằng thuật toán</h2>
+          <div class="q-grid">
+            <div class="q-item">Google Maps tìm ra tuyến đường ngắn nhất giữa hai địa điểm bằng cách nào?</div>
+            <div class="q-item">Google Search tìm trong hàng triệu trang web mà trả kết quả chưa đến một giây bằng cách nào?</div>
+            <div class="q-item">Netflix đoán được bộ phim bạn muốn xem tiếp theo bằng cách nào?</div>
+            <div class="q-item">Một sàn thương mại điện tử tìm được sản phẩm trong hàng triệu mặt hàng bằng cách nào?</div>
+          </div>
+          <div class="key-box"><span class="box-title">Thông điệp</span> Thuật toán là nền tảng đứng phía sau hầu hết các hệ thống phần mềm hiện đại.</div>
+        </section>
+
+        <section class="fit" style="--k:1.28">
+          <h2>Thuật toán là gì?</h2>
+          <div class="key-box"><span class="box-title">Định nghĩa</span> Thuật toán (algorithm) là một tập <strong>hữu hạn</strong> các bước <strong>có thứ tự</strong> và <strong>xác định rõ ràng</strong>, dùng để giải một bài toán hoặc hoàn thành một nhiệm vụ.</div>
+          <p>Ví dụ đời thường: thuật toán pha một tách trà.</p>
+          <div class="step-row" style="grid-template-columns:repeat(6,minmax(0,1fr))">
+            <div class="step"><b>Bước 1</b>Đun sôi nước</div>
+            <div class="step"><b>Bước 2</b>Cho trà vào tách</div>
+            <div class="step"><b>Bước 3</b>Rót nước nóng vào</div>
+            <div class="step"><b>Bước 4</b>Chờ vài phút</div>
+            <div class="step"><b>Bước 5</b>Lấy túi trà ra</div>
+            <div class="step hl"><b>Bước 6</b>Thưởng thức</div>
+          </div>
+          <p>Đổi thứ tự bước 3 và bước 1, kết quả sai. Vì vậy thứ tự và tính rõ ràng là điều kiện cần.</p>
+          <p class="source">Khái niệm: <a href="https://xlinux.nist.gov/dads/HTML/algorithm.html" target="_blank" rel="noopener">NIST — Dictionary of Algorithms and Data Structures: algorithm</a>.</p>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Năm tính chất của thuật toán</h2>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Tính chất</th><th>Ý nghĩa</th><th>Ví dụ: tìm giá thấp nhất trong <code>[120, 50, 90, 30, 150]</code></th></tr></thead>
+            <tbody>
+              <tr><td><strong>Input</strong> (đầu vào)</td><td>Có không hoặc nhiều dữ liệu vào</td><td>Dãy năm giá: 120, 50, 90, 30, 150</td></tr>
+              <tr><td><strong>Output</strong> (đầu ra)</td><td>Có ít nhất một kết quả</td><td>Giá thấp nhất: <code>30</code></td></tr>
+              <tr><td><strong>Definiteness</strong> (xác định)</td><td>Mỗi bước phải rõ ràng, không mơ hồ</td><td>"So sánh giá hiện tại với giá nhỏ nhất đã biết"</td></tr>
+              <tr><td><strong>Finiteness</strong> (hữu hạn)</td><td>Dừng sau một số hữu hạn bước</td><td>Dừng sau khi xét hết năm phần tử</td></tr>
+              <tr><td><strong>Effectiveness</strong> (khả thi)</td><td>Mỗi bước làm được bằng phép toán cơ bản</td><td>Chỉ dùng phép so sánh và gán</td></tr>
+            </tbody>
+          </table>
+          <div class="try-box"><span class="lb">Thử</span> Nếu bỏ tính chất hữu hạn thì điều gì xảy ra? Hãy kể một đoạn mã Python có thể không bao giờ dừng.</div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Thuật toán, chương trình, cấu trúc dữ liệu</h2>
+          <div class="cd-grid">
+            <div class="cd"><b>Cấu trúc dữ liệu</b>Cách <strong>tổ chức</strong> dữ liệu trong bộ nhớ.<br><i>Mảng (Array), Bảng băm (Hash Table)</i></div>
+            <div class="cd o"><b>Thuật toán</b>Các <strong>bước xử lý</strong> để giải bài toán, độc lập với ngôn ngữ.<br><i>Tìm tuần tự, Tra cứu băm</i></div>
+            <div class="cd p"><b>Chương trình</b>Phần <strong>cài đặt</strong> thuật toán bằng một ngôn ngữ cụ thể.<br><i>Mã Python, Java, C++</i></div>
+          </div>
+          <p>Bài toán: tìm sinh viên theo mã sinh viên.</p>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Cấu trúc dữ liệu</th><th>Thuật toán</th><th>Chi phí tìm một sinh viên</th></tr></thead>
+            <tbody>
+              <tr><td>Mảng (Array)</td><td>Tìm tuần tự (Linear Search)</td><td>\(O(n)\)</td></tr>
+              <tr><td>Bảng băm (Hash Table)</td><td>Tra cứu băm (Hash Lookup)</td><td>\(O(1)\) trung bình</td></tr>
+            </tbody>
+          </table>
+          <div class="try-box"><span class="lb">Thử</span> Nếu đổi cấu trúc dữ liệu, thuật toán có thể nhanh hơn mà mục tiêu bài toán không đổi không?</div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Từ bài toán thực tế đến thuật toán</h2>
+          <div class="key-box"><span class="box-title">Bài toán</span> Sàn có <strong>1 triệu sản phẩm</strong>. Tìm <strong>5 sản phẩm rẻ nhất</strong>.</div>
+          <div class="step-row" style="grid-template-columns:repeat(6,minmax(0,1fr))">
+            <div class="step"><b>1. Input</b>Danh sách 1 triệu giá</div>
+            <div class="step"><b>2. Output</b>5 giá nhỏ nhất</div>
+            <div class="step"><b>3. Ràng buộc</b>Thời gian, bộ nhớ, dữ liệu có đổi không</div>
+            <div class="step"><b>4. Thiết kế</b>Chọn cách giải</div>
+            <div class="step"><b>5. Kiểm tra đúng</b>So với tập nhỏ, kiểm thử biên</div>
+            <div class="step hl"><b>6. Đánh giá</b>Đo thời gian, bộ nhớ</div>
+          </div>
+          <div class="cd-grid c2">
+            <div class="cd"><b>Cách 1: sắp xếp toàn bộ rồi lấy 5 phần tử đầu</b>Đơn giản, dễ đúng. Chi phí \(O(n\log n)\) và phải sắp xếp cả 1 triệu giá.</div>
+            <div class="cd g"><b>Cách 2: chỉ giữ 5 giá nhỏ nhất bằng Heap</b>Duyệt một lần, luôn giữ 5 ứng viên tốt nhất. Chi phí \(O(n\log k)\) với \(k=5\).</div>
+          </div>
+          <p class="source">Cùng một kết quả, chi phí rất khác nhau. Heap là cấu trúc dữ liệu hàng đợi ưu tiên; ở Python dùng module <code>heapq</code>.</p>
+        </section>
+
+        <section class="fit" style="--k:1.3">
+          <h2>Hai lời giải, cùng một kết quả</h2>
+          <div class="code-split">
+            <div><pre class="demo-code sm"><code class="language-python" data-trim>
+import heapq
+import random
+import time
+
+random.seed(1)
+gia = [random.randint(10_000, 5_000_000) for _ in range(1_000_000)]   # giá của 1 triệu sản phẩm
+
+t = time.perf_counter()
+cach1 = sorted(gia)[:5]                  # cách 1: sắp xếp toàn bộ rồi lấy 5 phần tử đầu
+t1 = time.perf_counter() - t
+
+t = time.perf_counter()
+cach2 = heapq.nsmallest(5, gia)          # cách 2: chỉ giữ 5 giá nhỏ nhất bằng Heap
+t2 = time.perf_counter() - t
+
+print(&quot;Sắp xếp:&quot;, cach1, f&quot;{t1:.3f} s&quot;)
+print(&quot;Heap   :&quot;, cach2, f&quot;{t2:.3f} s&quot;)
+print(&quot;Cùng kết quả:&quot;, cach1 == cach2)
+</code></pre></div>
+            <div>
+              <pre class="result-out sm">Sắp xếp: [10013, 10014, 10019, 10019, 10024] 1.567 s
+Heap   : [10013, 10014, 10019, 10019, 10024] 0.118 s
+Cùng kết quả: True</pre>
+              <div class="good-box" style="font-size:0.62em"><span class="box-title">Nhận xét</span> Kết quả giống nhau, nhưng cách Heap chỉ cần giữ 5 phần tử thay vì sắp xếp cả 1 triệu. Thời gian đo trên máy biên soạn; máy khác sẽ cho con số khác, tỉ lệ thì tương tự.</div>
+            </div>
+          </div>
+          <p class="source">Nguồn: <a href="https://docs.python.org/3/library/heapq.html" target="_blank" rel="noopener">Python — heapq</a>.</p>
+        </section>
+
+        <section class="fit" style="--k:1.26">
+          <h2>Cách biểu diễn thuật toán</h2>
+          <div class="alg-grid wide top">
+            <figure>
+              <img src="img/bai06/flow.png" alt="Lưu đồ thuật toán tìm giá trị lớn nhất" style="max-height:395px">
+              <figcaption>Lưu đồ (flowchart): tìm giá trị lớn nhất của dãy A. Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Ngôn ngữ tự nhiên</span> "Lấy phần tử đầu làm giá trị lớn nhất. Xét từng phần tử còn lại, nếu lớn hơn thì cập nhật."</p>
+              <p><span class="lb i">Mã giả</span> (pseudocode)</p>
+<pre class="demo-code pseudo"><code class="language-plaintext" data-trim>INPUT  mảng A
+max_value = A[0]
+FOR each x in A:
+    IF x &gt; max_value:
+        max_value = x
+OUTPUT max_value</code></pre>
+              <div class="try-box"><span class="lb">Thử</span> Viết thuật toán tìm giá trị <strong>nhỏ nhất</strong> bằng mã giả.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.28">
+          <h2>Lưu đồ: ký hiệu và quy tắc vẽ</h2>
+          <div class="alg-grid wide top">
+            <figure>
+              <img src="img/bai06/flow-symbols.png" alt="Năm ký hiệu cơ bản của lưu đồ" style="max-height:380px">
+              <figcaption>Ký hiệu cơ bản (theo thông lệ, gần với ISO 5807). Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">1</span> Chỉ có <strong>một</strong> điểm <strong>Bắt đầu</strong>; mỗi nhánh phải kết thúc ở <strong>Kết thúc</strong>.</p>
+              <p><span class="lb i">2</span> Vẽ từ <strong>trên xuống dưới</strong>, từ trái sang phải; mọi mũi tên có hướng.</p>
+              <p><span class="lb a">3</span> Mỗi khối chứa <strong>một</strong> hành động ngắn, rõ ràng.</p>
+              <p><span class="lb t">4</span> Khối <strong>hình thoi</strong> có đúng hai lối ra, ghi nhãn <strong>Đúng/Sai</strong> (hoặc Có/Không).</p>
+              <p><span class="lb m">5</span> Vòng lặp: mũi tên <strong>quay ngược</strong> về trước khối điều kiện.</p>
+              <p><span class="lb c">6</span> Không để nhánh cụt hay vòng lặp không có lối thoát.</p>
+              <div class="try-box"><span class="lb">Thử</span> Vẽ lưu đồ cho: nhập một số, in "chẵn" hoặc "lẻ".</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Mã giả: quy tắc viết</h2>
+          <div class="alg-grid wide top">
+            <div>
+              <table class="alg-table sm" style="width:100%">
+                <thead><tr><th>Cấu trúc</th><th>Cách viết</th></tr></thead>
+                <tbody>
+                  <tr><td>Nhập, xuất</td><td><code>INPUT</code>, <code>OUTPUT</code></td></tr>
+                  <tr><td>Gán</td><td><code>x = 5</code> hoặc <code>x ← 5</code></td></tr>
+                  <tr><td>Rẽ nhánh</td><td><code>IF … ELSE … END IF</code></td></tr>
+                  <tr><td>Lặp biết số lần</td><td><code>FOR … END FOR</code></td></tr>
+                  <tr><td>Lặp theo điều kiện</td><td><code>WHILE … END WHILE</code></td></tr>
+                  <tr><td>Hàm, trả về</td><td><code>FUNCTION … RETURN … END FUNCTION</code></td></tr>
+                </tbody>
+              </table>
+              <div class="alg-text">
+                <p><span class="lb">1</span> Từ khóa <strong>viết hoa</strong>; <strong>thụt lề</strong> thể hiện khối lệnh.</p>
+                <p><span class="lb i">2</span> Mỗi dòng <strong>một</strong> hành động; đặt tên biến có nghĩa.</p>
+                <p><span class="lb a">3</span> Không phụ thuộc ngôn ngữ lập trình cụ thể; ghi chú bằng <code>#</code>.</p>
+                <p><span class="lb t">4</span> Phải xác định, hữu hạn, và có <code>OUTPUT</code> hoặc <code>RETURN</code>.</p>
+              </div>
+            </div>
+            <div class="alg-text">
+              <p><span class="lb c">Ví dụ</span> Tìm tuần tự (Linear Search)</p>
+<pre class="demo-code pseudo"><code class="language-plaintext" data-trim>FUNCTION LinearSearch(A, target)
+    # trả về vị trí của target, hoặc -1
+    FOR i = 0 TO length(A) - 1:
+        IF A[i] == target:
+            RETURN i
+        END IF
+    END FOR
+    RETURN -1
+END FUNCTION</code></pre>
+              <div class="try-box"><span class="lb">Thử</span> Viết mã giả đếm số phần tử chẵn trong mảng A.</div>
+            </div>
+          </div>
+          <p class="source" style="margin:0.2em 0 0">Không có chuẩn chung cho mã giả; quy ước ở đây chỉ để thống nhất trong lớp.</p>
+        </section>
+
+        <section class="fit">
+          <h2>Lập trình viên đầu tiên của thế giới</h2>
+          <div class="portrait-row">
+            <figure><img src="img/bai06/ada.jpg" alt="Ada Lovelace (1815–1852)"><figcaption><b>Ada Lovelace (1815–1852)</b>Chân dung của A. E. Chalon, khoảng 1840<br>Phạm vi công cộng, <a href="https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+            <figure><img src="img/bai06/babbage.jpg" alt="Charles Babbage (1791–1871)"><figcaption><b>Charles Babbage (1791–1871)</b>Ảnh năm 1860<br>Phạm vi công cộng, <a href="https://commons.wikimedia.org/wiki/File:Charles_Babbage_-_1860.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+            <figure><img src="img/bai06/analytical-engine.jpg" alt="Analytical Engine"><figcaption><b>Analytical Engine</b>Mô hình thử nghiệm một phần, Science Museum, London<br>Daderot, CC0, <a href="https://commons.wikimedia.org/wiki/File:Analytical_engine_trial_model,_Charles_Babbage,_1834-1871_-_Science_Museum,_London_-_DSC05565.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+          </div>
+          <div class="cd-grid c2">
+            <div class="cd"><b>Máy của Babbage (thiết kế từ 1837)</b>Máy cơ khí đa dụng: "kho" lưu số, "xưởng" tính toán, lệnh đọc từ thẻ đục lỗ; có rẽ nhánh và vòng lặp.</div>
+            <div class="cd p"><b>Ada Lovelace, 1843</b>Dịch bài của L. Menabrea về máy này, thêm các Ghi chú A–G. Ghi chú G có chương trình tính <strong>số Bernoulli</strong>.</div>
+          </div>
+          <div class="warn-box"><span class="box-title">Lưu ý</span> Máy chưa bao giờ được chế tạo xong, nên chương trình của Ada chưa từng chạy trên máy thật. Danh hiệu "lập trình viên đầu tiên" còn được các sử gia bàn luận.</div>
+        </section>
+
+        <section class="fit" style="--k:1.18">
+          <h2>Chương trình đầu tiên: số Bernoulli</h2>
+          <div class="alg-grid wide top">
+            <div>
+              <figure style="margin:0">
+                <img src="img/bai06/note-g.jpg" alt="Bảng tính số Bernoulli trong Ghi chú G của Ada Lovelace, 1843" style="max-height:225px;display:block;margin:0 auto">
+                <figcaption class="caption">Bảng 25 phép tính trong Ghi chú G (1843). Phạm vi công cộng, <a href="https://commons.wikimedia.org/wiki/File:Diagram_for_the_computation_of_Bernoulli_numbers.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+              </figure>
+              <div class="alg-text">
+                <p><span class="lb">Số Bernoulli</span> \(B_n\) sinh bởi \(\dfrac{x}{e^x-1}=\sum_{n\ge 0}B_n\dfrac{x^n}{n!}\), xuất hiện trong công thức tổng lũy thừa \(1^p+2^p+\cdots+n^p\).</p>
+                <p>Quy ước \(B_1=-\tfrac12\): \(B_0=1,\ B_2=\tfrac16,\ B_4=-\tfrac1{30},\ B_6=\tfrac1{42},\ B_8=-\tfrac1{30}\); các \(B_n\) lẻ từ \(B_3\) đều bằng 0.</p>
+              </div>
+            </div>
+            <div class="alg-text">
+              <p><span class="lb i">Mã giả</span> diễn giải ý tưởng của Ghi chú G</p>
+<pre class="demo-code pseudo"><code class="language-plaintext" data-trim>INPUT  n &gt;= 2; B[1], B[3], ..., B[2n-3] đã biết
+A0 = -1/2 * (2n - 1) / (2n + 1)
+A  = 2n / 2
+total = A0 + B[1] * A
+FOR k = 3, 5, ..., 2n - 3:
+    A = A * (2n - k + 2) / k * (2n - k + 1) / (k + 1)
+    total = total + B[k] * A
+B[2n-1] = -total
+OUTPUT B[2n-1]</code></pre>
+              <p><span class="lb a">Đánh số</span> Ada gọi \(B_1, B_3, B_5, B_7\) cho các số ngày nay ghi \(B_2, B_4, B_6, B_8\); \(B_1=\tfrac16\), và với \(n=4\) bà tính được \(B_7=-\tfrac1{30}\).</p>
+              <p><span class="lb c">Vòng lặp</span> Bảng của bà lặp lại các phép 13 đến 23: một trong những vòng lặp đầu tiên trong chương trình.</p>
+              <div class="try-box"><span class="lb">Thử</span> Chạy tay mã giả với \(n=2\), \(B[1]=\tfrac16\). \(B[3]\) bằng bao nhiêu?</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.02">
+          <h2>Một bài toán, nhiều lời giải</h2>
+          <p style="margin:0.1em 0">Tìm một người trong danh sách <strong>1 triệu người</strong> (phần tử ở cuối danh sách, trường hợp xấu).</p>
+          <div class="alg-grid wide">
+            <figure>
+              <img src="img/bai06/search-bars.png" alt="So sánh thời gian ba cách tìm kiếm trên một triệu phần tử" style="max-height:300px">
+              <figcaption>Thời gian đo thật trên 1 triệu phần tử (thang log).</figcaption>
+            </figure>
+            <div>
+              <pre class="result-out">Tuần tự : 1.000.000 lần so sánh
+Nhị phân: 20 lần so sánh
+Tuần tự :   246559.7 micro giây
+Nhị phân:       39.1 micro giây
+Bảng băm:        4.4 micro giây</pre>
+              <div class="alg-text">
+                <p><span class="lb">1</span> Duyệt từng người: tới 1.000.000 bước.</p>
+                <p><span class="lb i">2</span> Sắp xếp rồi tìm nhị phân: khoảng 20 bước.</p>
+                <p><span class="lb a">3</span> Bảng băm: gần như 1 bước.</p>
+              </div>
+            </div>
+          </div>
+          <div class="key-box"><span class="box-title">Thông điệp</span> Các thuật toán cho cùng kết quả vẫn khác nhau rất nhiều về hiệu năng.</div>
+        </section>
+
+        <section class="fit">
+          <h2>Độ phức tạp thời gian và Big O</h2>
+          <div class="alg-grid half top">
+            <figure>
+              <img src="img/bai06/complexity.png" alt="Đồ thị tốc độ tăng của các lớp độ phức tạp" style="max-height:330px">
+              <figcaption>Số bước theo kích thước dữ liệu n. Hình do biên soạn.</figcaption>
+            </figure>
+            <table class="alg-table sm" style="width:100%">
+              <thead><tr><th>Big O</th><th>Tên</th><th>Ví dụ</th></tr></thead>
+              <tbody>
+                <tr><td>\(O(1)\)</td><td>Hằng số</td><td>Truy cập phần tử mảng</td></tr>
+                <tr><td>\(O(\log n)\)</td><td>Logarit</td><td>Binary Search</td></tr>
+                <tr><td>\(O(n)\)</td><td>Tuyến tính</td><td>Linear Search</td></tr>
+                <tr><td>\(O(n\log n)\)</td><td>Tuyến tính logarit</td><td>Merge Sort</td></tr>
+                <tr><td>\(O(n^2)\)</td><td>Bình phương</td><td>Bubble Sort</td></tr>
+                <tr><td>\(O(2^n)\)</td><td>Mũ</td><td>Vét cạn tổ hợp</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="key-box"><span class="box-title">Lưu ý</span> Big O không phải số giây. Nó mô tả <strong>xu hướng tăng</strong> của chi phí khi \(n\) lớn, bỏ qua hằng số và số hạng bậc thấp (ví dụ \(3n^2+5n+7\) coi là \(O(n^2)\)).</div>
+          <p class="source">Nguồn: Cormen, Leiserson, Rivest, Stein, <em>Introduction to Algorithms</em>, 4th ed., MIT Press, 2022, chương 3.</p>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Big O tăng nhanh đến mức nào?</h2>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Big O</th><th class="n">n = 10</th><th class="n">n = 100</th><th class="n">n = 1.000</th><th class="n">n = 10.000</th></tr></thead>
+            <tbody>
+              <tr><td>\(O(1)\)</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td></tr>
+              <tr><td>\(O(\log_2 n)\)</td><td class="n">3</td><td class="n">7</td><td class="n">10</td><td class="n">13</td></tr>
+              <tr><td>\(O(n)\)</td><td class="n">10</td><td class="n">100</td><td class="n">1.000</td><td class="n">10.000</td></tr>
+              <tr><td>\(O(n\log_2 n)\)</td><td class="n">33</td><td class="n">664</td><td class="n">9.966</td><td class="n">132.877</td></tr>
+              <tr><td>\(O(n^2)\)</td><td class="n">100</td><td class="n">10.000</td><td class="n">1.000.000</td><td class="n">100.000.000</td></tr>
+            </tbody>
+          </table>
+          <div class="cd-grid c2">
+            <div class="cd g"><b>Dữ liệu lớn gấp 10 lần</b>\(O(n)\) chậm đi 10 lần. \(O(n^2)\) chậm đi <strong>100 lần</strong>.</div>
+            <div class="cd r"><b>Với \(O(2^n)\)</b>\(n=100\) đã cho \(2^{100}\approx 1{,}3\times10^{30}\) bước. Không thể chạy xong trong thực tế.</div>
+          </div>
+          <p class="source">Giá trị làm tròn đến số nguyên gần nhất. Số bước ở đây là đơn vị tương đối, không phải giây.</p>
+        </section>
+
+        <section class="fit" style="--k:1.42">
+          <h2>Thời gian và bộ nhớ</h2>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Thuật toán</th><th>Độ phức tạp thời gian</th><th>Bộ nhớ phụ</th></tr></thead>
+            <tbody>
+              <tr><td>Linear Search</td><td>\(O(n)\)</td><td>\(O(1)\)</td></tr>
+              <tr><td>Merge Sort</td><td>\(O(n\log n)\)</td><td>\(O(n)\) cho mảng</td></tr>
+              <tr><td>Bảng băm (tra cứu)</td><td>\(O(1)\) trung bình</td><td>\(O(n)\) để lưu bảng</td></tr>
+            </tbody>
+          </table>
+          <div class="key-box"><span class="box-title">Thông điệp</span> Nhanh hơn đôi khi cần nhiều bộ nhớ hơn. Bảng băm tra cứu nhanh nhưng phải giữ cả bảng trong bộ nhớ; Merge Sort nhanh hơn Bubble Sort nhưng cần mảng phụ.</div>
+          <div class="try-box"><span class="lb">Thử</span> Điện thoại có ít RAM nhưng cần tìm trong một danh sách nhỏ. Bạn chọn nhanh nhất hay tiết kiệm bộ nhớ nhất? Vì sao?</div>
+        </section>
+
+        <section class="fit" style="--k:1.22">
+          <h2>Dữ liệu lớn thay đổi cách thiết kế</h2>
+          <div class="two-col">
+            <div class="card-plain"><b>100 dòng CSV</b><br>Mở bằng Excel, mọi thuật toán đều đủ nhanh, không cần nghĩ nhiều.</div>
+            <div class="card-plain"><b>1 tỉ bản ghi cảm biến</b><br>Không vừa bộ nhớ một máy. Thuật toán \(O(n^2)\) không thể chạy.</div>
+          </div>
+          <div class="cd-grid">
+            <div class="cd"><b>Lưu trữ</b>Dữ liệu nằm ở đâu, định dạng nào</div>
+            <div class="cd"><b>Truy xuất</b>Tìm một bản ghi nhanh thế nào</div>
+            <div class="cd o"><b>Xử lý song song</b>Chia việc cho nhiều lõi, nhiều máy</div>
+            <div class="cd o"><b>Bộ nhớ</b>Không thể nạp tất cả vào RAM</div>
+            <div class="cd p"><b>Truyền qua mạng</b>Di chuyển dữ liệu tốn hơn tính toán</div>
+            <div class="cd p"><b>Chịu lỗi</b>Máy hỏng giữa chừng vẫn chạy tiếp</div>
+          </div>
+          <div class="key-box"><span class="box-title">Cầu nối</span> Phần 2 ôn lại thuật toán nền tảng của khoa học máy tính. Phần 3 là trọng tâm: những thuật toán sinh ra để xử lý dữ liệu lớn.</div>
+        </section>
+      </section>
+
+
+      <section>
+        <section>
+          <h1><span class="text-light">2.</span><br>Thuật toán nền tảng<br>của khoa học máy tính</h1>
+          <p class="text-light">Fundamental Algorithms: nhận diện các họ thuật toán bằng cách mô phỏng từng bước, không chứng minh sâu</p>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Tìm kiếm tuần tự (Linear Search)</h2>
+          <div class="alg-grid">
+            <figure>
+              <img src="img/bai06/linear.png" alt="Mô phỏng tìm số 7 trong dãy 3, 8, 2, 7, 5, 9 bằng tìm tuần tự">
+              <figcaption>Tìm 7 trong <code>[3, 8, 2, 7, 5, 9]</code>: dừng sau 4 lần so sánh. Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Ý tưởng</span> Xét lần lượt từng phần tử từ đầu dãy, dừng khi thấy hoặc hết dãy.</p>
+              <p><span class="lb c">Độ phức tạp</span> Tốt nhất \(O(1)\); trung bình và xấu nhất \(O(n)\); bộ nhớ phụ \(O(1)\).</p>
+              <p><span class="lb a">Ứng dụng</span> Danh sách nhỏ, dữ liệu chưa sắp xếp.</p>
+              <div class="try-box"><span class="lb">Thử</span> Tìm số 10 trong dãy này mất mấy lần so sánh?</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.4">
+          <h2>Tìm kiếm nhị phân (Binary Search)</h2>
+          <div class="alg-grid wide">
+            <figure>
+              <img src="img/bai06/binary.png" alt="Mô phỏng tìm số 23 bằng tìm kiếm nhị phân trên dãy đã sắp xếp" style="max-height:340px">
+              <figcaption>Tìm 23: xét phần tử giữa, bỏ một nửa mỗi bước, tìm thấy sau 3 lần so sánh.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Điều kiện</span> Dữ liệu phải <strong>đã sắp xếp</strong>.</p>
+              <p><span class="lb i">Ý tưởng</span> So sánh với phần tử giữa, loại bỏ nửa không thể chứa kết quả.</p>
+              <p><span class="lb c">Độ phức tạp</span> \(T(n)=T(n/2)+O(1)=O(\log n)\)</p>
+              <p>Với 1.000.000 phần tử: tối đa khoảng <strong>20</strong> lần so sánh, so với tới 1.000.000 của tìm tuần tự.</p>
+              <p><span class="lb a">Ứng dụng</span> Tìm trong danh sách đã sắp xếp, tìm ngưỡng, nghiệm gần đúng của hàm đơn điệu.</p>
+            </div>
+          </div>
+          <div class="try-box"><span class="lb">Thử</span> Điều gì xảy ra nếu chạy Binary Search trên dãy chưa sắp xếp?</div>
+        </section>
+
+        <section class="fit" style="--k:1.3">
+          <h2>Vì sao cần sắp xếp?</h2>
+          <div class="cd-grid c4">
+            <div class="cd"><b>Sản phẩm theo giá</b>Từ rẻ đến đắt hoặc ngược lại</div>
+            <div class="cd o"><b>Sinh viên theo điểm</b>Xếp hạng, lấy top</div>
+            <div class="cd p"><b>Giao dịch theo thời gian</b>Dựng lại diễn biến</div>
+            <div class="cd g"><b>Kết quả tìm kiếm</b>Theo độ phù hợp (relevance)</div>
+          </div>
+          <div class="good-box"><span class="box-title">Lợi ích</span> Dữ liệu đã sắp xếp mở đường cho các thao tác sau: tìm nhị phân, tìm giá trị gần nhất, gộp hai danh sách, phát hiện phần tử trùng lặp.</div>
+          <div class="warn-box"><span class="box-title">Chi phí</span> Bản thân việc sắp xếp cũng tốn thời gian (thường \(O(n\log n)\)). Nếu chỉ tìm một lần, tìm tuần tự có thể rẻ hơn sắp xếp rồi tìm.</div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Sắp xếp nổi bọt (Bubble Sort)</h2>
+          <div class="alg-grid">
+            <figure>
+              <img src="img/bai06/bubble.png" alt="Bubble Sort trên dãy 5, 3, 8, 1 qua ba lượt" style="max-height:340px">
+              <figcaption>Ô xanh lá đã về đúng vị trí. Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Ý tưởng</span> So sánh hai phần tử kề nhau, sai thứ tự thì đổi chỗ. Sau mỗi lượt, số lớn nhất "nổi" về cuối.</p>
+              <p><span class="lb c">Độ phức tạp</span> Tốt nhất \(O(n)\) (có thoát sớm nếu không đổi chỗ); trung bình và xấu nhất \(O(n^2)\); bộ nhớ phụ \(O(1)\).</p>
+              <p><span class="lb a">Ứng dụng</span> Dễ dạy, dễ cài đặt; không dùng cho dữ liệu lớn.</p>
+              <div class="try-box"><span class="lb">Thử</span> Dãy đảo ngược <code>[4, 3, 2, 1]</code> cần bao nhiêu lần đổi chỗ?</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.2">
+          <h2>Bubble Sort bằng Python</h2>
+          <div class="code-split">
+            <div><pre class="demo-code xs"><code class="language-python" data-trim>
+import random
+import time
+
+def bubble_sort(a, in_ra=False):
+    a = a[:]
+    so_sanh = 0
+    for i in range(len(a) - 1):
+        da_doi = False
+        for j in range(len(a) - 1 - i):
+            so_sanh += 1
+            if a[j] &gt; a[j + 1]:
+                a[j], a[j + 1] = a[j + 1], a[j]
+                da_doi = True
+        if in_ra:
+            print(f&quot;Lượt {i + 1}:&quot;, a)
+        if not da_doi:               # không đổi chỗ lần nào: đã xong
+            break
+    return a, so_sanh
+
+kq, dem = bubble_sort([5, 3, 8, 1], in_ra=True)
+print(&quot;Số lần so sánh:&quot;, dem)
+
+for n in (500, 1000, 2000):
+    ds = random.sample(range(10 * n), n)
+    t = time.perf_counter()
+    bubble_sort(ds)
+    t1 = time.perf_counter() - t
+    t = time.perf_counter()
+    sorted(ds)
+    print(f&quot;n={n}: Bubble {t1:.2f} s | sorted() {time.perf_counter() - t:.4f} s&quot;)
+</code></pre></div>
+            <div>
+              <pre class="result-out sm">Lượt 1: [3, 5, 1, 8]
+Lượt 2: [3, 1, 5, 8]
+Lượt 3: [1, 3, 5, 8]
+Số lần so sánh: 6
+n=500: Bubble 0.07 s | sorted() 0.0002 s
+n=1000: Bubble 0.35 s | sorted() 0.0002 s
+n=2000: Bubble 1.33 s | sorted() 0.0005 s</pre>
+              <div class="warn-box" style="font-size:0.62em"><span class="box-title">Quan sát</span> Dữ liệu tăng gấp đôi thì thời gian Bubble Sort tăng gần gấp bốn, còn <code>sorted()</code> của Python gần như không đổi. Đây là \(O(n^2)\) so với \(O(n\log n)\). Thời gian đo trên máy biên soạn.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Sắp xếp trộn (Merge Sort)</h2>
+          <div class="alg-grid wide">
+            <figure>
+              <img src="img/bai06/merge.png" alt="Merge Sort chia dãy 8 phần tử rồi trộn lại" style="max-height:340px">
+              <figcaption>Chia đôi đến khi còn một phần tử, rồi trộn các nửa đã sắp xếp. Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Chia</span> (Divide) tách dãy làm hai nửa.</p>
+              <p><span class="lb i">Trị</span> (Conquer) sắp xếp từng nửa bằng đệ quy.</p>
+              <p><span class="lb a">Gộp</span> (Combine) trộn hai nửa đã sắp xếp.</p>
+              <p><span class="lb c">Độ phức tạp</span> \(T(n)=2T(n/2)+O(n)=O(n\log n)\); bộ nhớ phụ \(O(n)\).</p>
+              <p><span class="lb a">Ứng dụng</span> Dữ liệu lớn, sắp xếp ngoài (external sorting), dữ liệu phân tán.</p>
+            </div>
+          </div>
+          <div class="try-box"><span class="lb">Thử</span> Với 8 phần tử, dãy được chia đôi qua mấy tầng? Với 1.000.000 phần tử thì sao?</div>
+        </section>
+
+        <section class="fit" style="--k:1.12">
+          <h2>Merge Sort bằng Python</h2>
+          <div class="code-split">
+            <div><pre class="demo-code sm"><code class="language-python" data-trim>
+def merge_sort(a, sau=0):
+    if len(a) &lt;= 1:
+        return a
+    giua = len(a) // 2
+    trai = merge_sort(a[:giua], sau + 1)       # chia
+    phai = merge_sort(a[giua:], sau + 1)
+    kq, i, j = [], 0, 0
+    while i &lt; len(trai) and j &lt; len(phai):     # trộn hai nửa đã sắp xếp
+        if trai[i] &lt;= phai[j]:
+            kq.append(trai[i]); i += 1
+        else:
+            kq.append(phai[j]); j += 1
+    kq += trai[i:] + phai[j:]
+    print(&quot;  &quot; * sau + f&quot;trộn {trai} + {phai} -&gt; {kq}&quot;)
+    return kq
+
+print(merge_sort([8, 3, 5, 1, 9, 2, 6, 4]))
+</code></pre></div>
+            <div>
+              <pre class="result-out sm">    trộn [8] + [3] -&gt; [3, 8]
+    trộn [5] + [1] -&gt; [1, 5]
+  trộn [3, 8] + [1, 5] -&gt; [1, 3, 5, 8]
+    trộn [9] + [2] -&gt; [2, 9]
+    trộn [6] + [4] -&gt; [4, 6]
+  trộn [2, 9] + [4, 6] -&gt; [2, 4, 6, 9]
+trộn [1, 3, 5, 8] + [2, 4, 6, 9] -&gt; [1, 2, 3, 4, 5, 6, 8, 9]
+[1, 2, 3, 4, 5, 6, 8, 9]</pre>
+              <div class="good-box" style="font-size:0.62em"><span class="box-title">Kiểm lại</span> Mỗi phép trộn gộp hai nửa đã sắp xếp. Có \(\log_2 8=3\) tầng trộn, mỗi tầng xử lý tổng cộng 8 phần tử, nên tổng khoảng \(8\times3=24\) bước.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>So sánh các thuật toán sắp xếp</h2>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Thuật toán</th><th>Trung bình</th><th>Xấu nhất</th><th>Bộ nhớ phụ</th><th>Đặc điểm</th></tr></thead>
+            <tbody>
+              <tr><td>Bubble Sort</td><td>\(O(n^2)\)</td><td>\(O(n^2)\)</td><td>\(O(1)\)</td><td>Dễ hiểu, chậm</td></tr>
+              <tr><td>Insertion Sort</td><td>\(O(n^2)\)</td><td>\(O(n^2)\)</td><td>\(O(1)\)</td><td>Tốt cho dữ liệu nhỏ hoặc gần như đã sắp xếp</td></tr>
+              <tr><td>Merge Sort</td><td>\(O(n\log n)\)</td><td>\(O(n\log n)\)</td><td>\(O(n)\)</td><td>Chia để trị, ổn định</td></tr>
+              <tr><td>Quick Sort</td><td>\(O(n\log n)\)</td><td>\(O(n^2)\)</td><td>\(O(\log n)\) ngăn xếp</td><td>Thường nhanh trong thực tế</td></tr>
+            </tbody>
+          </table>
+          <div class="cd-grid">
+            <div class="cd r"><b>Vì sao Bubble Sort chậm với dữ liệu lớn?</b>Số phép so sánh tăng theo \(n^2\).</div>
+            <div class="cd g"><b>Vì sao Merge Sort xử lý được dữ liệu lớn?</b>Chia nhỏ, \(O(n\log n)\), dễ chia cho nhiều máy.</div>
+            <div class="cd o"><b>Có cần luôn dùng thuật toán phức tạp nhất?</b>Không. Với vài chục phần tử, cách đơn giản vẫn đủ nhanh.</div>
+          </div>
+          <p class="source">Nguồn: Cormen, Leiserson, Rivest, Stein, <em>Introduction to Algorithms</em>, 4th ed., 2022. Python dùng Timsort cho <code>sorted()</code>.</p>
+        </section>
+
+        <section class="fit" style="--k:1.36">
+          <h2>Thực hành: Sorting Visualizer</h2>
+          <div class="sv-ctl">
+            <select id="sv-algo"><option value="bubble">Bubble Sort</option><option value="insertion">Insertion Sort</option><option value="merge">Merge Sort</option></select>
+            <button id="sv-new">Trộn dữ liệu mới</button>
+            <button id="sv-run">Chạy</button>
+            <button id="sv-step">Một bước</button>
+            <label>Tốc độ <input id="sv-speed" type="range" min="1" max="10" value="6"></label>
+          </div>
+          <div class="sv-bars" id="sv-bars"></div>
+          <div class="sv-info" id="sv-info">Chọn thuật toán, bấm "Chạy" và đếm số lần so sánh.</div>
+          <div class="try-box"><span class="lb">Thử</span> Chạy cả ba thuật toán trên <strong>cùng một dữ liệu</strong> (đổi thuật toán, dữ liệu giữ nguyên; bấm "Trộn dữ liệu mới" để đổi dữ liệu). Thuật toán nào dùng ít phép so sánh nhất?</div>
+          <script>
+          (function () {
+            var N = 20, base = [], data = [], gen = null, timer = null, st = {cmp: 0}, hi = [], done = false;
+            var box = document.getElementById('sv-bars'), info = document.getElementById('sv-info');
+            var sel = document.getElementById('sv-algo'), speed = document.getElementById('sv-speed');
+            function swap(a, i, j) { var t = a[i]; a[i] = a[j]; a[j] = t; }
+            function* bubble(a) {
+              for (var i = 0; i < a.length - 1; i++) {
+                var sw = false;
+                for (var j = 0; j < a.length - 1 - i; j++) {
+                  st.cmp++; yield [j, j + 1];
+                  if (a[j] > a[j + 1]) { swap(a, j, j + 1); sw = true; yield [j, j + 1]; }
+                }
+                if (!sw) break;
+              }
+            }
+            function* insertion(a) {
+              for (var i = 1; i < a.length; i++) {
+                var j = i;
+                while (j > 0) {
+                  st.cmp++; yield [j - 1, j];
+                  if (a[j - 1] > a[j]) { swap(a, j - 1, j); j--; yield [j, j + 1]; } else break;
+                }
+              }
+            }
+            function* merge(a, lo, hi2) {
+              if (hi2 <= lo) return;
+              var mid = (lo + hi2) >> 1;
+              yield* merge(a, lo, mid); yield* merge(a, mid + 1, hi2);
+              var L = a.slice(lo, mid + 1), R = a.slice(mid + 1, hi2 + 1), i = 0, j = 0, k = lo;
+              while (i < L.length && j < R.length) {
+                st.cmp++;
+                if (L[i] <= R[j]) a[k++] = L[i++]; else a[k++] = R[j++];
+                yield [k - 1];
+              }
+              while (i < L.length) { a[k++] = L[i++]; yield [k - 1]; }
+              while (j < R.length) { a[k++] = R[j++]; yield [k - 1]; }
+            }
+            function draw() {
+              box.innerHTML = '';
+              data.forEach(function (v, i) {
+                var d = document.createElement('div');
+                d.style.height = (v * 2.3) + 'px';
+                if (done) d.className = 'done'; else if (hi.indexOf(i) >= 0) d.className = 'cmp';
+                box.appendChild(d);
+              });
+            }
+            function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+            function reset(fresh) {
+              stop(); done = false; hi = []; st = {cmp: 0};
+              if (fresh || !base.length) {
+                base = [];
+                for (var i = 0; i < N; i++) base.push(10 + Math.floor(Math.random() * 90));
+              }
+              data = base.slice();
+              var a = sel.value;
+              gen = a === 'bubble' ? bubble(data) : a === 'insertion' ? insertion(data) : merge(data, 0, data.length - 1);
+              draw(); info.textContent = 'Số lần so sánh: 0';
+            }
+            function step() {
+              var r = gen.next();
+              if (r.done) { done = true; hi = []; stop(); info.textContent = 'Xong. Số lần so sánh: ' + st.cmp + ' (n = ' + N + ')'; }
+              else { hi = r.value; info.textContent = 'Số lần so sánh: ' + st.cmp; }
+              draw();
+            }
+            function run() {
+              stop();
+              (function tick() {
+                if (done) return;
+                step();
+                if (!done) timer = setTimeout(tick, 420 - speed.value * 40);
+              })();
+            }
+            document.getElementById('sv-new').onclick = function () { reset(true); };
+            document.getElementById('sv-run').onclick = function () { if (done) reset(false); run(); };
+            document.getElementById('sv-step').onclick = function () { stop(); if (!done) step(); };
+            sel.onchange = function () { reset(false); };
+            if (window.Reveal && Reveal.on) Reveal.on('slidechanged', stop);
+            reset(true);
+          })();
+          </script>
+        </section>
+
+        <section class="fit" style="--k:1.06">
+          <h2>Đệ quy (Recursion)</h2>
+          <div class="alg-grid">
+            <figure>
+              <img src="img/bai06/recursion.png" alt="Cây gọi hàm đệ quy factorial(4)" style="max-height:290px">
+              <figcaption>Gọi xuống đến trường hợp cơ sở, rồi trả kết quả ngược lên. Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Ý tưởng</span> Bài toán lớn được diễn tả bằng chính bài toán nhỏ hơn, kèm một trường hợp cơ sở để dừng.</p>
+              <div class="formula sm" style="font-size:0.9em">\[n!=n\times(n-1)!,\qquad 0!=1\]</div>
+              <p><span class="lb a">Ứng dụng</span> Duyệt cây thư mục, cây quyết định, chia để trị, thuật toán trên cây và đồ thị.</p>
+              <p><span class="lb t">Cẩn thận</span> Thiếu trường hợp cơ sở sẽ gọi vô hạn và gây <code>RecursionError</code>.</p>
+            </div>
+          </div>
+          <div class="code-split even">
+            <div><pre class="demo-code xs"><code class="language-python" data-trim>
+def factorial(n, sau=0):
+    print(&quot;  &quot; * sau + f&quot;factorial({n})&quot;)
+    if n == 0:
+        kq = 1                                  # trường hợp cơ sở
+    else:
+        kq = n * factorial(n - 1, sau + 1)      # bài toán nhỏ hơn
+    print(&quot;  &quot; * sau + f&quot;-&gt; trả về {kq}&quot;)
+    return kq
+
+factorial(4)
+</code></pre></div>
+            <div><pre class="result-out sm">factorial(4)
+  factorial(3)
+    factorial(2)
+      factorial(1)
+        factorial(0)
+        -&gt; trả về 1
+      -&gt; trả về 1
+    -&gt; trả về 2
+  -&gt; trả về 6
+-&gt; trả về 24</pre></div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Chia để trị (Divide and Conquer)</h2>
+          <div class="step-row" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+            <div class="step"><b>1. Chia (Divide)</b>Tách bài toán thành các bài toán con nhỏ hơn, cùng dạng.</div>
+            <div class="step"><b>2. Trị (Conquer)</b>Giải từng bài toán con, thường bằng đệ quy.</div>
+            <div class="step hl"><b>3. Gộp (Combine)</b>Ghép lời giải con thành lời giải bài toán gốc.</div>
+          </div>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Thuật toán</th><th>Chia</th><th>Gộp</th><th>Độ phức tạp</th></tr></thead>
+            <tbody>
+              <tr><td>Binary Search</td><td>Chia đôi, chỉ giữ một nửa</td><td>Không cần</td><td>\(O(\log n)\)</td></tr>
+              <tr><td>Merge Sort</td><td>Chia đôi, giải cả hai nửa</td><td>Trộn hai nửa</td><td>\(O(n\log n)\)</td></tr>
+              <tr><td>Quick Sort</td><td>Chia theo phần tử chốt (pivot)</td><td>Ghép trực tiếp</td><td>Trung bình \(O(n\log n)\)</td></tr>
+              <tr><td>Nhân số lớn, nhân ma trận</td><td>Chia thành các khối con</td><td>Cộng các tích con</td><td>Karatsuba, Strassen</td></tr>
+            </tbody>
+          </table>
+          <p class="source">Karatsuba đã xuất hiện ở bài 5 như một ví dụ chia để trị: nhân số lớn bằng ba phép nhân con thay vì bốn.</p>
+        </section>
+
+        <section class="fit" style="--k:1.3">
+          <h2>Thuật toán tham lam (Greedy)</h2>
+          <p style="margin:0.1em 0">Đổi 36.000 đồng bằng các tờ 10.000, 5.000, 1.000, ít tờ nhất. <strong>Mỗi bước chọn tờ lớn nhất còn dùng được.</strong></p>
+          <div class="code-split even">
+            <div><pre class="demo-code xs"><code class="language-python" data-trim>
+def tham_lam(menh_gia, tien):
+    ket_qua = []
+    for m in sorted(menh_gia, reverse=True):   # luôn chọn tờ lớn nhất còn dùng được
+        while tien &gt;= m:
+            ket_qua.append(m)
+            tien -= m
+    return ket_qua
+
+print(tham_lam([10000, 5000, 1000], 36000))
+
+# Tham lam không phải lúc nào cũng tối ưu: hệ tiền {1, 3, 4}, đổi 6
+print(tham_lam([1, 3, 4], 6), &quot;-&gt; 3 tờ&quot;)
+print(&quot;Tối ưu là [3, 3] -&gt; 2 tờ&quot;)
+</code></pre></div>
+            <div><pre class="result-out sm">[10000, 10000, 10000, 5000, 1000]
+[4, 1, 1] -&gt; 3 tờ
+Tối ưu là [3, 3] -&gt; 2 tờ</pre></div>
+          </div>
+          <div class="cd-grid c2">
+            <div class="cd g"><b>Ứng dụng</b>Lập lịch, chọn hoạt động (activity selection), cây khung nhỏ nhất (Minimum Spanning Tree).</div>
+            <div class="cd r"><b>Cẩn thận</b>Tham lam không phải lúc nào cũng tối ưu. Với hệ tiền {1, 3, 4} đổi 6: tham lam cho 4+1+1 (3 tờ), nhưng 3+3 (2 tờ) mới tối ưu.</div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.14">
+          <h2>Đồ thị và thuật toán duyệt đồ thị</h2>
+          <figure style="margin:0">
+            <img src="img/bai06/graph.png" alt="BFS và DFS trên đồ thị sáu đỉnh" style="max-height:230px;display:block;margin:0 auto">
+            <figcaption class="caption">Cùng một đồ thị, hai cách duyệt. Hình do biên soạn từ kết quả chạy.</figcaption>
+          </figure>
+          <div class="cd-grid c2">
+            <div class="cd"><b>Đồ thị \(G=(V,E)\)</b>Đỉnh (vertex/node), cạnh (edge); có thể có hướng, có trọng số. Ví dụ: mạng xã hội, bản đồ đường bộ, mạng máy tính.</div>
+            <div class="cd p"><b>Bài toán</b>Đi qua mọi đỉnh, tìm đường đi, đếm thành phần liên thông.</div>
+            <div class="cd o"><b>BFS (duyệt theo chiều rộng)</b>Đi theo từng lớp, dùng Queue. Tìm đường ít cạnh nhất trong đồ thị không trọng số.</div>
+            <div class="cd g"><b>DFS (duyệt theo chiều sâu)</b>Đi sâu rồi quay lui, dùng Stack hoặc đệ quy. Phát hiện chu trình, tìm thành phần liên thông.</div>
+          </div>
+        </section>
+
+        <section class="fit">
+          <h2>BFS và DFS bằng Python</h2>
+          <div class="code-split">
+            <div><pre class="demo-code xs"><code class="language-python" data-trim>
+from collections import deque
+
+do_thi = {&quot;A&quot;: [&quot;B&quot;, &quot;C&quot;], &quot;B&quot;: [&quot;A&quot;, &quot;D&quot;], &quot;C&quot;: [&quot;A&quot;, &quot;D&quot;, &quot;E&quot;],
+          &quot;D&quot;: [&quot;B&quot;, &quot;C&quot;, &quot;F&quot;], &quot;E&quot;: [&quot;C&quot;, &quot;F&quot;], &quot;F&quot;: [&quot;D&quot;, &quot;E&quot;]}
+
+def bfs(g, nguon):
+    khoang_cach = {nguon: 0}
+    hang_doi = deque([nguon])
+    while hang_doi:
+        u = hang_doi.popleft()
+        for v in g[u]:
+            if v not in khoang_cach:
+                khoang_cach[v] = khoang_cach[u] + 1
+                hang_doi.append(v)
+    return khoang_cach
+
+def dfs(g, u, da_tham=None):
+    da_tham = [] if da_tham is None else da_tham
+    da_tham.append(u)
+    for v in g[u]:
+        if v not in da_tham:
+            dfs(g, v, da_tham)
+    return da_tham
+
+print(&quot;BFS (số cạnh từ A):&quot;, bfs(do_thi, &quot;A&quot;))
+print(&quot;DFS (thứ tự thăm) :&quot;, dfs(do_thi, &quot;A&quot;))
+</code></pre></div>
+            <div>
+              <pre class="result-out sm">BFS (số cạnh từ A): {&#x27;A&#x27;: 0, &#x27;B&#x27;: 1, &#x27;C&#x27;: 1, &#x27;D&#x27;: 2, &#x27;E&#x27;: 2, &#x27;F&#x27;: 3}
+DFS (thứ tự thăm) : [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;D&#x27;, &#x27;C&#x27;, &#x27;E&#x27;, &#x27;F&#x27;]</pre>
+              <div class="good-box" style="font-size:0.62em"><span class="box-title">Kiểm lại</span> D cách A hai cạnh (A→B→D) và F cách ba cạnh. BFS cho đúng số cạnh ít nhất vì nó duyệt từng lớp một. Với đồ thị có trọng số cần Dijkstra, đã gặp ở bài 4.</div>
+              <div class="try-box"><span class="lb">Thử</span> Đường ít cạnh nhất từ A đến F có mấy cạnh?</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.2">
+          <h2>Dijkstra và A*: đường đi ngắn nhất</h2>
+          <div class="alg-grid wide top">
+            <div>
+<pre class="demo-code pseudo"><code class="language-plaintext" data-trim>INPUT  đồ thị G, đỉnh đầu s, đích t
+g[s] = 0;  open = {s}
+WHILE open không rỗng:
+    u = đỉnh trong open có f nhỏ nhất
+    IF u == t: RETURN đường đi qua prev
+    chuyển u sang closed
+    FOR each v kề u, v chưa closed:
+        IF g[u] + w(u, v) &lt; g[v]:
+            g[v] = g[u] + w(u, v)
+            prev[v] = u
+            thêm v vào open
+RETURN không có đường đi</code></pre>
+              <div class="formula sm">\[f(n)=g(n)+h(n)\]</div>
+            </div>
+            <div class="alg-text">
+              <p><span class="lb">Dijkstra</span> Chọn đỉnh có <strong>g nhỏ nhất</strong> (g: chi phí đã đi từ điểm đầu), tức \(f=g\). Dùng hàng đợi ưu tiên; cần trọng số không âm; \(O((V+E)\log V)\) với heap nhị phân.</p>
+              <p><span class="lb i">A*</span> Chọn đỉnh có <strong>f = g + h</strong> nhỏ nhất, với h là ước lượng chi phí còn lại đến đích. Nếu h không vượt chi phí thật (admissible) thì vẫn cho đường tối ưu.</p>
+              <p><span class="lb a">Trên lưới</span> \(h\) là khoảng cách Manhattan \(|x_1-x_2|+|y_1-y_2|\): A* tiến về phía đích nên thường mở rộng ít ô hơn Dijkstra.</p>
+              <p><span class="lb c">Ứng dụng</span> Bản đồ và dẫn đường, trò chơi, robot, định tuyến mạng.</p>
+              <div class="try-box"><span class="lb">Thử</span> Nếu đặt \(h(n)=0\) cho mọi ô thì A* trở thành thuật toán nào?</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.1">
+          <h2>Thực hành: Dijkstra và A*</h2>
+          <div class="sv-ctl">
+            <select id="as-alg"><option value="dij">Dijkstra</option><option value="astar">A*</option></select>
+            <select id="as-brush"><option value="1">Vẽ: tường</option><option value="2">Vẽ: địa hình khó (&times;5)</option></select>
+            <button id="as-run">Chạy</button>
+            <button id="as-step">Một bước</button>
+            <button id="as-clear">Xóa đường đi</button>
+            <button id="as-rand">Tường ngẫu nhiên</button>
+            <button id="as-def">Bản đồ mẫu</button>
+            <label>Tốc độ <input id="as-speed" type="range" min="1" max="10" value="7"></label>
+          </div>
+          <div class="dp-main">
+            <div class="as-grid" id="as-grid"></div>
+            <div class="dp-side as-side">
+              <div class="dp-rule" id="as-rule"></div>
+              <div class="dp-legend">
+                <span><i style="background:#2A7291"></i>xuất phát</span>
+                <span><i style="background:#C0392B"></i>đích</span>
+                <span><i style="background:#D9822B"></i>ô đang xét</span>
+                <span><i style="background:#E6DDF3"></i>hàng đợi (open)</span>
+                <span><i style="background:#BFDDEB"></i>đã đóng (closed)</span>
+                <span><i style="background:#3E8E5A"></i>đường đi</span>
+                <span><i style="background:#F6F4EF;box-shadow:inset 0 0 0 2px #B5651A"></i>địa hình khó</span>
+              </div>
+              <div class="dp-msg" id="as-msg"></div>
+              <table><tbody>
+                <tr><td><b>Dijkstra</b></td><td id="as-r-dij"></td></tr>
+                <tr><td><b>A*</b></td><td id="as-r-astar"></td></tr>
+              </tbody></table>
+            </div>
+          </div>
+          <div class="try-box"><span class="lb">Thử</span> Chạy cả hai thuật toán trên <strong>cùng một bản đồ</strong> và so sánh số ô đã mở rộng. Kéo ô xuất phát hoặc đích, vẽ thêm tường, rồi chạy lại.</div>
+          <script>
+          (function () {
+            var R = 12, C = 20, WC = 5;
+            var RULE = {
+              dij: 'Dijkstra mở rộng ô trong hàng đợi có <code>g</code> nhỏ nhất (chi phí đã đi): lan ra đều mọi hướng.',
+              astar: 'A* mở rộng ô có <code>f = g + h</code> nhỏ nhất, h = khoảng cách Manhattan đến đích: lan về phía đích.'
+            };
+            var gridEl = document.getElementById('as-grid'), msg = document.getElementById('as-msg'), rule = document.getElementById('as-rule');
+            var selAlg = document.getElementById('as-alg'), selBrush = document.getElementById('as-brush'), speed = document.getElementById('as-speed');
+            var cells = [], type, start, goal, alg;
+            var dist, prev, closed, open, openList, cur, path, gen, timer, done, found, exp, last = {dij: null, astar: null};
+            for (var k = 0; k < R * C; k++) {
+              var d = document.createElement('div'); d.className = 'as-cell'; d.dataset.i = k; gridEl.appendChild(d); cells.push(d);
+            }
+            function rc(i) { return [Math.floor(i / C), i % C]; }
+            function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+            function defaultMap() {
+              type = [];
+              for (var i = 0; i < R * C; i++) type.push(0);
+              for (var r = 2; r <= 9; r++) type[r * C + 9] = 1;
+              for (var r2 = 3; r2 <= 7; r2++) for (var c2 = 11; c2 <= 13; c2++) type[r2 * C + c2] = 2;
+              start = 4 * C + 3; goal = 4 * C + 16;
+            }
+            function h(i) {
+              if (alg !== 'astar') return 0;
+              var a = rc(i), b = rc(goal);
+              return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
+            }
+            function cost(i) { return type[i] === 2 ? WC : 1; }
+            function neighbors(u) {
+              var p = rc(u), r = p[0], c = p[1], out = [];
+              if (r > 0) out.push(u - C);
+              if (r < R - 1) out.push(u + C);
+              if (c > 0) out.push(u - 1);
+              if (c < C - 1) out.push(u + 1);
+              return out;
+            }
+            function fmt(x) { return x === Infinity ? '-' : x; }
+            function showResults() {
+              ['dij', 'astar'].forEach(function (k) {
+                var e = document.getElementById('as-r-' + k), L = last[k];
+                e.textContent = !L ? 'chưa chạy' : (L.cost === null ? 'mở rộng ' + L.exp + ' ô, không có đường đi' : 'mở rộng ' + L.exp + ' ô, chi phí đường đi ' + L.cost);
+              });
+            }
+            function render() {
+              for (var i = 0; i < R * C; i++) {
+                var c = 'as-cell', t = '';
+                if (type[i] === 1) c += ' w';
+                if (type[i] === 2) { c += ' wt'; t = WC; }
+                if (open[i]) c += ' op';
+                if (closed[i]) c += ' cl';
+                if (path.indexOf(i) >= 0) c += ' pa';
+                if (i === cur) c += ' cu';
+                if (i === start) { c += ' st'; t = 'S'; }
+                if (i === goal) { c += ' go'; t = 'G'; }
+                cells[i].className = c;
+                if (cells[i].textContent !== String(t)) cells[i].textContent = t;
+              }
+            }
+            function* search() {
+              dist[start] = 0; open[start] = true; openList = [start];
+              while (openList.length) {
+                var bi = 0, bf = Infinity, bh = Infinity;
+                for (var k = 0; k < openList.length; k++) {
+                  var n = openList[k], f = dist[n] + h(n), hh = h(n);
+                  if (f < bf || (f === bf && hh < bh)) { bi = k; bf = f; bh = hh; }
+                }
+                var u = openList.splice(bi, 1)[0];
+                open[u] = false; closed[u] = true; cur = u; exp++;
+                var p = rc(u);
+                msg.innerHTML = 'Mở rộng ô (' + p[0] + ', ' + p[1] + '): g = ' + dist[u] + (alg === 'astar' ? ', h = ' + h(u) + ', f = ' + (dist[u] + h(u)) : '') + '<br><i>Đã mở rộng ' + exp + ' ô, hàng đợi còn ' + openList.length + ' ô.</i>';
+                if (u === goal) { found = true; yield; break; }
+                yield;
+                var nb = neighbors(u);
+                for (var q = 0; q < nb.length; q++) {
+                  var v = nb[q];
+                  if (type[v] === 1 || closed[v]) continue;
+                  var nd = dist[u] + cost(v);
+                  if (nd < dist[v]) {
+                    dist[v] = nd; prev[v] = u;
+                    if (!open[v]) { open[v] = true; openList.push(v); }
+                  }
+                }
+              }
+              cur = -1;
+              if (found) {
+                var full = [], x = goal;
+                while (x !== -1) { full.unshift(x); x = prev[x]; }
+                for (var s = 0; s < full.length; s++) {
+                  path = full.slice(0, s + 1);
+                  msg.innerHTML = 'Truy vết đường đi từ đích về điểm xuất phát (theo <code>prev</code>).';
+                  yield;
+                }
+                last[alg] = {exp: exp, cost: dist[goal]};
+                msg.innerHTML = 'Xong. Đường đi dài <b>' + (full.length - 1) + '</b> bước, chi phí <b>' + dist[goal] + '</b>; đã mở rộng <b>' + exp + '</b> ô.';
+              } else {
+                last[alg] = {exp: exp, cost: null};
+                msg.innerHTML = 'Hàng đợi rỗng: <b>không có đường đi</b> (đã mở rộng ' + exp + ' ô).';
+              }
+              showResults();
+            }
+            function resetSearch() {
+              stop(); alg = selAlg.value;
+              dist = []; prev = []; closed = []; open = [];
+              for (var i = 0; i < R * C; i++) { dist.push(Infinity); prev.push(-1); closed.push(false); open.push(false); }
+              openList = []; cur = -1; path = []; done = false; found = false; exp = 0;
+              gen = search();
+              rule.innerHTML = RULE[alg];
+              msg.innerHTML = 'Vẽ tường, kéo ô S và G, rồi bấm "Chạy" hoặc "Một bước".';
+              render();
+            }
+            function edited() { last = {dij: null, astar: null}; showResults(); resetSearch(); }
+            function step() {
+              if (done) return;
+              var r = gen.next();
+              if (r.done) { done = true; stop(); }
+              render();
+            }
+            function runAll() {
+              stop();
+              (function tick() {
+                if (done) return;
+                step();
+                if (!done) timer = setTimeout(tick, 330 - speed.value * 30);
+              })();
+            }
+            var drag = null, paintVal = 1;
+            gridEl.addEventListener('mousedown', function (e) {
+              var t = e.target; if (t.dataset.i === undefined) return;
+              e.preventDefault();
+              var i = +t.dataset.i;
+              if (i === start) drag = 'start';
+              else if (i === goal) drag = 'goal';
+              else {
+                var b = +selBrush.value;
+                paintVal = type[i] === b ? 0 : b; drag = 'paint'; type[i] = paintVal; edited();
+              }
+            });
+            gridEl.addEventListener('mouseover', function (e) {
+              if (!drag) return;
+              var t = e.target; if (t.dataset.i === undefined) return;
+              var i = +t.dataset.i;
+              if (drag === 'paint') { if (i !== start && i !== goal && type[i] !== paintVal) { type[i] = paintVal; edited(); } }
+              else if (drag === 'start') { if (i !== goal && i !== start && type[i] !== 1) { start = i; edited(); } }
+              else if (drag === 'goal') { if (i !== start && i !== goal && type[i] !== 1) { goal = i; edited(); } }
+            });
+            document.addEventListener('mouseup', function () { drag = null; });
+            selAlg.onchange = resetSearch;
+            document.getElementById('as-run').onclick = function () { if (done) resetSearch(); runAll(); };
+            document.getElementById('as-step').onclick = function () { stop(); if (done) resetSearch(); step(); };
+            document.getElementById('as-clear').onclick = resetSearch;
+            document.getElementById('as-def').onclick = function () { defaultMap(); edited(); };
+            document.getElementById('as-rand').onclick = function () {
+              for (var i = 0; i < R * C; i++) type[i] = (i !== start && i !== goal && Math.random() < 0.27) ? 1 : 0;
+              edited();
+            };
+            if (window.Reveal && Reveal.on) Reveal.on('slidechanged', stop);
+            defaultMap(); alg = selAlg.value; edited();
+          })();
+          </script>
+        </section>
+
+        <section class="fit" style="--k:1.06">
+          <h2>Quy hoạch động (Dynamic Programming)</h2>
+          <div class="alg-grid">
+            <figure>
+              <img src="img/bai06/fibtree.png" alt="Cây gọi hàm Fibonacci F5 với các nhánh lặp" style="max-height:290px">
+              <figcaption>Đệ quy thuần tính lại F3, F2 nhiều lần. Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Công thức</span> \(F(n)=F(n-1)+F(n-2)\), \(F(0)=0\), \(F(1)=1\)</p>
+              <p><span class="lb i">Ý tưởng</span> Chia thành bài toán con trùng lặp, <strong>lưu kết quả</strong> và dùng lại.</p>
+              <p><span class="lb c">Độ phức tạp</span> Đệ quy thuần cỡ \(O(2^n)\) (chính xác hơn là \(O(\varphi^n)\)); quy hoạch động \(O(n)\).</p>
+              <p><span class="lb a">Ứng dụng</span> Tối ưu hóa, phân tích chuỗi, Edit Distance, Knapsack, lập lịch.</p>
+            </div>
+          </div>
+          <div class="code-split even">
+            <div><pre class="demo-code xs"><code class="language-python" data-trim>
+import time
+from functools import lru_cache
+
+dem = 0
+def fib_dequy(n):
+    global dem
+    dem += 1
+    return n if n &lt; 2 else fib_dequy(n - 1) + fib_dequy(n - 2)
+
+@lru_cache(maxsize=None)
+def fib_qhd(n):                              # quy hoạch động: nhớ lại kết quả
+    return n if n &lt; 2 else fib_qhd(n - 1) + fib_qhd(n - 2)
+</code></pre></div>
+            <div><pre class="result-out sm">Đệ quy thuần : F(32) = 2178309, 7.049.155 lần gọi, 2.97 s
+Quy hoạch động: F(32) = 2178309, 33 lần tính, 0.00010 s</pre></div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.3">
+          <h2>Thực hành: Bảng quy hoạch động</h2>
+          <div class="sv-ctl">
+            <select id="dp-kind"><option value="lcs">Chuỗi con chung dài nhất (LCS)</option><option value="ed">Khoảng cách chỉnh sửa (Edit Distance)</option></select>
+            <label>A <input id="dp-a" size="8" maxlength="7"></label>
+            <label>B <input id="dp-b" size="8" maxlength="7"></label>
+            <button id="dp-reset">Đặt lại</button>
+            <button id="dp-run">Chạy</button>
+            <button id="dp-step">Một bước</button>
+            <label>Tốc độ <input id="dp-speed" type="range" min="1" max="10" value="6"></label>
+          </div>
+          <div class="dp-main">
+            <table class="dp-table" id="dp-table"></table>
+            <div class="dp-side">
+              <div class="dp-rule" id="dp-rule"></div>
+              <div class="dp-legend">
+                <span><i style="background:#EEF0F2"></i>trường hợp cơ sở</span>
+                <span><i style="background:#D9822B"></i>ô đang tính</span>
+                <span><i style="background:#E6DDF3;box-shadow:inset 0 0 0 2px #6D4AA8"></i>ô được dùng</span>
+                <span><i style="background:#DCEBF2"></i>đã tính</span>
+                <span><i style="background:#3E8E5A"></i>đường truy vết</span>
+              </div>
+              <div class="dp-msg" id="dp-msg"></div>
+            </div>
+          </div>
+          <div class="try-box"><span class="lb">Thử</span> Đổi hai chuỗi (tối đa 7 ký tự), bấm "Đặt lại" rồi chạy từng bước. Vì sao mỗi ô chỉ cần nhìn tối đa <strong>ba ô lân cận</strong>? Tổng số ô là \(m\times n\), nên thời gian là \(O(mn)\).</div>
+          <script>
+          (function () {
+            var MAXL = 7;
+            var DEF = {lcs: ['AGGTAB', 'GXTXAYB'], ed: ['kitten', 'sitting']};
+            var RULE = {
+              lcs: 'Nếu <code>A[i] = B[j]</code>: <code>L[i][j] = L[i-1][j-1] + 1</code><br>Ngược lại: <code>L[i][j] = max(L[i-1][j], L[i][j-1])</code>',
+              ed: 'Nếu <code>A[i] = B[j]</code>: <code>D[i][j] = D[i-1][j-1]</code><br>Ngược lại: <code>D[i][j] = 1 + min(chéo, trên, trái)</code>'
+            };
+            var tbl = document.getElementById('dp-table'), msg = document.getElementById('dp-msg'), rule = document.getElementById('dp-rule');
+            var sel = document.getElementById('dp-kind'), ia = document.getElementById('dp-a'), ib = document.getElementById('dp-b'), speed = document.getElementById('dp-speed');
+            var kind, a, b, m, n, g, cur, deps, path, gen, timer, done, count, total;
+            function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+            function isPath(i, j) { for (var k = 0; k < path.length; k++) if (path[k][0] === i && path[k][1] === j) return true; return false; }
+            function isDep(i, j) { for (var k = 0; k < deps.length; k++) if (deps[k][0] === i && deps[k][1] === j) return true; return false; }
+            function draw() {
+              var h = '<tr><th></th><th>&epsilon;</th>';
+              for (var j = 1; j <= n; j++) h += '<th' + (cur && cur[1] === j ? ' class="hl"' : '') + '>' + b[j - 1] + '</th>';
+              h += '</tr>';
+              for (var i = 0; i <= m; i++) {
+                h += '<tr><th' + (cur && cur[0] === i && i > 0 ? ' class="hl"' : '') + '>' + (i === 0 ? '&epsilon;' : a[i - 1]) + '</th>';
+                for (var jj = 0; jj <= n; jj++) {
+                  var v = g[i][jj], c = '';
+                  if (cur && cur[0] === i && cur[1] === jj) c = 'cur';
+                  else if (isPath(i, jj)) c = 'path';
+                  else if (isDep(i, jj)) c = 'dep';
+                  else if (i === 0 || jj === 0) c = 'base';
+                  else if (v !== null) c = 'fill';
+                  h += '<td' + (c ? ' class="' + c + '"' : '') + '>' + (v === null ? '' : v) + '</td>';
+                }
+                h += '</tr>';
+              }
+              tbl.innerHTML = h;
+            }
+            function* run() {
+              var i, j;
+              for (i = 1; i <= m; i++) {
+                for (j = 1; j <= n; j++) {
+                  var eq = a[i - 1] === b[j - 1], v, d, t;
+                  var dg = g[i - 1][j - 1], up = g[i - 1][j], lf = g[i][j - 1];
+                  var ch = '&ldquo;' + a[i - 1] + '&rdquo; ' + (eq ? '=' : '&ne;') + ' &ldquo;' + b[j - 1] + '&rdquo;';
+                  if (kind === 'lcs') {
+                    if (eq) { d = [[i - 1, j - 1]]; v = dg + 1; t = ch + ': hai ký tự bằng nhau, lấy ô chéo (' + dg + ') + 1 = <b>' + v + '</b>'; }
+                    else { d = [[i - 1, j], [i, j - 1]]; v = Math.max(up, lf); t = ch + ': lấy max(trên ' + up + ', trái ' + lf + ') = <b>' + v + '</b>'; }
+                  } else {
+                    if (eq) { d = [[i - 1, j - 1]]; v = dg; t = ch + ': giống nhau, lấy ô chéo (' + dg + '), không tốn thêm = <b>' + v + '</b>'; }
+                    else { d = [[i - 1, j - 1], [i - 1, j], [i, j - 1]]; v = 1 + Math.min(dg, up, lf); t = ch + ': 1 + min(chéo ' + dg + ', trên ' + up + ', trái ' + lf + ') = <b>' + v + '</b>'; }
+                  }
+                  cur = [i, j]; deps = d; g[i][j] = v; count++;
+                  msg.innerHTML = 'Ô (' + i + ', ' + j + '): ' + t + '<br><i>Đã tính ' + count + '/' + total + ' ô.</i>';
+                  yield;
+                }
+              }
+              cur = null; deps = [];
+              i = m; j = n; path = [[i, j]];
+              msg.innerHTML = 'Đã điền xong. Truy vết ngược từ ô cuối <b>(' + m + ', ' + n + ')</b> để tìm lời giải.';
+              yield;
+              var out = '', ops = 0;
+              while (i > 0 || j > 0) {
+                if (kind === 'lcs') {
+                  if (i > 0 && j > 0 && a[i - 1] === b[j - 1]) { out = a[i - 1] + out; i--; j--; }
+                  else if (i > 0 && (j === 0 || g[i - 1][j] >= g[i][j - 1])) i--;
+                  else j--;
+                } else {
+                  if (i > 0 && j > 0 && a[i - 1] === b[j - 1] && g[i][j] === g[i - 1][j - 1]) { i--; j--; }
+                  else if (i > 0 && j > 0 && g[i][j] === g[i - 1][j - 1] + 1) { ops++; i--; j--; }
+                  else if (i > 0 && g[i][j] === g[i - 1][j] + 1) { ops++; i--; }
+                  else { ops++; j--; }
+                }
+                path.push([i, j]);
+                msg.innerHTML = 'Truy vết: đang ở ô (' + i + ', ' + j + ').';
+                yield;
+              }
+              if (kind === 'lcs') msg.innerHTML = 'Xong. Chuỗi con chung dài nhất: <b>' + (out || '(rỗng)') + '</b>, độ dài <b>' + g[m][n] + '</b>.';
+              else msg.innerHTML = 'Xong. Cần ít nhất <b>' + g[m][n] + '</b> phép thêm, xóa hoặc thay để biến A thành B.';
+            }
+            function init() {
+              stop(); kind = sel.value; done = false; cur = null; deps = []; path = []; count = 0;
+              a = ia.value.slice(0, MAXL); b = ib.value.slice(0, MAXL); m = a.length; n = b.length;
+              rule.innerHTML = RULE[kind];
+              g = [];
+              for (var i = 0; i <= m; i++) {
+                g.push([]);
+                for (var j = 0; j <= n; j++) {
+                  if (i === 0 || j === 0) g[i].push(kind === 'lcs' ? 0 : (i === 0 ? j : i));
+                  else g[i].push(null);
+                }
+              }
+              total = m * n;
+              if (!m || !n) { gen = null; done = true; msg.innerHTML = 'Mỗi chuỗi cần ít nhất 1 ký tự.'; }
+              else {
+                gen = run();
+                msg.innerHTML = 'Hàng 0 và cột 0 là trường hợp cơ sở (so với chuỗi rỗng ε). Bấm "Chạy" hoặc "Một bước" để điền \u00f4 còn lại, mỗi ô dùng k\u1ebft quả của các ô lân cận.';
+              }
+              draw();
+            }
+            function step() {
+              if (done || !gen) return;
+              var r = gen.next();
+              if (r.done) { done = true; stop(); }
+              draw();
+            }
+            function runAll() {
+              stop();
+              (function tick() {
+                if (done) return;
+                step();
+                if (!done) timer = setTimeout(tick, 520 - speed.value * 45);
+              })();
+            }
+            sel.onchange = function () { ia.value = DEF[sel.value][0]; ib.value = DEF[sel.value][1]; init(); };
+            document.getElementById('dp-reset').onclick = init;
+            ia.onchange = init; ib.onchange = init;
+            document.getElementById('dp-run').onclick = function () { if (done) init(); runAll(); };
+            document.getElementById('dp-step').onclick = function () { stop(); if (done) init(); step(); };
+            if (window.Reveal && Reveal.on) Reveal.on('slidechanged', stop);
+            ia.value = DEF.lcs[0]; ib.value = DEF.lcs[1];
+            init();
+          })();
+          </script>
+        </section>
+
+        <section class="fit" style="--k:1.24">
+          <h2>Hộp công cụ thuật toán</h2>
+          <div class="cd-grid">
+            <div class="cd"><b>Tìm kiếm</b>Linear Search, Binary Search</div>
+            <div class="cd o"><b>Sắp xếp</b>Bubble, Insertion, Merge, Quick</div>
+            <div class="cd p"><b>Đệ quy</b>Bài toán lớn viết bằng bài toán nhỏ</div>
+            <div class="cd g"><b>Chia để trị</b>Chia, trị, gộp: Merge Sort, Binary Search</div>
+            <div class="cd r"><b>Tham lam</b>Chọn tốt nhất ở từng bước; nhanh nhưng không phải lúc nào cũng tối ưu</div>
+            <div class="cd m"><b>Đồ thị</b>BFS, DFS, Dijkstra</div>
+          </div>
+          <div class="cd-grid c2" style="grid-template-columns:1fr">
+            <div class="cd p"><b>Quy hoạch động</b>Lưu kết quả bài toán con (memoization) để không tính lại. Với bài toán có bài toán con trùng lặp, đây là cách biến thời gian mũ thành đa thức.</div>
+          </div>
+          <div class="key-box"><span class="box-title">Ý chính</span> Phần 2 không nhằm học thuộc từng thuật toán. Mục tiêu là nhận ra <strong>họ thuật toán</strong> phù hợp khi gặp bài toán mới.</div>
+        </section>
+      </section>
+
+
+      <section>
+        <section>
+          <h1><span class="text-light">3.</span><br>Thuật toán nền tảng<br>của khoa học dữ liệu</h1>
+          <p class="text-light">Data Science Algorithms: chỉ mục, băm, MapReduce, nén, lấy mẫu, tìm kiếm tương đồng, xếp hạng</p>
+        </section>
+
+        <section class="fit" style="--k:1.1">
+          <h2>Không phải thứ nào cũng là thuật toán</h2>
+          <p style="margin:0.1em 0">Phần này gom những kỹ thuật hay gặp trong khoa học dữ liệu. Cần phân biệt đúng loại:</p>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Tên</th><th>Loại</th><th>Dùng để làm gì</th></tr></thead>
+            <tbody>
+              <tr><td>Binary Search</td><td>Thuật toán tìm kiếm</td><td>Tìm trong dữ liệu đã sắp xếp</td></tr>
+              <tr><td>Hash Table</td><td>Cấu trúc dữ liệu</td><td>Lưu và tra cứu theo khóa</td></tr>
+              <tr><td>Hashing (băm)</td><td>Kỹ thuật</td><td>Biến khóa thành chỉ số xô</td></tr>
+              <tr><td>Inverted Index, B-Tree</td><td>Cấu trúc chỉ mục</td><td>Tăng tốc truy vấn</td></tr>
+              <tr><td>MapReduce</td><td>Mô hình lập trình phân tán</td><td>Xử lý dữ liệu lớn trên nhiều máy</td></tr>
+              <tr><td>Huffman, RLE</td><td>Thuật toán mã hóa, nén</td><td>Giảm kích thước dữ liệu</td></tr>
+              <tr><td>SVD</td><td>Phân rã ma trận (kỹ thuật toán học)</td><td>Nén ảnh, giảm chiều</td></tr>
+            </tbody>
+          </table>
+          <div class="key-box"><span class="box-title">Ý chính</span> Một hệ thống thực tế kết hợp nhiều thuật toán, cấu trúc dữ liệu và mô hình tính toán. Biết mỗi thứ thuộc loại nào giúp chọn đúng công cụ.</div>
+        </section>
+
+        <section class="fit" style="--k:1.28">
+          <h2>Tìm kiếm trong khoa học dữ liệu</h2>
+          <div class="cd-grid">
+            <div class="cd"><b>Sản phẩm theo tên</b>Khớp văn bản, chỉ mục từ khóa</div>
+            <div class="cd o"><b>Giao dịch theo mã</b>Tra cứu theo khóa, chỉ mục cơ sở dữ liệu</div>
+            <div class="cd p"><b>Tài liệu chứa từ khóa</b>Chỉ mục đảo (inverted index)</div>
+            <div class="cd g"><b>Ảnh giống một ảnh đầu vào</b>Tìm kiếm tương đồng, vector</div>
+            <div class="cd r"><b>Người dùng có đặc điểm nhất định</b>Lọc theo điều kiện, truy vấn nhiều thuộc tính</div>
+            <div class="cd m"><b>Bản ghi trùng lặp</b>Băm để phát hiện nhanh</div>
+          </div>
+          <div class="key-box"><span class="box-title">Thông điệp</span> "Tìm kiếm" không phải một thuật toán duy nhất. Cách tìm phụ thuộc <strong>loại dữ liệu</strong>, <strong>cách lưu trữ</strong> và <strong>tiêu chí tìm</strong>. Các slide tiếp theo đi qua từng cách.</div>
+        </section>
+
+        <section class="fit" style="--k:1.18">
+          <h2>Chỉ mục (Indexing)</h2>
+          <div class="cd-grid c2">
+            <div class="cd r"><b>Quét toàn bảng (Full Table Scan)</b>Tìm mã <code>SP1024</code> trong hàng triệu sản phẩm bằng cách xét từng dòng.</div>
+            <div class="cd g"><b>Dùng chỉ mục (Index)</b>Như mục lục sách: tra ra vị trí rồi đến thẳng trang cần tìm. Thường là B-Tree hoặc B+Tree trong cơ sở dữ liệu.</div>
+          </div>
+          <div class="code-split">
+            <div><pre class="demo-code xs"><code class="language-python" data-trim>
+import random
+import sqlite3
+import time
+
+random.seed(1)
+con = sqlite3.connect(&quot;:memory:&quot;)
+con.execute(&quot;CREATE TABLE sp (ma TEXT, ten TEXT, gia INT)&quot;)
+con.executemany(&quot;INSERT INTO sp VALUES (?,?,?)&quot;,
+                ((f&quot;SP{i}&quot;, f&quot;San pham {i}&quot;, random.randint(10, 999)) for i in range(2_000_000)))
+
+def do(nhan):
+    t = time.perf_counter()
+    for _ in range(5):
+        con.execute(&quot;SELECT * FROM sp WHERE ma = &#x27;SP1500000&#x27;&quot;).fetchall()
+    print(f&quot;{nhan}: {(time.perf_counter() - t) / 5 * 1000:8.2f} ms / truy vấn&quot;)
+
+do(&quot;Không có chỉ mục (quét toàn bảng)&quot;)
+con.execute(&quot;CREATE INDEX idx_ma ON sp(ma)&quot;)
+do(&quot;Có chỉ mục (B-Tree)             &quot;)
+print(con.execute(&quot;EXPLAIN QUERY PLAN SELECT * FROM sp WHERE ma=&#x27;SP1500000&#x27;&quot;).fetchone()[3])
+</code></pre></div>
+            <div>
+              <pre class="result-out sm">Không có chỉ mục (quét toàn bảng):   402.40 ms / truy vấn
+Có chỉ mục (B-Tree)             :     0.03 ms / truy vấn
+SEARCH sp USING INDEX idx_ma (ma=?)</pre>
+              <div class="warn-box" style="font-size:0.6em"><span class="box-title">Cái giá</span> Chỉ mục tăng tốc truy vấn nhưng tốn bộ nhớ và phải cập nhật khi thêm, sửa, xóa. Đo bằng SQLite trên 2 triệu dòng, máy biên soạn.</div>
+            </div>
+          </div>
+          <p class="source">Ứng dụng: MySQL, PostgreSQL, công cụ tìm kiếm, truy xuất tài liệu. Nguồn: <a href="https://www.sqlite.org/queryplanner.html" target="_blank" rel="noopener">SQLite — Query Planning</a>.</p>
+        </section>
+
+        <section class="fit" style="--k:1.4">
+          <h2>Chỉ mục đảo (Inverted Index)</h2>
+          <div class="cd-grid c2">
+            <div class="cd"><b>Tài liệu</b>D1: AI is changing the world<br>D2: Data science uses AI<br>D3: Data drives the world</div>
+            <div class="cd g"><b>Chỉ mục đảo: từ → danh sách tài liệu</b>AI → D1, D2 &nbsp;|&nbsp; data → D2, D3<br>world → D1, D3 &nbsp;|&nbsp; science → D2 &nbsp;|&nbsp; changing → D1</div>
+          </div>
+          <div class="code-split even">
+            <div><pre class="demo-code xs"><code class="language-python" data-trim>
+tai_lieu = {&quot;D1&quot;: &quot;AI is changing the world&quot;,
+            &quot;D2&quot;: &quot;Data science uses AI&quot;,
+            &quot;D3&quot;: &quot;Data drives the world&quot;}
+
+chi_muc = {}                                   # từ -&gt; tập tài liệu chứa từ đó
+for ma, noi_dung in tai_lieu.items():
+    for tu in noi_dung.lower().split():
+        chi_muc.setdefault(tu, set()).add(ma)
+
+for tu in (&quot;ai&quot;, &quot;data&quot;, &quot;world&quot;, &quot;science&quot;, &quot;changing&quot;):
+    print(f&quot;{tu:9s}-&gt;&quot;, sorted(chi_muc[tu]))
+
+# Truy vấn &quot;data world&quot;: giao của hai tập
+print(&quot;data AND world -&gt;&quot;, sorted(chi_muc[&quot;data&quot;] &amp; chi_muc[&quot;world&quot;]))
+</code></pre></div>
+            <div>
+              <pre class="result-out sm">ai       -&gt; [&#x27;D1&#x27;, &#x27;D2&#x27;]
+data     -&gt; [&#x27;D2&#x27;, &#x27;D3&#x27;]
+world    -&gt; [&#x27;D1&#x27;, &#x27;D3&#x27;]
+science  -&gt; [&#x27;D2&#x27;]
+changing -&gt; [&#x27;D1&#x27;]
+data AND world -&gt; [&#x27;D3&#x27;]</pre>
+              <div class="good-box" style="font-size:0.6em"><span class="box-title">Ý nghĩa</span> Tìm "data world" chỉ cần lấy giao của hai danh sách, không phải đọc lại từng tài liệu.</div>
+            </div>
+          </div>
+          <div class="try-box"><span class="lb">Thử</span> Xây chỉ mục đảo cho năm câu bất kỳ. Ứng dụng: Google, Elasticsearch, tìm kiếm văn bản.</div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Hàm băm và bảng băm</h2>
+          <div class="alg-grid">
+            <figure>
+              <img src="img/bai06/hash.png" alt="Bảng băm mười xô với danh sách chaining" style="max-height:350px">
+              <figcaption>Bảng băm 10 xô, hàm băm \(h(k)=k\bmod 10\). Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Hàm băm</span> biến khóa thành chỉ số xô: \(h(123)=3\), \(h(456)=6\).</p>
+              <p><span class="lb i">Bảng băm</span> gồm khóa, hàm băm, xô và giá trị. Tra cứu <code>sv["SV002"]</code> tính ngay xô chứa khóa mà không duyệt cả bảng.</p>
+              <p><span class="lb c">Độ phức tạp</span> \(O(1)\) trung bình, nếu hàm băm tốt và xử lý va chạm hợp lý.</p>
+              <p><span class="lb a">Ứng dụng</span> <code>dict</code> của Python, cache, cơ sở dữ liệu, đếm tần suất, loại trùng.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.08">
+          <h2>Va chạm (Collision)</h2>
+          <p style="margin:0.1em 0">Hai khóa khác nhau rơi vào cùng một xô: \(h(12)=2\) và \(h(22)=2\).</p>
+          <div class="cd-grid c2">
+            <div class="cd"><b>Nối chuỗi (Separate Chaining)</b>Mỗi xô giữ một danh sách các khóa.</div>
+            <div class="cd p"><b>Địa chỉ mở (Open Addressing)</b>Xô đầy thì thử xô kế tiếp theo một quy tắc.</div>
+          </div>
+          <div class="code-split even">
+            <div><pre class="demo-code xs"><code class="language-python" data-trim>
+import random
+
+def h(k, so_xo=10):
+    return k % so_xo                  # hàm băm đơn giản: lấy phần dư
+
+print(&quot;h(123) =&quot;, h(123), &quot;| h(456) =&quot;, h(456))
+print(&quot;h(12) =&quot;, h(12), &quot;| h(22) =&quot;, h(22), &quot;-&gt; va chạm&quot;)
+
+random.seed(7)
+khoa = random.sample(range(10_000, 99_999), 1000)
+for so_xo in (10, 100, 1009):
+    xo = [0] * so_xo
+    for k in khoa:
+        xo[h(k, so_xo)] += 1          # chaining: đếm số khóa trong mỗi xô
+    print(f&quot;{so_xo:5d} xô: trung bình {len(khoa) / so_xo:6.1f} khóa/xô, &quot;
+          f&quot;xô dài nhất {max(xo)} khóa&quot;)
+</code></pre></div>
+            <div>
+              <pre class="result-out sm">h(123) = 3 | h(456) = 6
+h(12) = 2 | h(22) = 2 -&gt; va chạm
+   10 xô: trung bình  100.0 khóa/xô, xô dài nhất 118 khóa
+  100 xô: trung bình   10.0 khóa/xô, xô dài nhất 18 khóa
+ 1009 xô: trung bình    1.0 khóa/xô, xô dài nhất 5 khóa</pre>
+              <div class="try-box"><span class="lb">Thử</span> 1000 khóa, 10 xô: mỗi xô trung bình bao nhiêu khóa? Tra cứu còn nhanh không?</div>
+            </div>
+          </div>
+          <div class="warn-box" style="font-size:0.72em"><span class="box-title">Đừng nhầm</span> Hàm băm của bảng băm (nhanh, phân bố đều) khác hàm băm mật mã như SHA-256 (kiểm tra toàn vẹn, chữ ký số, khó đảo ngược). Hai loại có mục tiêu khác nhau, không thay cho nhau.</div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Khi dữ liệu vượt quá một máy</h2>
+          <div class="key-box"><span class="box-title">Bài toán</span> Đếm số lần xuất hiện của từng từ trong <strong>1 tỉ dòng văn bản</strong>.</div>
+          <div class="cd-grid c2">
+            <div class="cd r"><b>Giới hạn của một máy</b>CPU và RAM có hạn, đọc 1 tỉ dòng mất rất lâu, khó mở rộng thêm.</div>
+            <div class="cd g"><b>Ý tưởng</b>Chia dữ liệu thành nhiều phần, xử lý song song trên nhiều máy, rồi tổng hợp kết quả.</div>
+          </div>
+          <div class="step-row" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+            <div class="step"><b>1. Chia</b>Mỗi máy nhận một phần dữ liệu</div>
+            <div class="step"><b>2. Xử lý song song</b>Mỗi máy đếm từ trong phần của mình</div>
+            <div class="step hl"><b>3. Tổng hợp</b>Cộng kết quả cùng một từ lại</div>
+          </div>
+          <p class="source">Đây chính là ý tưởng mà mô hình MapReduce đóng gói thành hai hàm: Map và Reduce.</p>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>MapReduce là gì?</h2>
+          <div class="key-box"><span class="box-title">Định nghĩa</span> MapReduce là một <strong>mô hình lập trình</strong> để xử lý tập dữ liệu rất lớn trên cụm nhiều máy. Người dùng chỉ viết hai hàm; hệ thống lo phân chia, chạy song song và xử lý lỗi.</div>
+          <div class="cd-grid c2">
+            <div class="cd"><b>Map</b>Đọc dữ liệu đầu vào, sinh các cặp <strong>(khóa, giá trị)</strong> trung gian.<br>\(\text{map}:(k_1,v_1)\to\text{list}(k_2,v_2)\)</div>
+            <div class="cd g"><b>Reduce</b>Với mỗi khóa, gộp mọi giá trị cùng khóa thành kết quả.<br>\(\text{reduce}:(k_2,\text{list}(v_2))\to\text{list}(v_3)\)</div>
+          </div>
+          <p class="source">Nguồn gốc: <a href="https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/" target="_blank" rel="noopener">Jeffrey Dean và Sanjay Ghemawat, <em>MapReduce: Simplified Data Processing on Large Clusters</em>, OSDI, 2004, tr. 137–150</a> (Google).</p>
+        </section>
+
+        <section class="fit" style="--k:1.32">
+          <h2>Word Count qua ba giai đoạn</h2>
+          <figure style="margin:0">
+            <img src="img/bai06/mapreduce.png" alt="Word Count: Input split, Map, Shuffle và Sort, Reduce" style="max-height:370px;display:block;margin:0 auto">
+            <figcaption class="caption">Đầu vào ba dòng, đếm từ (không phân biệt hoa thường). Hình do biên soạn từ kết quả chạy.</figcaption>
+          </figure>
+        </section>
+
+        <section class="fit" style="--k:1.16">
+          <h2>Word Count bằng Python</h2>
+          <div class="code-split even">
+            <div><pre class="demo-code xs"><code class="language-python" data-trim>
+from collections import defaultdict
+
+dong = [&quot;Data science is useful&quot;,
+        &quot;Data science uses algorithms&quot;,
+        &quot;Algorithms process data&quot;]
+
+def map_fn(dong_van_ban):                  # Map: mỗi từ -&gt; (từ, 1)
+    return [(tu.lower(), 1) for tu in dong_van_ban.split()]
+
+def reduce_fn(khoa, gia_tri):              # Reduce: cộng các giá trị cùng khóa
+    return khoa, sum(gia_tri)
+
+# 1. Map (mỗi dòng có thể chạy trên một máy khác nhau)
+trung_gian = [map_fn(d) for d in dong]
+for i, kq in enumerate(trung_gian, 1):
+    print(f&quot;Map {i}:&quot;, &quot; &quot;.join(f&quot;({k},{v})&quot; for k, v in kq))
+
+# 2. Shuffle &amp; Sort: gom theo khóa
+nhom = defaultdict(list)
+for kq in trung_gian:
+    for khoa, v in kq:
+        nhom[khoa].append(v)
+for k in sorted(nhom):
+    print(f&quot;Shuffle: {k} -&gt; {nhom[k]}&quot;)
+
+# 3. Reduce
+for k, v in sorted(nhom.items()):
+    khoa, tong = reduce_fn(k, v)
+    print(f&quot;Reduce : {khoa} = {tong}&quot;)
+</code></pre></div>
+            <div>
+              <pre class="result-out sm">Map 1: (data,1) (science,1) (is,1) (useful,1)
+Map 2: (data,1) (science,1) (uses,1) (algorithms,1)
+Map 3: (algorithms,1) (process,1) (data,1)
+Shuffle: algorithms -&gt; [1, 1]
+Shuffle: data -&gt; [1, 1, 1]
+Shuffle: is -&gt; [1]
+Shuffle: process -&gt; [1]
+Shuffle: science -&gt; [1, 1]
+Shuffle: useful -&gt; [1]
+Shuffle: uses -&gt; [1]
+Reduce : algorithms = 2
+Reduce : data = 3
+Reduce : is = 1
+Reduce : process = 1
+Reduce : science = 2
+Reduce : useful = 1
+Reduce : uses = 1</pre>
+              <div class="good-box" style="font-size:0.6em"><span class="box-title">Kiểm lại</span> Tổng số cặp ở giai đoạn Map là 4+4+3=11, bằng tổng các số đếm sau Reduce (2+3+1+1+2+1+1=11).</div>
+            </div>
+          </div>
+          <p class="source">Đây là mô phỏng trên một máy, cho thấy logic của mô hình. Hệ thống thật như Hadoop chạy các Mapper và Reducer trên nhiều máy.</p>
+        </section>
+
+        <section class="fit" style="--k:1.46">
+          <h2>MapReduce trên nhiều máy</h2>
+          <div class="step-row" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+            <div class="step"><b>Máy 1</b>xử lý phần A</div>
+            <div class="step"><b>Máy 2</b>xử lý phần B</div>
+            <div class="step"><b>Máy 3</b>xử lý phần C</div>
+          </div>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Thuật ngữ</th><th>Vai trò</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Input Split</strong></td><td>Chia dữ liệu đầu vào thành các mảnh</td></tr>
+              <tr><td><strong>Mapper</strong></td><td>Xử lý một mảnh, sinh cặp khóa–giá trị</td></tr>
+              <tr><td><strong>Shuffle</strong> và <strong>Partitioner</strong></td><td>Chuyển và nhóm các cặp cùng khóa về cùng một Reducer</td></tr>
+              <tr><td><strong>Reducer</strong></td><td>Tổng hợp giá trị theo từng khóa</td></tr>
+              <tr><td><strong>Output</strong></td><td>Ghi kết quả cuối cùng</td></tr>
+            </tbody>
+          </table>
+          <div class="cd-grid c2">
+            <div class="cd g"><b>Ứng dụng</b>Đếm từ, tổng hợp nhật ký, phân tích giao dịch, thống kê dữ liệu lớn, ETL.</div>
+            <div class="cd p"><b>Hệ sinh thái</b>Apache Hadoop, HDFS, Apache Spark. Mô hình thực thi của Spark tổng quát hơn MapReduce gốc.</div>
+          </div>
+          <p class="source">Nguồn: <a href="https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html" target="_blank" rel="noopener">Apache Hadoop — MapReduce Tutorial</a>.</p>
+        </section>
+
+        <section class="fit" style="--k:1.04">
+          <h2>MapReduce ngoài Word Count</h2>
+          <div class="cd-grid c4">
+            <div class="cd"><b>Phân tích doanh thu</b>Tổng theo tỉnh, theo ngày</div>
+            <div class="cd o"><b>Phân tích nhật ký</b>Đếm lỗi theo loại</div>
+            <div class="cd p"><b>Mạng xã hội</b>Đếm bạn chung, hashtag</div>
+            <div class="cd g"><b>Cảm biến</b>Trung bình theo giờ, theo trạm</div>
+          </div>
+          <div class="key-box"><span class="box-title">Câu hỏi</span> Doanh thu theo từng tỉnh từ hàng triệu giao dịch: <strong>khóa</strong> là gì, <strong>giá trị</strong> là gì?</div>
+          <div class="code-split even">
+            <div><pre class="demo-code xs"><code class="language-python" data-trim>
+from collections import defaultdict
+from multiprocessing import Pool
+
+giao_dich = [(&quot;Hà Nội&quot;, 120), (&quot;TP.HCM&quot;, 300), (&quot;Đà Nẵng&quot;, 80), (&quot;Hà Nội&quot;, 90),
+             (&quot;TP.HCM&quot;, 150), (&quot;Hà Nội&quot;, 40), (&quot;Đà Nẵng&quot;, 60), (&quot;TP.HCM&quot;, 50),
+             (&quot;Cần Thơ&quot;, 70)]                 # (tỉnh, doanh thu - triệu đồng)
+
+def map_chunk(manh):                          # Mapper: chạy trên từng mảnh dữ liệu
+    return [(tinh, dt) for tinh, dt in manh]
+
+if __name__ == &quot;__main__&quot;:
+    manh = [giao_dich[0:3], giao_dich[3:6], giao_dich[6:9]]   # Input Split: 3 &quot;máy&quot;
+    with Pool(3) as pool:
+        ket_qua_map = pool.map(map_chunk, manh)
+    nhom = defaultdict(list)                  # Shuffle: gom theo khóa (tỉnh)
+    for kq in ket_qua_map:
+        for tinh, dt in kq:
+            nhom[tinh].append(dt)
+    for tinh in sorted(nhom):                 # Reduce: cộng doanh thu theo tỉnh
+        print(f&quot;{tinh:8s}: {nhom[tinh]} -&gt; {sum(nhom[tinh])} triệu&quot;)
+</code></pre></div>
+            <div>
+              <pre class="result-out sm">Cần Thơ : [70] -&gt; 70 triệu
+Hà Nội  : [120, 90, 40] -&gt; 250 triệu
+TP.HCM  : [300, 150, 50] -&gt; 500 triệu
+Đà Nẵng : [80, 60] -&gt; 140 triệu</pre>
+              <div class="good-box" style="font-size:0.6em"><span class="box-title">Gợi ý</span> Khóa = tỉnh, giá trị = doanh thu. Map phát ra <code>(tỉnh, doanh_thu)</code>; Reduce cộng theo tỉnh. Ví dụ chạy trên ba "máy" bằng <code>multiprocessing</code>.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Vì sao cần nén dữ liệu?</h2>
+          <div class="cd-grid c4">
+            <div class="cd"><b>Lưu trữ</b>Hàng triệu ảnh, video, nhật ký</div>
+            <div class="cd o"><b>Truyền tải</b>Gửi qua Internet nhanh hơn</div>
+            <div class="cd p"><b>Cảm biến</b>Dữ liệu liên tục, băng thông hạn chế</div>
+            <div class="cd g"><b>Chi phí</b>Ít ổ đĩa, ít điện, ít cước mạng</div>
+          </div>
+          <div class="formula">\[\text{tỉ lệ nén}=\frac{10\ \text{MB}}{2\ \text{MB}}=5,\qquad \text{tiết kiệm}=1-\frac{2}{10}=80\%\]</div>
+          <p>Hai khái niệm thường gặp: <strong>Compression Ratio</strong> (tỉ lệ nén) và <strong>Bitrate</strong> (số bit mỗi giây của âm thanh, video). Nén chia thành hai nhóm: có mất mát và không mất mát.</p>
+        </section>
+
+        <section class="fit" style="--k:1.44">
+          <h2>Nén không mất mát và có mất mát</h2>
+          <div class="cd-grid c2">
+            <div class="cd g"><b>Không mất mát (Lossless)</b>Giải nén ra đúng từng bit như bản gốc.<br><i>ZIP, GZIP, PNG</i><br>Dùng cho văn bản, bảng dữ liệu, tệp chương trình.</div>
+            <div class="cd o"><b>Có mất mát (Lossy)</b>Bỏ thông tin ít nhạy cảm với giác quan để nén mạnh hơn.<br><i>JPEG, MP3, codec video</i><br>Dùng cho ảnh, âm thanh, video.</div>
+          </div>
+          <div class="try-box"><span class="lb">Thử</span> Vì sao không thể nén một tệp chương trình bằng phương pháp có mất mát?</div>
+          <div class="good-box"><span class="box-title">Gợi ý</span> Chỉ một bit sai trong mã máy cũng có thể làm chương trình chạy sai hoặc không chạy. Ảnh thì mắt người khó nhận ra vài điểm ảnh lệch.</div>
+        </section>
+
+        <section class="fit" style="--k:1.22">
+          <h2>Mã hóa độ dài chạy (RLE)</h2>
+          <div class="formula" style="font-size:0.75em"><span style="color:#C0392B">AAAAAAAAA</span><span style="color:#2A7291">BBBB</span><span style="color:#3E8E5A">CC</span><span style="color:#6D4AA8">DDDDDD</span> &nbsp;→&nbsp; <span style="color:#C0392B">9A</span><span style="color:#2A7291">4B</span><span style="color:#3E8E5A">2C</span><span style="color:#6D4AA8">6D</span> &nbsp;(21 ký tự → 8 ký tự)</div>
+          <div class="code-split even">
+            <div><pre class="demo-code xs"><code class="language-python" data-trim>
+def rle_nen(s):
+    kq, i = &quot;&quot;, 0
+    while i &lt; len(s):
+        j = i
+        while j &lt; len(s) and s[j] == s[i]:
+            j += 1
+        kq += f&quot;{j - i}{s[i]}&quot;             # độ dài chuỗi lặp + ký tự
+        i = j
+    return kq
+
+def rle_giai_nen(m):
+    kq, so = &quot;&quot;, &quot;&quot;
+    for c in m:
+        if c.isdigit():
+            so += c
+        else:
+            kq += c * int(so)
+            so = &quot;&quot;
+    return kq
+
+s = &quot;AAAAAAAAABBBBCCDDDDDD&quot;
+m = rle_nen(s)
+print(s, &quot;-&gt;&quot;, m, f&quot;({len(s)} -&gt; {len(m)} ký tự)&quot;)
+print(&quot;Giải nén đúng:&quot;, rle_giai_nen(m) == s)
+print(&quot;ABCD -&gt;&quot;, rle_nen(&quot;ABCD&quot;), &quot;(ít lặp: dài ra gấp đôi)&quot;)
+</code></pre></div>
+            <div>
+              <pre class="result-out sm">AAAAAAAAABBBBCCDDDDDD -&gt; 9A4B2C6D (21 -&gt; 8 ký tự)
+Giải nén đúng: True
+ABCD -&gt; 1A1B1C1D (ít lặp: dài ra gấp đôi)</pre>
+              <div class="warn-box" style="font-size:0.6em"><span class="box-title">Cẩn thận</span> RLE chỉ hiệu quả khi có chuỗi lặp dài. Dữ liệu ít lặp bị <strong>dài ra</strong>. Bản đơn giản này cũng chưa xử lý ký tự số trong dữ liệu.</div>
+            </div>
+          </div>
+          <p class="source">Ứng dụng: một số ảnh bitmap, dữ liệu có nhiều đoạn lặp. Nguồn: <a href="https://doi.org/10.1109/TIT.1966.1053907" target="_blank" rel="noopener">S. W. Golomb, <em>Run-Length Encodings</em>, IEEE Trans. Inf. Theory 12(3), 399–401, 1966</a>.</p>
+        </section>
+
+        <section class="fit">
+          <h2>Mã hóa Huffman</h2>
+          <div class="alg-grid">
+            <figure>
+              <img src="img/bai06/huffman.png" alt="Cây Huffman cho năm ký tự A, B, C, D, E" style="max-height:330px">
+              <figcaption>Cây Huffman: nhánh trái 0, nhánh phải 1. Hình do biên soạn từ kết quả chạy.</figcaption>
+            </figure>
+            <div>
+              <pre class="result-out sm">A: tần suất 45% -&gt; mã 0
+B: tần suất 25% -&gt; mã 10
+C: tần suất 15% -&gt; mã 110
+D: tần suất 10% -&gt; mã 1111
+E: tần suất  5% -&gt; mã 1110
+Trung bình 2.00 bit/ký tự (mã cố định: 3 bit)</pre>
+              <div class="alg-text">
+                <p><span class="lb">Ý tưởng</span> Ký tự xuất hiện nhiều được mã ngắn; gộp dần hai nút có tần số nhỏ nhất thành cây nhị phân.</p>
+                <p><span class="lb i">Mã tiền tố</span> Không mã nào là tiền tố của mã khác, nên giải mã không nhập nhằng.</p>
+              </div>
+            </div>
+          </div>
+          <div class="good-box"><span class="box-title">Kiểm lại</span> \(L=\sum p_i\,\ell_i=0{,}45\cdot1+0{,}25\cdot2+0{,}15\cdot3+0{,}10\cdot4+0{,}05\cdot4=2{,}00\) bit/ký tự, so với 3 bit nếu mã cố định cho năm ký tự. Đổi 0 và 1 ở các nhánh vẫn cho mã tối ưu.</div>
+          <p class="source">Nguồn: <a href="https://doi.org/10.1109/JRPROC.1952.273898" target="_blank" rel="noopener">D. A. Huffman, <em>A Method for the Construction of Minimum-Redundancy Codes</em>, Proc. IRE 40(9), 1098–1101, 1952</a>. Tần suất 45/25/15/10/5 là ví dụ minh họa.</p>
+        </section>
+
+        <section class="fit" style="--k:1.1">
+          <h2>Nén ảnh bằng SVD</h2>
+          <figure style="margin:0">
+            <img src="img/bai06/svd.png" alt="Ảnh chân dung gốc và ba phiên bản xấp xỉ hạng k bằng 5, 20, 50" style="max-height:215px;display:block;margin:0 auto">
+            <figcaption class="caption">Ảnh gốc (trái) và xấp xỉ hạng \(k\) bằng 5, 20, 50. Chân dung Claude Shannon. Phạm vi công cộng, <a href="https://commons.wikimedia.org/wiki/File:Claude_Shannon_1958_MIT_portrait_cropped.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+          </figure>
+          <div class="formula sm">\[A\in\mathbb{R}^{m\times n},\quad A=U\Sigma V^{T},\quad A_k=U_k\Sigma_kV_k^{T}\]</div>
+          <div class="code-split">
+            <div><pre class="result-out sm">Ảnh 632 x 500 = 316.000 số
+k=  5: lưu 5.665 số ( 1.8%). sai số 27.3%
+k= 20: lưu 22.660 số ( 7.2%). sai số 13.4%
+k= 50: lưu 56.650 số (17.9%). sai số 7.9%</pre></div>
+            <div class="alg-text" style="margin-top:0.3em">
+              <p><span class="lb">Ý tưởng</span> Giữ \(k\) giá trị suy biến lớn nhất. \(k\) nhỏ: ít thông tin, biểu diễn gọn. \(k\) lớn: gần ảnh gốc hơn. Cần lưu \(k(m+n+1)\) số thay vì \(mn\).</p>
+              <p><span class="lb a">Liên hệ</span> Giảm chiều dữ liệu, PCA (liên quan chặt với SVD).</p>
+            </div>
+          </div>
+          <p class="source">Nguồn: <a href="https://doi.org/10.1098/rsta.2015.0202" target="_blank" rel="noopener">I. T. Jolliffe và J. Cadima, <em>Principal Component Analysis: A Review and Recent Developments</em>, Phil. Trans. R. Soc. A 374(2065), 20150202, 2016</a>. Đây là nén có mất mát, sai số giảm dần khi \(k\) tăng.</p>
+        </section>
+
+        <section class="fit" style="--k:1.32">
+          <h2>Lấy mẫu (Sampling)</h2>
+          <div class="alg-grid">
+            <figure>
+              <img src="img/bai06/sampling.png" alt="Ước lượng tỉ lệ hài lòng theo cỡ mẫu, sai số giảm khi mẫu lớn" style="max-height:310px">
+              <figcaption>Giả lập 60 lần lấy mẫu mỗi mức. Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Bài toán</span> Ước lượng mức độ hài lòng của 10 triệu khách hàng mà không khảo sát tất cả.</p>
+              <p><span class="lb i">Cách lấy</span> Ngẫu nhiên đơn giản; phân tầng (stratified); Reservoir Sampling cho luồng dữ liệu chưa biết độ dài.</p>
+              <p><span class="lb c">Sai số</span> \(SE=\sqrt{p(1-p)/n}\): giảm sai số 10 lần cần mẫu lớn gấp 100 lần.</p>
+              <p><span class="lb a">Ứng dụng</span> Khảo sát, phân tích dữ liệu lớn, đánh giá học máy, xử lý luồng.</p>
+            </div>
+          </div>
+          <pre class="result-out sm">Mẫu n =    100: ước lượng 67.0% (thật 62%)
+Mẫu n =  1.000: ước lượng 62.7% (thật 62%)
+Mẫu n = 10.000: ước lượng 62.0% (thật 62%)
+Reservoir k=5 từ luồng 1.000.000: [839781, 751712, 102780, 573028, 984059]</pre>
+        </section>
+
+        <section class="fit" style="--k:1.18">
+          <h2>Tìm kiếm tương đồng (Similarity Search)</h2>
+          <p style="margin:0.05em 0;font-size:0.9em">Khách tải lên ảnh một đôi giày, hệ thống cần tìm các sản phẩm giống nó.</p>
+          <div class="step-row" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+            <div class="step"><b>1. Mã hóa</b>Ảnh thành vector đặc trưng (embedding)</div>
+            <div class="step"><b>2. So sánh</b>Với các vector đã lưu</div>
+            <div class="step"><b>3. Chọn</b>Vector gần nhất</div>
+            <div class="step hl"><b>4. Trả về</b>Sản phẩm tương ứng</div>
+          </div>
+          <div class="alg-grid wide">
+            <figure>
+              <img src="img/bai06/knn.png" alt="K láng giềng gần nhất và độ tương đồng cosine" style="max-height:290px">
+            </figure>
+            <div>
+              <pre class="result-out">Giày chạy bộ   cosine = 0.998
+Giày thể thao  cosine = 0.998
+Giày sneaker   cosine = 0.944
+Áo khoác       cosine = 0.460
+Giày da        cosine = 0.331</pre>
+              <div class="formula sm" style="font-size:0.7em">\[\operatorname{cosine}(A,B)=\frac{A\cdot B}{\|A\|\,\|B\|}\]</div>
+            </div>
+          </div>
+          <p class="source">Embedding trong ví dụ là vector 3 chiều giả định do biên soạn; embedding thật do mạng nơ-ron tạo, có hàng trăm chiều. KNN chính xác tốn kém khi dữ liệu lớn; ANN (xấp xỉ) đánh đổi một chút độ chính xác lấy tốc độ (<a href="https://doi.org/10.1145/276698.276876" target="_blank" rel="noopener">Indyk &amp; Motwani, STOC 1998</a>).</p>
+        </section>
+
+        <section class="fit" style="--k:1.1">
+          <h2>Xếp hạng (Ranking) và PageRank</h2>
+          <div class="alg-grid">
+            <figure>
+              <img src="img/bai06/pagerank.png" alt="Đồ thị có hướng với kích thước nút tỉ lệ với PageRank" style="max-height:290px">
+              <figcaption>Kích thước nút tỉ lệ với PageRank (damping 0,85). Hình do biên soạn từ kết quả chạy.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Ý tưởng</span> Một trang quan trọng khi được <strong>các trang quan trọng</strong> trỏ tới.</p>
+              <p><span class="lb i">Điểm tổng hợp</span> Sản phẩm xếp theo độ liên quan, độ phổ biến, đánh giá, độ mới, cá nhân hóa, mỗi yếu tố một trọng số.</p>
+              <p><span class="lb a">Ứng dụng</span> Phân tích mạng, độ quan trọng của nút, xếp hạng tài liệu, quan hệ thực thể.</p>
+            </div>
+          </div>
+          <div class="code-split even">
+            <div><pre class="demo-code xs"><code class="language-python" data-trim>
+# Xếp hạng bằng điểm tổng hợp có trọng số (đã chuẩn hóa về 0-1)
+sp = [(&quot;Tai nghe A&quot;, 0.9, 0.5, 0.9, 0.2), (&quot;Tai nghe B&quot;, 0.7, 0.9, 0.8, 0.9),
+      (&quot;Tai nghe C&quot;, 0.8, 0.6, 0.6, 0.4), (&quot;Tai nghe D&quot;, 0.4, 0.7, 0.9, 0.8)]
+# (tên, độ liên quan, độ phổ biến, đánh giá, độ mới)
+w = (0.5, 0.2, 0.2, 0.1)
+for ten, *x in sorted(sp, key=lambda r: -sum(a * b for a, b in zip(w, r[1:]))):
+    diem = sum(a * b for a, b in zip(w, x))
+    print(f&quot;{ten}: điểm {diem:.2f}&quot;)
+</code></pre></div>
+            <div><pre class="result-out sm">Tai nghe B: điểm 0.78
+Tai nghe A: điểm 0.75
+Tai nghe C: điểm 0.68
+Tai nghe D: điểm 0.60</pre></div>
+          </div>
+          <p class="source">PageRank là thuật toán xếp hạng trên đồ thị liên kết (<a href="https://doi.org/10.1016/S0169-7552(98)00110-X" target="_blank" rel="noopener">Brin &amp; Page, 1998</a>), không phải toàn bộ cách xếp hạng của công cụ tìm kiếm hiện đại. Trọng số trong ví dụ chọn ngẫu hứng để minh họa.</p>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Từ thuật toán đến nghề nghiệp</h2>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Chủ đề</th><th>Vai trò nghề nghiệp liên quan</th></tr></thead>
+            <tbody>
+              <tr><td>Tìm kiếm, chỉ mục</td><td>Search Engine, truy xuất thông tin</td></tr>
+              <tr><td>Băm</td><td>Cơ sở dữ liệu, hệ thống cache</td></tr>
+              <tr><td>MapReduce</td><td>Big Data Engineer</td></tr>
+              <tr><td>Nén dữ liệu</td><td>Lưu trữ dữ liệu, xử lý ảnh</td></tr>
+              <tr><td>Lấy mẫu</td><td>Data Analyst, Data Scientist</td></tr>
+              <tr><td>Tìm kiếm tương đồng</td><td>Recommendation, AI Search</td></tr>
+              <tr><td>Xếp hạng</td><td>Search Engine, hệ gợi ý</td></tr>
+            </tbody>
+          </table>
+          <p class="source">Bảng mang tính gợi ý định hướng, không phải phân loại chính thức của ngành.</p>
+        </section>
+      </section>
+
+
+      <section>
+        <section>
+          <h1><span class="text-light">4.</span><br>Tổng kết<br>và thực hành</h1>
+          <p class="text-light">Chọn thuật toán phù hợp, bài tập về nhà, demo trực quan, tài liệu tham khảo</p>
+        </section>
+
+        <section class="fit" style="--k:1.16">
+          <h2>Hệ thống dữ liệu dùng thuật toán nào?</h2>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Công đoạn của sàn thương mại</th><th>Thuật toán, cấu trúc, kỹ thuật</th></tr></thead>
+            <tbody>
+              <tr><td>Thu thập dữ liệu</td><td>Crawling, lấy mẫu (Sampling)</td></tr>
+              <tr><td>Lưu trữ và truy xuất</td><td>Mảng, bảng băm, chỉ mục cơ sở dữ liệu</td></tr>
+              <tr><td>Tìm sản phẩm</td><td>Chỉ mục đảo, tìm kiếm nhị phân</td></tr>
+              <tr><td>Sắp xếp sản phẩm</td><td>Sắp xếp, xếp hạng (Ranking)</td></tr>
+              <tr><td>Tìm sản phẩm tương tự</td><td>KNN, ANN, độ tương đồng cosine</td></tr>
+              <tr><td>Xử lý dữ liệu lớn</td><td>MapReduce</td></tr>
+              <tr><td>Giảm dung lượng lưu trữ</td><td>Nén dữ liệu (RLE, Huffman, SVD)</td></tr>
+              <tr><td>Phân tích quan hệ</td><td>Thuật toán đồ thị (BFS, DFS, PageRank)</td></tr>
+              <tr><td>Gợi ý sản phẩm</td><td>Xếp hạng, hệ gợi ý</td></tr>
+            </tbody>
+          </table>
+          <div class="key-box"><span class="box-title">Thông điệp</span> Một hệ thống thực tế kết hợp nhiều thuật toán, cấu trúc dữ liệu và phương pháp toán học.</div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Bạn sẽ chọn thuật toán nào?</h2>
+          <p style="margin:0.05em 0;font-size:0.8em">Đọc đề, thảo luận nhóm, rồi bấm tiếp để xem gợi ý.</p>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Bài toán</th><th>Gợi ý</th></tr></thead>
+            <tbody>
+              <tr><td>Tìm mã sinh viên trong danh sách nhỏ, chưa sắp xếp</td><td><span class="fragment">Linear Search</span></td></tr>
+              <tr><td>Tìm một điểm số trong mảng đã sắp xếp</td><td><span class="fragment">Binary Search</span></td></tr>
+              <tr><td>Tìm sản phẩm rẻ nhất</td><td><span class="fragment">Sắp xếp hoặc Heap</span></td></tr>
+              <tr><td>Đếm số lần xuất hiện của từng từ</td><td><span class="fragment">Bảng băm (Hash Table)</span></td></tr>
+              <tr><td>Đếm từ trong hàng tỉ bản ghi</td><td><span class="fragment">MapReduce</span></td></tr>
+              <tr><td>Nén một chuỗi lặp nhiều</td><td><span class="fragment">RLE</span></td></tr>
+              <tr><td>Tìm ảnh giống một ảnh đầu vào</td><td><span class="fragment">KNN hoặc ANN</span></td></tr>
+              <tr><td>Đường đi ít cạnh nhất trong mạng không trọng số</td><td><span class="fragment">BFS</span></td></tr>
+              <tr><td>Lấy mẫu từ một luồng dữ liệu liên tục</td><td><span class="fragment">Reservoir Sampling</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="fit" style="--k:1.36">
+          <h2>Tư duy thuật toán: năm điều cần nhớ</h2>
+          <div class="cd-grid">
+            <div class="cd"><b>1. Nhiều lời giải</b>Một bài toán có thể giải bằng nhiều cách khác nhau.</div>
+            <div class="cd o"><b>2. Cấu trúc dữ liệu</b>Cách tổ chức dữ liệu ảnh hưởng trực tiếp đến hiệu năng.</div>
+            <div class="cd p"><b>3. Big O</b>Dùng để đánh giá khả năng mở rộng khi dữ liệu lớn dần.</div>
+            <div class="cd g"><b>4. Dữ liệu lớn</b>Cần xử lý phân tán, tối ưu bộ nhớ và kỹ thuật truy xuất.</div>
+            <div class="cd r" style="grid-column: span 2"><b>5. Chọn đúng quan trọng hơn thuộc nhiều</b>Hiểu bài toán, dữ liệu và ràng buộc để chọn thuật toán phù hợp, thay vì học thuộc thật nhiều thuật toán.</div>
+          </div>
+          <div class="key-box"><span class="box-title">Quay lại bốn câu hỏi mở đầu</span> Tìm đường (đồ thị), tìm trang web (chỉ mục đảo, xếp hạng), gợi ý phim (tương đồng, xếp hạng), tìm sản phẩm (chỉ mục, sắp xếp, băm). Giờ mỗi câu hỏi đã có tên thuật toán.</div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Bài tập về nhà</h2>
+          <p style="margin:0.05em 0">Thiết kế hệ thống xử lý dữ liệu sản phẩm thương mại điện tử với các trường: <code>Product ID</code>, <code>Product Name</code>, <code>Category</code>, <code>Price</code>, <code>Rating</code>, <code>Description</code>.</p>
+          <div class="cd-grid c2">
+            <div class="cd"><b>Sáu yêu cầu</b>
+              <ol style="margin:0.2em 0 0 1.1em;display:block">
+                <li>Tìm sản phẩm theo Product ID</li>
+                <li>Tìm sản phẩm theo từ khóa</li>
+                <li>Sắp xếp sản phẩm theo giá</li>
+                <li>Thống kê tần suất từ trong Description</li>
+                <li>Nén văn bản bằng RLE hoặc Huffman</li>
+                <li>So sánh hiệu năng hai phương pháp tìm kiếm</li>
+              </ol>
+            </div>
+            <div class="cd g"><b>Sản phẩm nộp</b>
+              <ul style="margin:0.2em 0 0 1.1em;display:block">
+                <li>Một Python notebook</li>
+                <li>Giải thích thuật toán đã chọn</li>
+                <li>Biểu đồ trực quan hóa</li>
+                <li>Bảng so sánh hiệu năng</li>
+                <li>Ghi chú về khả năng mở rộng khi dữ liệu tăng từ 100 lên 100.000 bản ghi</li>
+              </ul>
+              <p style="margin:0.3em 0 0"><i>Chạy được trên Google Colab, không cần GPU.</i></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.18">
+          <h2>Học liệu tham khảo</h2>
+          <div class="portrait-row two tall" style="grid-template-columns:repeat(2,1fr)">
+            <figure>
+              <img src="img/bai06/books/clrs.jpg" alt="Bìa sách Introduction to Algorithms, tái bản lần 4" style="height:270px;max-height:270px;width:auto">
+              <figcaption><b>Introduction to Algorithms</b>T. H. Cormen, C. E. Leiserson, R. L. Rivest &amp; C. Stein, MIT Press, 2022 (tái bản lần 4). Giáo trình kinh điển về thuật toán: Big O, sắp xếp, chia để trị, bảng băm, tham lam, quy hoạch động, đồ thị. Phù hợp với Ch. 2–4, 6–8, 11, 14–15, 20. Bìa sách © MIT Press, <a href="https://openlibrary.org/isbn/9780262046305" target="_blank" rel="noopener">Open Library</a>.</figcaption>
+            </figure>
+            <figure>
+              <img src="img/bai06/books/mmds.jpg" alt="Bìa sách Mining of Massive Datasets, tái bản lần 3" style="height:270px;max-height:270px;width:auto">
+              <figcaption><b>Mining of Massive Datasets</b>J. Leskovec, A. Rajaraman &amp; J. D. Ullman, Cambridge University Press, 2020 (tái bản lần 3). Thuật toán cho dữ liệu lớn: MapReduce, tìm mục tương tự, PageRank, giảm chiều. Phù hợp với Ch. 2, 3, 5, 11. Có bản PDF miễn phí tại <a href="http://www.mmds.org/" target="_blank" rel="noopener">mmds.org</a>. Bìa sách © Cambridge University Press, <a href="https://openlibrary.org/isbn/9781108476348" target="_blank" rel="noopener">Open Library</a>.</figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: <a href="https://openlibrary.org/isbn/9780262046305" target="_blank" rel="noopener">MIT Press — Introduction to Algorithms (Open Library)</a> · <a href="http://www.mmds.org/" target="_blank" rel="noopener">Mining of Massive Datasets (mmds.org)</a> · <a href="https://openlibrary.org/isbn/9781108476348" target="_blank" rel="noopener">Cambridge University Press — Mining of Massive Datasets (Open Library)</a>. Ảnh bìa dùng với mục đích giới thiệu học liệu.</p>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Tài liệu tham khảo (1)</h2>
+          <ul style="font-size:0.6em;line-height:1.4">
+            <li>Cormen, Leiserson, Rivest, Stein, <em>Introduction to Algorithms</em>, 4th ed., MIT Press, 2022.</li>
+            <li>MIT OpenCourseWare: 6.006 <em>Introduction to Algorithms</em> (2008); 6.046J <em>Design and Analysis of Algorithms</em> (2005).</li>
+            <li>NIST, <a href="https://xlinux.nist.gov/dads/" target="_blank" rel="noopener"><em>Dictionary of Algorithms and Data Structures</em></a>.</li>
+            <li>Dean &amp; Ghemawat, <a href="https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/" target="_blank" rel="noopener"><em>MapReduce: Simplified Data Processing on Large Clusters</em></a>, OSDI, 2004, tr. 137–150.</li>
+            <li><a href="https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html" target="_blank" rel="noopener">Apache Hadoop — MapReduce Tutorial</a>.</li>
+            <li>Leskovec, Rajaraman, Ullman, <a href="http://www.mmds.org/" target="_blank" rel="noopener"><em>Mining of Massive Datasets</em></a>, 3rd ed., Cambridge University Press, 2020.</li>
+          </ul>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Tài liệu tham khảo (2)</h2>
+          <ul style="font-size:0.6em;line-height:1.4">
+            <li>Huffman (1952), <a href="https://doi.org/10.1109/JRPROC.1952.273898" target="_blank" rel="noopener"><em>A Method for the Construction of Minimum-Redundancy Codes</em></a>, Proc. IRE 40(9), 1098–1101.</li>
+            <li>Golomb (1966), <a href="https://doi.org/10.1109/TIT.1966.1053907" target="_blank" rel="noopener"><em>Run-Length Encodings</em></a>, IEEE Trans. Inf. Theory 12(3), 399–401.</li>
+            <li>Jolliffe &amp; Cadima (2016), <a href="https://doi.org/10.1098/rsta.2015.0202" target="_blank" rel="noopener"><em>Principal Component Analysis: A Review and Recent Developments</em></a>, Phil. Trans. R. Soc. A 374(2065), 20150202.</li>
+            <li>Brin &amp; Page (1998), <a href="https://doi.org/10.1016/S0169-7552(98)00110-X" target="_blank" rel="noopener"><em>The Anatomy of a Large-Scale Hypertextual Web Search Engine</em></a>, Computer Networks and ISDN Systems 30(1–7), 107–117.</li>
+            <li>Indyk &amp; Motwani (1998), <a href="https://doi.org/10.1145/276698.276876" target="_blank" rel="noopener"><em>Approximate Nearest Neighbors: Towards Removing the Curse of Dimensionality</em></a>, STOC, 604–613.</li>
+          </ul>
+          <p class="source">Hình minh họa trong bài do biên soạn bằng Python và Matplotlib; chân dung Claude Shannon, Ada Lovelace, Charles Babbage và bảng Ghi chú G: Wikimedia Commons (phạm vi công cộng); ảnh Analytical Engine: Daderot, Wikimedia Commons (CC0).</p>
+        </section>
+      </section>
+
+      <div class="footer">
+        Giới thiệu khoa học dữ liệu · Bài 6: Thuật toán trong khoa học dữ liệu
+      </div>
+    </div>
+  </div>
+
+  <script src="revealjs/dist/reveal.js"></script>
+  <script src="plugin/highlight/highlight.js"></script>
+  <script src="plugin/math/math.js"></script>
+  <script>
+    Reveal.initialize({
+      controlsLayout: "edges",
+      slideNumber: true,
+      hash: true,
+      hashOneBasedIndex: true,
+      katex: { local: "plugin/katex" },
+      plugins: [RevealHighlight, RevealMath.KaTeX],
+      width: 1100,
+      height: 700,
+      margin: 0.04
+    });
+  </script>
+</body>
+
+</html>

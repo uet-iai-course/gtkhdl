@@ -104,6 +104,11 @@ ITEMS = {
     "p-np": ("bai05", ["P np np-complete np-hard.svg"], "P NP NP-complete diagram", 700),
     "qr-damaged": ("bai05", ["QR Code Damaged.jpg"], "QR code damaged", 600),
     "qr-damaged-2": ("bai05", ["QR code version 2-M damaged not yet.png"], "QR code damaged", 600),
+    # ---- Bài 6: thuật toán
+    "ada": ("bai06", ["Ada Lovelace portrait.jpg"], "Ada Lovelace portrait", 500),
+    "babbage": ("bai06", ["Charles Babbage - 1860.jpg"], "Charles Babbage 1860", 500),
+    "analytical-engine": ("bai06", ["Analytical engine trial model, Charles Babbage, 1834-1871 - Science Museum, London - DSC05565.jpg"], "Analytical Engine trial model", 700),
+    "note-g": ("bai06", ["Diagram for the computation of Bernoulli numbers.jpg"], "Diagram for the computation of Bernoulli numbers", 900),
 }
 
 

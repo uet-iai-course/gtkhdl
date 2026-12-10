@@ -1,0 +1,10 @@
+factorial(4)
+  factorial(3)
+    factorial(2)
+      factorial(1)
+        factorial(0)
+        -> trả về 1
+      -> trả về 1
+    -> trả về 2
+  -> trả về 6
+-> trả về 24

@@ -1,0 +1,707 @@
+
+      <section>
+        <section>
+          <h1><span class="text-light">2.</span><br>Thuật toán nền tảng<br>của khoa học máy tính</h1>
+          <p class="text-light">Fundamental Algorithms: nhận diện các họ thuật toán bằng cách mô phỏng từng bước, không chứng minh sâu</p>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Tìm kiếm tuần tự (Linear Search)</h2>
+          <div class="alg-grid">
+            <figure>
+              <img src="img/bai06/linear.png" alt="Mô phỏng tìm số 7 trong dãy 3, 8, 2, 7, 5, 9 bằng tìm tuần tự">
+              <figcaption>Tìm 7 trong <code>[3, 8, 2, 7, 5, 9]</code>: dừng sau 4 lần so sánh. Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Ý tưởng</span> Xét lần lượt từng phần tử từ đầu dãy, dừng khi thấy hoặc hết dãy.</p>
+              <p><span class="lb c">Độ phức tạp</span> Tốt nhất \(O(1)\); trung bình và xấu nhất \(O(n)\); bộ nhớ phụ \(O(1)\).</p>
+              <p><span class="lb a">Ứng dụng</span> Danh sách nhỏ, dữ liệu chưa sắp xếp.</p>
+              <div class="try-box"><span class="lb">Thử</span> Tìm số 10 trong dãy này mất mấy lần so sánh?</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.4">
+          <h2>Tìm kiếm nhị phân (Binary Search)</h2>
+          <div class="alg-grid wide">
+            <figure>
+              <img src="img/bai06/binary.png" alt="Mô phỏng tìm số 23 bằng tìm kiếm nhị phân trên dãy đã sắp xếp" style="max-height:340px">
+              <figcaption>Tìm 23: xét phần tử giữa, bỏ một nửa mỗi bước, tìm thấy sau 3 lần so sánh.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Điều kiện</span> Dữ liệu phải <strong>đã sắp xếp</strong>.</p>
+              <p><span class="lb i">Ý tưởng</span> So sánh với phần tử giữa, loại bỏ nửa không thể chứa kết quả.</p>
+              <p><span class="lb c">Độ phức tạp</span> \(T(n)=T(n/2)+O(1)=O(\log n)\)</p>
+              <p>Với 1.000.000 phần tử: tối đa khoảng <strong>20</strong> lần so sánh, so với tới 1.000.000 của tìm tuần tự.</p>
+              <p><span class="lb a">Ứng dụng</span> Tìm trong danh sách đã sắp xếp, tìm ngưỡng, nghiệm gần đúng của hàm đơn điệu.</p>
+            </div>
+          </div>
+          <div class="try-box"><span class="lb">Thử</span> Điều gì xảy ra nếu chạy Binary Search trên dãy chưa sắp xếp?</div>
+        </section>
+
+        <section class="fit" style="--k:1.3">
+          <h2>Vì sao cần sắp xếp?</h2>
+          <div class="cd-grid c4">
+            <div class="cd"><b>Sản phẩm theo giá</b>Từ rẻ đến đắt hoặc ngược lại</div>
+            <div class="cd o"><b>Sinh viên theo điểm</b>Xếp hạng, lấy top</div>
+            <div class="cd p"><b>Giao dịch theo thời gian</b>Dựng lại diễn biến</div>
+            <div class="cd g"><b>Kết quả tìm kiếm</b>Theo độ phù hợp (relevance)</div>
+          </div>
+          <div class="good-box"><span class="box-title">Lợi ích</span> Dữ liệu đã sắp xếp mở đường cho các thao tác sau: tìm nhị phân, tìm giá trị gần nhất, gộp hai danh sách, phát hiện phần tử trùng lặp.</div>
+          <div class="warn-box"><span class="box-title">Chi phí</span> Bản thân việc sắp xếp cũng tốn thời gian (thường \(O(n\log n)\)). Nếu chỉ tìm một lần, tìm tuần tự có thể rẻ hơn sắp xếp rồi tìm.</div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Sắp xếp nổi bọt (Bubble Sort)</h2>
+          <div class="alg-grid">
+            <figure>
+              <img src="img/bai06/bubble.png" alt="Bubble Sort trên dãy 5, 3, 8, 1 qua ba lượt" style="max-height:340px">
+              <figcaption>Ô xanh lá đã về đúng vị trí. Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Ý tưởng</span> So sánh hai phần tử kề nhau, sai thứ tự thì đổi chỗ. Sau mỗi lượt, số lớn nhất "nổi" về cuối.</p>
+              <p><span class="lb c">Độ phức tạp</span> Tốt nhất \(O(n)\) (có thoát sớm nếu không đổi chỗ); trung bình và xấu nhất \(O(n^2)\); bộ nhớ phụ \(O(1)\).</p>
+              <p><span class="lb a">Ứng dụng</span> Dễ dạy, dễ cài đặt; không dùng cho dữ liệu lớn.</p>
+              <div class="try-box"><span class="lb">Thử</span> Dãy đảo ngược <code>[4, 3, 2, 1]</code> cần bao nhiêu lần đổi chỗ?</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.2">
+          <h2>Bubble Sort bằng Python</h2>
+          <div class="code-split">
+            <div>{{code:b6_bubble|cls=xs}}</div>
+            <div>
+              {{out:b6_bubble|cls=sm}}
+              <div class="warn-box" style="font-size:0.62em"><span class="box-title">Quan sát</span> Dữ liệu tăng gấp đôi thì thời gian Bubble Sort tăng gần gấp bốn, còn <code>sorted()</code> của Python gần như không đổi. Đây là \(O(n^2)\) so với \(O(n\log n)\). Thời gian đo trên máy biên soạn.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Sắp xếp trộn (Merge Sort)</h2>
+          <div class="alg-grid wide">
+            <figure>
+              <img src="img/bai06/merge.png" alt="Merge Sort chia dãy 8 phần tử rồi trộn lại" style="max-height:340px">
+              <figcaption>Chia đôi đến khi còn một phần tử, rồi trộn các nửa đã sắp xếp. Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Chia</span> (Divide) tách dãy làm hai nửa.</p>
+              <p><span class="lb i">Trị</span> (Conquer) sắp xếp từng nửa bằng đệ quy.</p>
+              <p><span class="lb a">Gộp</span> (Combine) trộn hai nửa đã sắp xếp.</p>
+              <p><span class="lb c">Độ phức tạp</span> \(T(n)=2T(n/2)+O(n)=O(n\log n)\); bộ nhớ phụ \(O(n)\).</p>
+              <p><span class="lb a">Ứng dụng</span> Dữ liệu lớn, sắp xếp ngoài (external sorting), dữ liệu phân tán.</p>
+            </div>
+          </div>
+          <div class="try-box"><span class="lb">Thử</span> Với 8 phần tử, dãy được chia đôi qua mấy tầng? Với 1.000.000 phần tử thì sao?</div>
+        </section>
+
+        <section class="fit" style="--k:1.12">
+          <h2>Merge Sort bằng Python</h2>
+          <div class="code-split">
+            <div>{{code:b6_merge|cls=sm}}</div>
+            <div>
+              {{out:b6_merge|cls=sm}}
+              <div class="good-box" style="font-size:0.62em"><span class="box-title">Kiểm lại</span> Mỗi phép trộn gộp hai nửa đã sắp xếp. Có \(\log_2 8=3\) tầng trộn, mỗi tầng xử lý tổng cộng 8 phần tử, nên tổng khoảng \(8\times3=24\) bước.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>So sánh các thuật toán sắp xếp</h2>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Thuật toán</th><th>Trung bình</th><th>Xấu nhất</th><th>Bộ nhớ phụ</th><th>Đặc điểm</th></tr></thead>
+            <tbody>
+              <tr><td>Bubble Sort</td><td>\(O(n^2)\)</td><td>\(O(n^2)\)</td><td>\(O(1)\)</td><td>Dễ hiểu, chậm</td></tr>
+              <tr><td>Insertion Sort</td><td>\(O(n^2)\)</td><td>\(O(n^2)\)</td><td>\(O(1)\)</td><td>Tốt cho dữ liệu nhỏ hoặc gần như đã sắp xếp</td></tr>
+              <tr><td>Merge Sort</td><td>\(O(n\log n)\)</td><td>\(O(n\log n)\)</td><td>\(O(n)\)</td><td>Chia để trị, ổn định</td></tr>
+              <tr><td>Quick Sort</td><td>\(O(n\log n)\)</td><td>\(O(n^2)\)</td><td>\(O(\log n)\) ngăn xếp</td><td>Thường nhanh trong thực tế</td></tr>
+            </tbody>
+          </table>
+          <div class="cd-grid">
+            <div class="cd r"><b>Vì sao Bubble Sort chậm với dữ liệu lớn?</b>Số phép so sánh tăng theo \(n^2\).</div>
+            <div class="cd g"><b>Vì sao Merge Sort xử lý được dữ liệu lớn?</b>Chia nhỏ, \(O(n\log n)\), dễ chia cho nhiều máy.</div>
+            <div class="cd o"><b>Có cần luôn dùng thuật toán phức tạp nhất?</b>Không. Với vài chục phần tử, cách đơn giản vẫn đủ nhanh.</div>
+          </div>
+          <p class="source">Nguồn: Cormen, Leiserson, Rivest, Stein, <em>Introduction to Algorithms</em>, 4th ed., 2022. Python dùng Timsort cho <code>sorted()</code>.</p>
+        </section>
+
+        <section class="fit" style="--k:1.36">
+          <h2>Thực hành: Sorting Visualizer</h2>
+          <div class="sv-ctl">
+            <select id="sv-algo"><option value="bubble">Bubble Sort</option><option value="insertion">Insertion Sort</option><option value="merge">Merge Sort</option></select>
+            <button id="sv-new">Trộn dữ liệu mới</button>
+            <button id="sv-run">Chạy</button>
+            <button id="sv-step">Một bước</button>
+            <label>Tốc độ <input id="sv-speed" type="range" min="1" max="10" value="6"></label>
+          </div>
+          <div class="sv-bars" id="sv-bars"></div>
+          <div class="sv-info" id="sv-info">Chọn thuật toán, bấm "Chạy" và đếm số lần so sánh.</div>
+          <div class="try-box"><span class="lb">Thử</span> Chạy cả ba thuật toán trên <strong>cùng một dữ liệu</strong> (đổi thuật toán, dữ liệu giữ nguyên; bấm "Trộn dữ liệu mới" để đổi dữ liệu). Thuật toán nào dùng ít phép so sánh nhất?</div>
+          <script>
+          (function () {
+            var N = 20, base = [], data = [], gen = null, timer = null, st = {cmp: 0}, hi = [], done = false;
+            var box = document.getElementById('sv-bars'), info = document.getElementById('sv-info');
+            var sel = document.getElementById('sv-algo'), speed = document.getElementById('sv-speed');
+            function swap(a, i, j) { var t = a[i]; a[i] = a[j]; a[j] = t; }
+            function* bubble(a) {
+              for (var i = 0; i < a.length - 1; i++) {
+                var sw = false;
+                for (var j = 0; j < a.length - 1 - i; j++) {
+                  st.cmp++; yield [j, j + 1];
+                  if (a[j] > a[j + 1]) { swap(a, j, j + 1); sw = true; yield [j, j + 1]; }
+                }
+                if (!sw) break;
+              }
+            }
+            function* insertion(a) {
+              for (var i = 1; i < a.length; i++) {
+                var j = i;
+                while (j > 0) {
+                  st.cmp++; yield [j - 1, j];
+                  if (a[j - 1] > a[j]) { swap(a, j - 1, j); j--; yield [j, j + 1]; } else break;
+                }
+              }
+            }
+            function* merge(a, lo, hi2) {
+              if (hi2 <= lo) return;
+              var mid = (lo + hi2) >> 1;
+              yield* merge(a, lo, mid); yield* merge(a, mid + 1, hi2);
+              var L = a.slice(lo, mid + 1), R = a.slice(mid + 1, hi2 + 1), i = 0, j = 0, k = lo;
+              while (i < L.length && j < R.length) {
+                st.cmp++;
+                if (L[i] <= R[j]) a[k++] = L[i++]; else a[k++] = R[j++];
+                yield [k - 1];
+              }
+              while (i < L.length) { a[k++] = L[i++]; yield [k - 1]; }
+              while (j < R.length) { a[k++] = R[j++]; yield [k - 1]; }
+            }
+            function draw() {
+              box.innerHTML = '';
+              data.forEach(function (v, i) {
+                var d = document.createElement('div');
+                d.style.height = (v * 2.3) + 'px';
+                if (done) d.className = 'done'; else if (hi.indexOf(i) >= 0) d.className = 'cmp';
+                box.appendChild(d);
+              });
+            }
+            function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+            function reset(fresh) {
+              stop(); done = false; hi = []; st = {cmp: 0};
+              if (fresh || !base.length) {
+                base = [];
+                for (var i = 0; i < N; i++) base.push(10 + Math.floor(Math.random() * 90));
+              }
+              data = base.slice();
+              var a = sel.value;
+              gen = a === 'bubble' ? bubble(data) : a === 'insertion' ? insertion(data) : merge(data, 0, data.length - 1);
+              draw(); info.textContent = 'Số lần so sánh: 0';
+            }
+            function step() {
+              var r = gen.next();
+              if (r.done) { done = true; hi = []; stop(); info.textContent = 'Xong. Số lần so sánh: ' + st.cmp + ' (n = ' + N + ')'; }
+              else { hi = r.value; info.textContent = 'Số lần so sánh: ' + st.cmp; }
+              draw();
+            }
+            function run() {
+              stop();
+              (function tick() {
+                if (done) return;
+                step();
+                if (!done) timer = setTimeout(tick, 420 - speed.value * 40);
+              })();
+            }
+            document.getElementById('sv-new').onclick = function () { reset(true); };
+            document.getElementById('sv-run').onclick = function () { if (done) reset(false); run(); };
+            document.getElementById('sv-step').onclick = function () { stop(); if (!done) step(); };
+            sel.onchange = function () { reset(false); };
+            if (window.Reveal && Reveal.on) Reveal.on('slidechanged', stop);
+            reset(true);
+          })();
+          </script>
+        </section>
+
+        <section class="fit" style="--k:1.06">
+          <h2>Đệ quy (Recursion)</h2>
+          <div class="alg-grid">
+            <figure>
+              <img src="img/bai06/recursion.png" alt="Cây gọi hàm đệ quy factorial(4)" style="max-height:290px">
+              <figcaption>Gọi xuống đến trường hợp cơ sở, rồi trả kết quả ngược lên. Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Ý tưởng</span> Bài toán lớn được diễn tả bằng chính bài toán nhỏ hơn, kèm một trường hợp cơ sở để dừng.</p>
+              <div class="formula sm" style="font-size:0.9em">\[n!=n\times(n-1)!,\qquad 0!=1\]</div>
+              <p><span class="lb a">Ứng dụng</span> Duyệt cây thư mục, cây quyết định, chia để trị, thuật toán trên cây và đồ thị.</p>
+              <p><span class="lb t">Cẩn thận</span> Thiếu trường hợp cơ sở sẽ gọi vô hạn và gây <code>RecursionError</code>.</p>
+            </div>
+          </div>
+          <div class="code-split even">
+            <div>{{code:b6_factorial|cls=xs}}</div>
+            <div>{{out:b6_factorial|cls=sm}}</div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Chia để trị (Divide and Conquer)</h2>
+          <div class="step-row" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+            <div class="step"><b>1. Chia (Divide)</b>Tách bài toán thành các bài toán con nhỏ hơn, cùng dạng.</div>
+            <div class="step"><b>2. Trị (Conquer)</b>Giải từng bài toán con, thường bằng đệ quy.</div>
+            <div class="step hl"><b>3. Gộp (Combine)</b>Ghép lời giải con thành lời giải bài toán gốc.</div>
+          </div>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Thuật toán</th><th>Chia</th><th>Gộp</th><th>Độ phức tạp</th></tr></thead>
+            <tbody>
+              <tr><td>Binary Search</td><td>Chia đôi, chỉ giữ một nửa</td><td>Không cần</td><td>\(O(\log n)\)</td></tr>
+              <tr><td>Merge Sort</td><td>Chia đôi, giải cả hai nửa</td><td>Trộn hai nửa</td><td>\(O(n\log n)\)</td></tr>
+              <tr><td>Quick Sort</td><td>Chia theo phần tử chốt (pivot)</td><td>Ghép trực tiếp</td><td>Trung bình \(O(n\log n)\)</td></tr>
+              <tr><td>Nhân số lớn, nhân ma trận</td><td>Chia thành các khối con</td><td>Cộng các tích con</td><td>Karatsuba, Strassen</td></tr>
+            </tbody>
+          </table>
+          <p class="source">Karatsuba đã xuất hiện ở bài 5 như một ví dụ chia để trị: nhân số lớn bằng ba phép nhân con thay vì bốn.</p>
+        </section>
+
+        <section class="fit" style="--k:1.3">
+          <h2>Thuật toán tham lam (Greedy)</h2>
+          <p style="margin:0.1em 0">Đổi 36.000 đồng bằng các tờ 10.000, 5.000, 1.000, ít tờ nhất. <strong>Mỗi bước chọn tờ lớn nhất còn dùng được.</strong></p>
+          <div class="code-split even">
+            <div>{{code:b6_greedy|cls=xs}}</div>
+            <div>{{out:b6_greedy|cls=sm}}</div>
+          </div>
+          <div class="cd-grid c2">
+            <div class="cd g"><b>Ứng dụng</b>Lập lịch, chọn hoạt động (activity selection), cây khung nhỏ nhất (Minimum Spanning Tree).</div>
+            <div class="cd r"><b>Cẩn thận</b>Tham lam không phải lúc nào cũng tối ưu. Với hệ tiền {1, 3, 4} đổi 6: tham lam cho 4+1+1 (3 tờ), nhưng 3+3 (2 tờ) mới tối ưu.</div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.14">
+          <h2>Đồ thị và thuật toán duyệt đồ thị</h2>
+          <figure style="margin:0">
+            <img src="img/bai06/graph.png" alt="BFS và DFS trên đồ thị sáu đỉnh" style="max-height:230px;display:block;margin:0 auto">
+            <figcaption class="caption">Cùng một đồ thị, hai cách duyệt. Hình do biên soạn từ kết quả chạy.</figcaption>
+          </figure>
+          <div class="cd-grid c2">
+            <div class="cd"><b>Đồ thị \(G=(V,E)\)</b>Đỉnh (vertex/node), cạnh (edge); có thể có hướng, có trọng số. Ví dụ: mạng xã hội, bản đồ đường bộ, mạng máy tính.</div>
+            <div class="cd p"><b>Bài toán</b>Đi qua mọi đỉnh, tìm đường đi, đếm thành phần liên thông.</div>
+            <div class="cd o"><b>BFS (duyệt theo chiều rộng)</b>Đi theo từng lớp, dùng Queue. Tìm đường ít cạnh nhất trong đồ thị không trọng số.</div>
+            <div class="cd g"><b>DFS (duyệt theo chiều sâu)</b>Đi sâu rồi quay lui, dùng Stack hoặc đệ quy. Phát hiện chu trình, tìm thành phần liên thông.</div>
+          </div>
+        </section>
+
+        <section class="fit">
+          <h2>BFS và DFS bằng Python</h2>
+          <div class="code-split">
+            <div>{{code:b6_bfs|cls=xs}}</div>
+            <div>
+              {{out:b6_bfs|cls=sm}}
+              <div class="good-box" style="font-size:0.62em"><span class="box-title">Kiểm lại</span> D cách A hai cạnh (A→B→D) và F cách ba cạnh. BFS cho đúng số cạnh ít nhất vì nó duyệt từng lớp một. Với đồ thị có trọng số cần Dijkstra, đã gặp ở bài 4.</div>
+              <div class="try-box"><span class="lb">Thử</span> Đường ít cạnh nhất từ A đến F có mấy cạnh?</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.2">
+          <h2>Dijkstra và A*: đường đi ngắn nhất</h2>
+          <div class="alg-grid wide top">
+            <div>
+<pre class="demo-code pseudo"><code class="language-plaintext" data-trim>INPUT  đồ thị G, đỉnh đầu s, đích t
+g[s] = 0;  open = {s}
+WHILE open không rỗng:
+    u = đỉnh trong open có f nhỏ nhất
+    IF u == t: RETURN đường đi qua prev
+    chuyển u sang closed
+    FOR each v kề u, v chưa closed:
+        IF g[u] + w(u, v) &lt; g[v]:
+            g[v] = g[u] + w(u, v)
+            prev[v] = u
+            thêm v vào open
+RETURN không có đường đi</code></pre>
+              <div class="formula sm">\[f(n)=g(n)+h(n)\]</div>
+            </div>
+            <div class="alg-text">
+              <p><span class="lb">Dijkstra</span> Chọn đỉnh có <strong>g nhỏ nhất</strong> (g: chi phí đã đi từ điểm đầu), tức \(f=g\). Dùng hàng đợi ưu tiên; cần trọng số không âm; \(O((V+E)\log V)\) với heap nhị phân.</p>
+              <p><span class="lb i">A*</span> Chọn đỉnh có <strong>f = g + h</strong> nhỏ nhất, với h là ước lượng chi phí còn lại đến đích. Nếu h không vượt chi phí thật (admissible) thì vẫn cho đường tối ưu.</p>
+              <p><span class="lb a">Trên lưới</span> \(h\) là khoảng cách Manhattan \(|x_1-x_2|+|y_1-y_2|\): A* tiến về phía đích nên thường mở rộng ít ô hơn Dijkstra.</p>
+              <p><span class="lb c">Ứng dụng</span> Bản đồ và dẫn đường, trò chơi, robot, định tuyến mạng.</p>
+              <div class="try-box"><span class="lb">Thử</span> Nếu đặt \(h(n)=0\) cho mọi ô thì A* trở thành thuật toán nào?</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.1">
+          <h2>Thực hành: Dijkstra và A*</h2>
+          <div class="sv-ctl">
+            <select id="as-alg"><option value="dij">Dijkstra</option><option value="astar">A*</option></select>
+            <select id="as-brush"><option value="1">Vẽ: tường</option><option value="2">Vẽ: địa hình khó (&times;5)</option></select>
+            <button id="as-run">Chạy</button>
+            <button id="as-step">Một bước</button>
+            <button id="as-clear">Xóa đường đi</button>
+            <button id="as-rand">Tường ngẫu nhiên</button>
+            <button id="as-def">Bản đồ mẫu</button>
+            <label>Tốc độ <input id="as-speed" type="range" min="1" max="10" value="7"></label>
+          </div>
+          <div class="dp-main">
+            <div class="as-grid" id="as-grid"></div>
+            <div class="dp-side as-side">
+              <div class="dp-rule" id="as-rule"></div>
+              <div class="dp-legend">
+                <span><i style="background:#2A7291"></i>xuất phát</span>
+                <span><i style="background:#C0392B"></i>đích</span>
+                <span><i style="background:#D9822B"></i>ô đang xét</span>
+                <span><i style="background:#E6DDF3"></i>hàng đợi (open)</span>
+                <span><i style="background:#BFDDEB"></i>đã đóng (closed)</span>
+                <span><i style="background:#3E8E5A"></i>đường đi</span>
+                <span><i style="background:#F6F4EF;box-shadow:inset 0 0 0 2px #B5651A"></i>địa hình khó</span>
+              </div>
+              <div class="dp-msg" id="as-msg"></div>
+              <table><tbody>
+                <tr><td><b>Dijkstra</b></td><td id="as-r-dij"></td></tr>
+                <tr><td><b>A*</b></td><td id="as-r-astar"></td></tr>
+              </tbody></table>
+            </div>
+          </div>
+          <div class="try-box"><span class="lb">Thử</span> Chạy cả hai thuật toán trên <strong>cùng một bản đồ</strong> và so sánh số ô đã mở rộng. Kéo ô xuất phát hoặc đích, vẽ thêm tường, rồi chạy lại.</div>
+          <script>
+          (function () {
+            var R = 12, C = 20, WC = 5;
+            var RULE = {
+              dij: 'Dijkstra mở rộng ô trong hàng đợi có <code>g</code> nhỏ nhất (chi phí đã đi): lan ra đều mọi hướng.',
+              astar: 'A* mở rộng ô có <code>f = g + h</code> nhỏ nhất, h = khoảng cách Manhattan đến đích: lan về phía đích.'
+            };
+            var gridEl = document.getElementById('as-grid'), msg = document.getElementById('as-msg'), rule = document.getElementById('as-rule');
+            var selAlg = document.getElementById('as-alg'), selBrush = document.getElementById('as-brush'), speed = document.getElementById('as-speed');
+            var cells = [], type, start, goal, alg;
+            var dist, prev, closed, open, openList, cur, path, gen, timer, done, found, exp, last = {dij: null, astar: null};
+            for (var k = 0; k < R * C; k++) {
+              var d = document.createElement('div'); d.className = 'as-cell'; d.dataset.i = k; gridEl.appendChild(d); cells.push(d);
+            }
+            function rc(i) { return [Math.floor(i / C), i % C]; }
+            function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+            function defaultMap() {
+              type = [];
+              for (var i = 0; i < R * C; i++) type.push(0);
+              for (var r = 2; r <= 9; r++) type[r * C + 9] = 1;
+              for (var r2 = 3; r2 <= 7; r2++) for (var c2 = 11; c2 <= 13; c2++) type[r2 * C + c2] = 2;
+              start = 4 * C + 3; goal = 4 * C + 16;
+            }
+            function h(i) {
+              if (alg !== 'astar') return 0;
+              var a = rc(i), b = rc(goal);
+              return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
+            }
+            function cost(i) { return type[i] === 2 ? WC : 1; }
+            function neighbors(u) {
+              var p = rc(u), r = p[0], c = p[1], out = [];
+              if (r > 0) out.push(u - C);
+              if (r < R - 1) out.push(u + C);
+              if (c > 0) out.push(u - 1);
+              if (c < C - 1) out.push(u + 1);
+              return out;
+            }
+            function fmt(x) { return x === Infinity ? '-' : x; }
+            function showResults() {
+              ['dij', 'astar'].forEach(function (k) {
+                var e = document.getElementById('as-r-' + k), L = last[k];
+                e.textContent = !L ? 'chưa chạy' : (L.cost === null ? 'mở rộng ' + L.exp + ' ô, không có đường đi' : 'mở rộng ' + L.exp + ' ô, chi phí đường đi ' + L.cost);
+              });
+            }
+            function render() {
+              for (var i = 0; i < R * C; i++) {
+                var c = 'as-cell', t = '';
+                if (type[i] === 1) c += ' w';
+                if (type[i] === 2) { c += ' wt'; t = WC; }
+                if (open[i]) c += ' op';
+                if (closed[i]) c += ' cl';
+                if (path.indexOf(i) >= 0) c += ' pa';
+                if (i === cur) c += ' cu';
+                if (i === start) { c += ' st'; t = 'S'; }
+                if (i === goal) { c += ' go'; t = 'G'; }
+                cells[i].className = c;
+                if (cells[i].textContent !== String(t)) cells[i].textContent = t;
+              }
+            }
+            function* search() {
+              dist[start] = 0; open[start] = true; openList = [start];
+              while (openList.length) {
+                var bi = 0, bf = Infinity, bh = Infinity;
+                for (var k = 0; k < openList.length; k++) {
+                  var n = openList[k], f = dist[n] + h(n), hh = h(n);
+                  if (f < bf || (f === bf && hh < bh)) { bi = k; bf = f; bh = hh; }
+                }
+                var u = openList.splice(bi, 1)[0];
+                open[u] = false; closed[u] = true; cur = u; exp++;
+                var p = rc(u);
+                msg.innerHTML = 'Mở rộng ô (' + p[0] + ', ' + p[1] + '): g = ' + dist[u] + (alg === 'astar' ? ', h = ' + h(u) + ', f = ' + (dist[u] + h(u)) : '') + '<br><i>Đã mở rộng ' + exp + ' ô, hàng đợi còn ' + openList.length + ' ô.</i>';
+                if (u === goal) { found = true; yield; break; }
+                yield;
+                var nb = neighbors(u);
+                for (var q = 0; q < nb.length; q++) {
+                  var v = nb[q];
+                  if (type[v] === 1 || closed[v]) continue;
+                  var nd = dist[u] + cost(v);
+                  if (nd < dist[v]) {
+                    dist[v] = nd; prev[v] = u;
+                    if (!open[v]) { open[v] = true; openList.push(v); }
+                  }
+                }
+              }
+              cur = -1;
+              if (found) {
+                var full = [], x = goal;
+                while (x !== -1) { full.unshift(x); x = prev[x]; }
+                for (var s = 0; s < full.length; s++) {
+                  path = full.slice(0, s + 1);
+                  msg.innerHTML = 'Truy vết đường đi từ đích về điểm xuất phát (theo <code>prev</code>).';
+                  yield;
+                }
+                last[alg] = {exp: exp, cost: dist[goal]};
+                msg.innerHTML = 'Xong. Đường đi dài <b>' + (full.length - 1) + '</b> bước, chi phí <b>' + dist[goal] + '</b>; đã mở rộng <b>' + exp + '</b> ô.';
+              } else {
+                last[alg] = {exp: exp, cost: null};
+                msg.innerHTML = 'Hàng đợi rỗng: <b>không có đường đi</b> (đã mở rộng ' + exp + ' ô).';
+              }
+              showResults();
+            }
+            function resetSearch() {
+              stop(); alg = selAlg.value;
+              dist = []; prev = []; closed = []; open = [];
+              for (var i = 0; i < R * C; i++) { dist.push(Infinity); prev.push(-1); closed.push(false); open.push(false); }
+              openList = []; cur = -1; path = []; done = false; found = false; exp = 0;
+              gen = search();
+              rule.innerHTML = RULE[alg];
+              msg.innerHTML = 'Vẽ tường, kéo ô S và G, rồi bấm "Chạy" hoặc "Một bước".';
+              render();
+            }
+            function edited() { last = {dij: null, astar: null}; showResults(); resetSearch(); }
+            function step() {
+              if (done) return;
+              var r = gen.next();
+              if (r.done) { done = true; stop(); }
+              render();
+            }
+            function runAll() {
+              stop();
+              (function tick() {
+                if (done) return;
+                step();
+                if (!done) timer = setTimeout(tick, 330 - speed.value * 30);
+              })();
+            }
+            var drag = null, paintVal = 1;
+            gridEl.addEventListener('mousedown', function (e) {
+              var t = e.target; if (t.dataset.i === undefined) return;
+              e.preventDefault();
+              var i = +t.dataset.i;
+              if (i === start) drag = 'start';
+              else if (i === goal) drag = 'goal';
+              else {
+                var b = +selBrush.value;
+                paintVal = type[i] === b ? 0 : b; drag = 'paint'; type[i] = paintVal; edited();
+              }
+            });
+            gridEl.addEventListener('mouseover', function (e) {
+              if (!drag) return;
+              var t = e.target; if (t.dataset.i === undefined) return;
+              var i = +t.dataset.i;
+              if (drag === 'paint') { if (i !== start && i !== goal && type[i] !== paintVal) { type[i] = paintVal; edited(); } }
+              else if (drag === 'start') { if (i !== goal && i !== start && type[i] !== 1) { start = i; edited(); } }
+              else if (drag === 'goal') { if (i !== start && i !== goal && type[i] !== 1) { goal = i; edited(); } }
+            });
+            document.addEventListener('mouseup', function () { drag = null; });
+            selAlg.onchange = resetSearch;
+            document.getElementById('as-run').onclick = function () { if (done) resetSearch(); runAll(); };
+            document.getElementById('as-step').onclick = function () { stop(); if (done) resetSearch(); step(); };
+            document.getElementById('as-clear').onclick = resetSearch;
+            document.getElementById('as-def').onclick = function () { defaultMap(); edited(); };
+            document.getElementById('as-rand').onclick = function () {
+              for (var i = 0; i < R * C; i++) type[i] = (i !== start && i !== goal && Math.random() < 0.27) ? 1 : 0;
+              edited();
+            };
+            if (window.Reveal && Reveal.on) Reveal.on('slidechanged', stop);
+            defaultMap(); alg = selAlg.value; edited();
+          })();
+          </script>
+        </section>
+
+        <section class="fit" style="--k:1.06">
+          <h2>Quy hoạch động (Dynamic Programming)</h2>
+          <div class="alg-grid">
+            <figure>
+              <img src="img/bai06/fibtree.png" alt="Cây gọi hàm Fibonacci F5 với các nhánh lặp" style="max-height:290px">
+              <figcaption>Đệ quy thuần tính lại F3, F2 nhiều lần. Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Công thức</span> \(F(n)=F(n-1)+F(n-2)\), \(F(0)=0\), \(F(1)=1\)</p>
+              <p><span class="lb i">Ý tưởng</span> Chia thành bài toán con trùng lặp, <strong>lưu kết quả</strong> và dùng lại.</p>
+              <p><span class="lb c">Độ phức tạp</span> Đệ quy thuần cỡ \(O(2^n)\) (chính xác hơn là \(O(\varphi^n)\)); quy hoạch động \(O(n)\).</p>
+              <p><span class="lb a">Ứng dụng</span> Tối ưu hóa, phân tích chuỗi, Edit Distance, Knapsack, lập lịch.</p>
+            </div>
+          </div>
+          <div class="code-split even">
+            <div>{{code:b6_fib|1-12|cls=xs}}</div>
+            <div>{{out:b6_fib|cls=sm}}</div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.3">
+          <h2>Thực hành: Bảng quy hoạch động</h2>
+          <div class="sv-ctl">
+            <select id="dp-kind"><option value="lcs">Chuỗi con chung dài nhất (LCS)</option><option value="ed">Khoảng cách chỉnh sửa (Edit Distance)</option></select>
+            <label>A <input id="dp-a" size="8" maxlength="7"></label>
+            <label>B <input id="dp-b" size="8" maxlength="7"></label>
+            <button id="dp-reset">Đặt lại</button>
+            <button id="dp-run">Chạy</button>
+            <button id="dp-step">Một bước</button>
+            <label>Tốc độ <input id="dp-speed" type="range" min="1" max="10" value="6"></label>
+          </div>
+          <div class="dp-main">
+            <table class="dp-table" id="dp-table"></table>
+            <div class="dp-side">
+              <div class="dp-rule" id="dp-rule"></div>
+              <div class="dp-legend">
+                <span><i style="background:#EEF0F2"></i>trường hợp cơ sở</span>
+                <span><i style="background:#D9822B"></i>ô đang tính</span>
+                <span><i style="background:#E6DDF3;box-shadow:inset 0 0 0 2px #6D4AA8"></i>ô được dùng</span>
+                <span><i style="background:#DCEBF2"></i>đã tính</span>
+                <span><i style="background:#3E8E5A"></i>đường truy vết</span>
+              </div>
+              <div class="dp-msg" id="dp-msg"></div>
+            </div>
+          </div>
+          <div class="try-box"><span class="lb">Thử</span> Đổi hai chuỗi (tối đa 7 ký tự), bấm "Đặt lại" rồi chạy từng bước. Vì sao mỗi ô chỉ cần nhìn tối đa <strong>ba ô lân cận</strong>? Tổng số ô là \(m\times n\), nên thời gian là \(O(mn)\).</div>
+          <script>
+          (function () {
+            var MAXL = 7;
+            var DEF = {lcs: ['AGGTAB', 'GXTXAYB'], ed: ['kitten', 'sitting']};
+            var RULE = {
+              lcs: 'Nếu <code>A[i] = B[j]</code>: <code>L[i][j] = L[i-1][j-1] + 1</code><br>Ngược lại: <code>L[i][j] = max(L[i-1][j], L[i][j-1])</code>',
+              ed: 'Nếu <code>A[i] = B[j]</code>: <code>D[i][j] = D[i-1][j-1]</code><br>Ngược lại: <code>D[i][j] = 1 + min(chéo, trên, trái)</code>'
+            };
+            var tbl = document.getElementById('dp-table'), msg = document.getElementById('dp-msg'), rule = document.getElementById('dp-rule');
+            var sel = document.getElementById('dp-kind'), ia = document.getElementById('dp-a'), ib = document.getElementById('dp-b'), speed = document.getElementById('dp-speed');
+            var kind, a, b, m, n, g, cur, deps, path, gen, timer, done, count, total;
+            function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+            function isPath(i, j) { for (var k = 0; k < path.length; k++) if (path[k][0] === i && path[k][1] === j) return true; return false; }
+            function isDep(i, j) { for (var k = 0; k < deps.length; k++) if (deps[k][0] === i && deps[k][1] === j) return true; return false; }
+            function draw() {
+              var h = '<tr><th></th><th>&epsilon;</th>';
+              for (var j = 1; j <= n; j++) h += '<th' + (cur && cur[1] === j ? ' class="hl"' : '') + '>' + b[j - 1] + '</th>';
+              h += '</tr>';
+              for (var i = 0; i <= m; i++) {
+                h += '<tr><th' + (cur && cur[0] === i && i > 0 ? ' class="hl"' : '') + '>' + (i === 0 ? '&epsilon;' : a[i - 1]) + '</th>';
+                for (var jj = 0; jj <= n; jj++) {
+                  var v = g[i][jj], c = '';
+                  if (cur && cur[0] === i && cur[1] === jj) c = 'cur';
+                  else if (isPath(i, jj)) c = 'path';
+                  else if (isDep(i, jj)) c = 'dep';
+                  else if (i === 0 || jj === 0) c = 'base';
+                  else if (v !== null) c = 'fill';
+                  h += '<td' + (c ? ' class="' + c + '"' : '') + '>' + (v === null ? '' : v) + '</td>';
+                }
+                h += '</tr>';
+              }
+              tbl.innerHTML = h;
+            }
+            function* run() {
+              var i, j;
+              for (i = 1; i <= m; i++) {
+                for (j = 1; j <= n; j++) {
+                  var eq = a[i - 1] === b[j - 1], v, d, t;
+                  var dg = g[i - 1][j - 1], up = g[i - 1][j], lf = g[i][j - 1];
+                  var ch = '&ldquo;' + a[i - 1] + '&rdquo; ' + (eq ? '=' : '&ne;') + ' &ldquo;' + b[j - 1] + '&rdquo;';
+                  if (kind === 'lcs') {
+                    if (eq) { d = [[i - 1, j - 1]]; v = dg + 1; t = ch + ': hai ký tự bằng nhau, lấy ô chéo (' + dg + ') + 1 = <b>' + v + '</b>'; }
+                    else { d = [[i - 1, j], [i, j - 1]]; v = Math.max(up, lf); t = ch + ': lấy max(trên ' + up + ', trái ' + lf + ') = <b>' + v + '</b>'; }
+                  } else {
+                    if (eq) { d = [[i - 1, j - 1]]; v = dg; t = ch + ': giống nhau, lấy ô chéo (' + dg + '), không tốn thêm = <b>' + v + '</b>'; }
+                    else { d = [[i - 1, j - 1], [i - 1, j], [i, j - 1]]; v = 1 + Math.min(dg, up, lf); t = ch + ': 1 + min(chéo ' + dg + ', trên ' + up + ', trái ' + lf + ') = <b>' + v + '</b>'; }
+                  }
+                  cur = [i, j]; deps = d; g[i][j] = v; count++;
+                  msg.innerHTML = 'Ô (' + i + ', ' + j + '): ' + t + '<br><i>Đã tính ' + count + '/' + total + ' ô.</i>';
+                  yield;
+                }
+              }
+              cur = null; deps = [];
+              i = m; j = n; path = [[i, j]];
+              msg.innerHTML = 'Đã điền xong. Truy vết ngược từ ô cuối <b>(' + m + ', ' + n + ')</b> để tìm lời giải.';
+              yield;
+              var out = '', ops = 0;
+              while (i > 0 || j > 0) {
+                if (kind === 'lcs') {
+                  if (i > 0 && j > 0 && a[i - 1] === b[j - 1]) { out = a[i - 1] + out; i--; j--; }
+                  else if (i > 0 && (j === 0 || g[i - 1][j] >= g[i][j - 1])) i--;
+                  else j--;
+                } else {
+                  if (i > 0 && j > 0 && a[i - 1] === b[j - 1] && g[i][j] === g[i - 1][j - 1]) { i--; j--; }
+                  else if (i > 0 && j > 0 && g[i][j] === g[i - 1][j - 1] + 1) { ops++; i--; j--; }
+                  else if (i > 0 && g[i][j] === g[i - 1][j] + 1) { ops++; i--; }
+                  else { ops++; j--; }
+                }
+                path.push([i, j]);
+                msg.innerHTML = 'Truy vết: đang ở ô (' + i + ', ' + j + ').';
+                yield;
+              }
+              if (kind === 'lcs') msg.innerHTML = 'Xong. Chuỗi con chung dài nhất: <b>' + (out || '(rỗng)') + '</b>, độ dài <b>' + g[m][n] + '</b>.';
+              else msg.innerHTML = 'Xong. Cần ít nhất <b>' + g[m][n] + '</b> phép thêm, xóa hoặc thay để biến A thành B.';
+            }
+            function init() {
+              stop(); kind = sel.value; done = false; cur = null; deps = []; path = []; count = 0;
+              a = ia.value.slice(0, MAXL); b = ib.value.slice(0, MAXL); m = a.length; n = b.length;
+              rule.innerHTML = RULE[kind];
+              g = [];
+              for (var i = 0; i <= m; i++) {
+                g.push([]);
+                for (var j = 0; j <= n; j++) {
+                  if (i === 0 || j === 0) g[i].push(kind === 'lcs' ? 0 : (i === 0 ? j : i));
+                  else g[i].push(null);
+                }
+              }
+              total = m * n;
+              if (!m || !n) { gen = null; done = true; msg.innerHTML = 'Mỗi chuỗi cần ít nhất 1 ký tự.'; }
+              else {
+                gen = run();
+                msg.innerHTML = 'Hàng 0 và cột 0 là trường hợp cơ sở (so với chuỗi rỗng ε). Bấm "Chạy" hoặc "Một bước" để điền \u00f4 còn lại, mỗi ô dùng k\u1ebft quả của các ô lân cận.';
+              }
+              draw();
+            }
+            function step() {
+              if (done || !gen) return;
+              var r = gen.next();
+              if (r.done) { done = true; stop(); }
+              draw();
+            }
+            function runAll() {
+              stop();
+              (function tick() {
+                if (done) return;
+                step();
+                if (!done) timer = setTimeout(tick, 520 - speed.value * 45);
+              })();
+            }
+            sel.onchange = function () { ia.value = DEF[sel.value][0]; ib.value = DEF[sel.value][1]; init(); };
+            document.getElementById('dp-reset').onclick = init;
+            ia.onchange = init; ib.onchange = init;
+            document.getElementById('dp-run').onclick = function () { if (done) init(); runAll(); };
+            document.getElementById('dp-step').onclick = function () { stop(); if (done) init(); step(); };
+            if (window.Reveal && Reveal.on) Reveal.on('slidechanged', stop);
+            ia.value = DEF.lcs[0]; ib.value = DEF.lcs[1];
+            init();
+          })();
+          </script>
+        </section>
+
+        <section class="fit" style="--k:1.24">
+          <h2>Hộp công cụ thuật toán</h2>
+          <div class="cd-grid">
+            <div class="cd"><b>Tìm kiếm</b>Linear Search, Binary Search</div>
+            <div class="cd o"><b>Sắp xếp</b>Bubble, Insertion, Merge, Quick</div>
+            <div class="cd p"><b>Đệ quy</b>Bài toán lớn viết bằng bài toán nhỏ</div>
+            <div class="cd g"><b>Chia để trị</b>Chia, trị, gộp: Merge Sort, Binary Search</div>
+            <div class="cd r"><b>Tham lam</b>Chọn tốt nhất ở từng bước; nhanh nhưng không phải lúc nào cũng tối ưu</div>
+            <div class="cd m"><b>Đồ thị</b>BFS, DFS, Dijkstra</div>
+          </div>
+          <div class="cd-grid c2" style="grid-template-columns:1fr">
+            <div class="cd p"><b>Quy hoạch động</b>Lưu kết quả bài toán con (memoization) để không tính lại. Với bài toán có bài toán con trùng lặp, đây là cách biến thời gian mũ thành đa thức.</div>
+          </div>
+          <div class="key-box"><span class="box-title">Ý chính</span> Phần 2 không nhằm học thuộc từng thuật toán. Mục tiêu là nhận ra <strong>họ thuật toán</strong> phù hợp khi gặp bài toán mới.</div>
+        </section>
+      </section>

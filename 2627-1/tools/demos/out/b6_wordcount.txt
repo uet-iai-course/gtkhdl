@@ -1,0 +1,17 @@
+Map 1: (data,1) (science,1) (is,1) (useful,1)
+Map 2: (data,1) (science,1) (uses,1) (algorithms,1)
+Map 3: (algorithms,1) (process,1) (data,1)
+Shuffle: algorithms -> [1, 1]
+Shuffle: data -> [1, 1, 1]
+Shuffle: is -> [1]
+Shuffle: process -> [1]
+Shuffle: science -> [1, 1]
+Shuffle: useful -> [1]
+Shuffle: uses -> [1]
+Reduce : algorithms = 2
+Reduce : data = 3
+Reduce : is = 1
+Reduce : process = 1
+Reduce : science = 2
+Reduce : useful = 1
+Reduce : uses = 1

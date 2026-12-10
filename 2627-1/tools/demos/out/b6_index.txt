@@ -1,0 +1,3 @@
+Không có chỉ mục (quét toàn bảng):   402.40 ms / truy vấn
+Có chỉ mục (B-Tree)             :     0.03 ms / truy vấn
+SEARCH sp USING INDEX idx_ma (ma=?)

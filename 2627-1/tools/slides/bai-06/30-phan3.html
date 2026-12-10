@@ -1,0 +1,336 @@
+
+      <section>
+        <section>
+          <h1><span class="text-light">3.</span><br>Thuật toán nền tảng<br>của khoa học dữ liệu</h1>
+          <p class="text-light">Data Science Algorithms: chỉ mục, băm, MapReduce, nén, lấy mẫu, tìm kiếm tương đồng, xếp hạng</p>
+        </section>
+
+        <section class="fit" style="--k:1.1">
+          <h2>Không phải thứ nào cũng là thuật toán</h2>
+          <p style="margin:0.1em 0">Phần này gom những kỹ thuật hay gặp trong khoa học dữ liệu. Cần phân biệt đúng loại:</p>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Tên</th><th>Loại</th><th>Dùng để làm gì</th></tr></thead>
+            <tbody>
+              <tr><td>Binary Search</td><td>Thuật toán tìm kiếm</td><td>Tìm trong dữ liệu đã sắp xếp</td></tr>
+              <tr><td>Hash Table</td><td>Cấu trúc dữ liệu</td><td>Lưu và tra cứu theo khóa</td></tr>
+              <tr><td>Hashing (băm)</td><td>Kỹ thuật</td><td>Biến khóa thành chỉ số xô</td></tr>
+              <tr><td>Inverted Index, B-Tree</td><td>Cấu trúc chỉ mục</td><td>Tăng tốc truy vấn</td></tr>
+              <tr><td>MapReduce</td><td>Mô hình lập trình phân tán</td><td>Xử lý dữ liệu lớn trên nhiều máy</td></tr>
+              <tr><td>Huffman, RLE</td><td>Thuật toán mã hóa, nén</td><td>Giảm kích thước dữ liệu</td></tr>
+              <tr><td>SVD</td><td>Phân rã ma trận (kỹ thuật toán học)</td><td>Nén ảnh, giảm chiều</td></tr>
+            </tbody>
+          </table>
+          <div class="key-box"><span class="box-title">Ý chính</span> Một hệ thống thực tế kết hợp nhiều thuật toán, cấu trúc dữ liệu và mô hình tính toán. Biết mỗi thứ thuộc loại nào giúp chọn đúng công cụ.</div>
+        </section>
+
+        <section class="fit" style="--k:1.28">
+          <h2>Tìm kiếm trong khoa học dữ liệu</h2>
+          <div class="cd-grid">
+            <div class="cd"><b>Sản phẩm theo tên</b>Khớp văn bản, chỉ mục từ khóa</div>
+            <div class="cd o"><b>Giao dịch theo mã</b>Tra cứu theo khóa, chỉ mục cơ sở dữ liệu</div>
+            <div class="cd p"><b>Tài liệu chứa từ khóa</b>Chỉ mục đảo (inverted index)</div>
+            <div class="cd g"><b>Ảnh giống một ảnh đầu vào</b>Tìm kiếm tương đồng, vector</div>
+            <div class="cd r"><b>Người dùng có đặc điểm nhất định</b>Lọc theo điều kiện, truy vấn nhiều thuộc tính</div>
+            <div class="cd m"><b>Bản ghi trùng lặp</b>Băm để phát hiện nhanh</div>
+          </div>
+          <div class="key-box"><span class="box-title">Thông điệp</span> "Tìm kiếm" không phải một thuật toán duy nhất. Cách tìm phụ thuộc <strong>loại dữ liệu</strong>, <strong>cách lưu trữ</strong> và <strong>tiêu chí tìm</strong>. Các slide tiếp theo đi qua từng cách.</div>
+        </section>
+
+        <section class="fit" style="--k:1.18">
+          <h2>Chỉ mục (Indexing)</h2>
+          <div class="cd-grid c2">
+            <div class="cd r"><b>Quét toàn bảng (Full Table Scan)</b>Tìm mã <code>SP1024</code> trong hàng triệu sản phẩm bằng cách xét từng dòng.</div>
+            <div class="cd g"><b>Dùng chỉ mục (Index)</b>Như mục lục sách: tra ra vị trí rồi đến thẳng trang cần tìm. Thường là B-Tree hoặc B+Tree trong cơ sở dữ liệu.</div>
+          </div>
+          <div class="code-split">
+            <div>{{code:b6_index|cls=xs}}</div>
+            <div>
+              {{out:b6_index|cls=sm}}
+              <div class="warn-box" style="font-size:0.6em"><span class="box-title">Cái giá</span> Chỉ mục tăng tốc truy vấn nhưng tốn bộ nhớ và phải cập nhật khi thêm, sửa, xóa. Đo bằng SQLite trên 2 triệu dòng, máy biên soạn.</div>
+            </div>
+          </div>
+          <p class="source">Ứng dụng: MySQL, PostgreSQL, công cụ tìm kiếm, truy xuất tài liệu. Nguồn: <a href="https://www.sqlite.org/queryplanner.html" target="_blank" rel="noopener">SQLite — Query Planning</a>.</p>
+        </section>
+
+        <section class="fit" style="--k:1.4">
+          <h2>Chỉ mục đảo (Inverted Index)</h2>
+          <div class="cd-grid c2">
+            <div class="cd"><b>Tài liệu</b>D1: AI is changing the world<br>D2: Data science uses AI<br>D3: Data drives the world</div>
+            <div class="cd g"><b>Chỉ mục đảo: từ → danh sách tài liệu</b>AI → D1, D2 &nbsp;|&nbsp; data → D2, D3<br>world → D1, D3 &nbsp;|&nbsp; science → D2 &nbsp;|&nbsp; changing → D1</div>
+          </div>
+          <div class="code-split even">
+            <div>{{code:b6_inverted|cls=xs}}</div>
+            <div>
+              {{out:b6_inverted|cls=sm}}
+              <div class="good-box" style="font-size:0.6em"><span class="box-title">Ý nghĩa</span> Tìm "data world" chỉ cần lấy giao của hai danh sách, không phải đọc lại từng tài liệu.</div>
+            </div>
+          </div>
+          <div class="try-box"><span class="lb">Thử</span> Xây chỉ mục đảo cho năm câu bất kỳ. Ứng dụng: Google, Elasticsearch, tìm kiếm văn bản.</div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Hàm băm và bảng băm</h2>
+          <div class="alg-grid">
+            <figure>
+              <img src="img/bai06/hash.png" alt="Bảng băm mười xô với danh sách chaining" style="max-height:350px">
+              <figcaption>Bảng băm 10 xô, hàm băm \(h(k)=k\bmod 10\). Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Hàm băm</span> biến khóa thành chỉ số xô: \(h(123)=3\), \(h(456)=6\).</p>
+              <p><span class="lb i">Bảng băm</span> gồm khóa, hàm băm, xô và giá trị. Tra cứu <code>sv["SV002"]</code> tính ngay xô chứa khóa mà không duyệt cả bảng.</p>
+              <p><span class="lb c">Độ phức tạp</span> \(O(1)\) trung bình, nếu hàm băm tốt và xử lý va chạm hợp lý.</p>
+              <p><span class="lb a">Ứng dụng</span> <code>dict</code> của Python, cache, cơ sở dữ liệu, đếm tần suất, loại trùng.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.08">
+          <h2>Va chạm (Collision)</h2>
+          <p style="margin:0.1em 0">Hai khóa khác nhau rơi vào cùng một xô: \(h(12)=2\) và \(h(22)=2\).</p>
+          <div class="cd-grid c2">
+            <div class="cd"><b>Nối chuỗi (Separate Chaining)</b>Mỗi xô giữ một danh sách các khóa.</div>
+            <div class="cd p"><b>Địa chỉ mở (Open Addressing)</b>Xô đầy thì thử xô kế tiếp theo một quy tắc.</div>
+          </div>
+          <div class="code-split even">
+            <div>{{code:b6_hash|cls=xs}}</div>
+            <div>
+              {{out:b6_hash|cls=sm}}
+              <div class="try-box"><span class="lb">Thử</span> 1000 khóa, 10 xô: mỗi xô trung bình bao nhiêu khóa? Tra cứu còn nhanh không?</div>
+            </div>
+          </div>
+          <div class="warn-box" style="font-size:0.72em"><span class="box-title">Đừng nhầm</span> Hàm băm của bảng băm (nhanh, phân bố đều) khác hàm băm mật mã như SHA-256 (kiểm tra toàn vẹn, chữ ký số, khó đảo ngược). Hai loại có mục tiêu khác nhau, không thay cho nhau.</div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Khi dữ liệu vượt quá một máy</h2>
+          <div class="key-box"><span class="box-title">Bài toán</span> Đếm số lần xuất hiện của từng từ trong <strong>1 tỉ dòng văn bản</strong>.</div>
+          <div class="cd-grid c2">
+            <div class="cd r"><b>Giới hạn của một máy</b>CPU và RAM có hạn, đọc 1 tỉ dòng mất rất lâu, khó mở rộng thêm.</div>
+            <div class="cd g"><b>Ý tưởng</b>Chia dữ liệu thành nhiều phần, xử lý song song trên nhiều máy, rồi tổng hợp kết quả.</div>
+          </div>
+          <div class="step-row" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+            <div class="step"><b>1. Chia</b>Mỗi máy nhận một phần dữ liệu</div>
+            <div class="step"><b>2. Xử lý song song</b>Mỗi máy đếm từ trong phần của mình</div>
+            <div class="step hl"><b>3. Tổng hợp</b>Cộng kết quả cùng một từ lại</div>
+          </div>
+          <p class="source">Đây chính là ý tưởng mà mô hình MapReduce đóng gói thành hai hàm: Map và Reduce.</p>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>MapReduce là gì?</h2>
+          <div class="key-box"><span class="box-title">Định nghĩa</span> MapReduce là một <strong>mô hình lập trình</strong> để xử lý tập dữ liệu rất lớn trên cụm nhiều máy. Người dùng chỉ viết hai hàm; hệ thống lo phân chia, chạy song song và xử lý lỗi.</div>
+          <div class="cd-grid c2">
+            <div class="cd"><b>Map</b>Đọc dữ liệu đầu vào, sinh các cặp <strong>(khóa, giá trị)</strong> trung gian.<br>\(\text{map}:(k_1,v_1)\to\text{list}(k_2,v_2)\)</div>
+            <div class="cd g"><b>Reduce</b>Với mỗi khóa, gộp mọi giá trị cùng khóa thành kết quả.<br>\(\text{reduce}:(k_2,\text{list}(v_2))\to\text{list}(v_3)\)</div>
+          </div>
+          <p class="source">Nguồn gốc: <a href="https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/" target="_blank" rel="noopener">Jeffrey Dean và Sanjay Ghemawat, <em>MapReduce: Simplified Data Processing on Large Clusters</em>, OSDI, 2004, tr. 137–150</a> (Google).</p>
+        </section>
+
+        <section class="fit" style="--k:1.32">
+          <h2>Word Count qua ba giai đoạn</h2>
+          <figure style="margin:0">
+            <img src="img/bai06/mapreduce.png" alt="Word Count: Input split, Map, Shuffle và Sort, Reduce" style="max-height:370px;display:block;margin:0 auto">
+            <figcaption class="caption">Đầu vào ba dòng, đếm từ (không phân biệt hoa thường). Hình do biên soạn từ kết quả chạy.</figcaption>
+          </figure>
+        </section>
+
+        <section class="fit" style="--k:1.16">
+          <h2>Word Count bằng Python</h2>
+          <div class="code-split even">
+            <div>{{code:b6_wordcount|cls=xs}}</div>
+            <div>
+              {{out:b6_wordcount|cls=sm}}
+              <div class="good-box" style="font-size:0.6em"><span class="box-title">Kiểm lại</span> Tổng số cặp ở giai đoạn Map là 4+4+3=11, bằng tổng các số đếm sau Reduce (2+3+1+1+2+1+1=11).</div>
+            </div>
+          </div>
+          <p class="source">Đây là mô phỏng trên một máy, cho thấy logic của mô hình. Hệ thống thật như Hadoop chạy các Mapper và Reducer trên nhiều máy.</p>
+        </section>
+
+        <section class="fit" style="--k:1.46">
+          <h2>MapReduce trên nhiều máy</h2>
+          <div class="step-row" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+            <div class="step"><b>Máy 1</b>xử lý phần A</div>
+            <div class="step"><b>Máy 2</b>xử lý phần B</div>
+            <div class="step"><b>Máy 3</b>xử lý phần C</div>
+          </div>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Thuật ngữ</th><th>Vai trò</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Input Split</strong></td><td>Chia dữ liệu đầu vào thành các mảnh</td></tr>
+              <tr><td><strong>Mapper</strong></td><td>Xử lý một mảnh, sinh cặp khóa–giá trị</td></tr>
+              <tr><td><strong>Shuffle</strong> và <strong>Partitioner</strong></td><td>Chuyển và nhóm các cặp cùng khóa về cùng một Reducer</td></tr>
+              <tr><td><strong>Reducer</strong></td><td>Tổng hợp giá trị theo từng khóa</td></tr>
+              <tr><td><strong>Output</strong></td><td>Ghi kết quả cuối cùng</td></tr>
+            </tbody>
+          </table>
+          <div class="cd-grid c2">
+            <div class="cd g"><b>Ứng dụng</b>Đếm từ, tổng hợp nhật ký, phân tích giao dịch, thống kê dữ liệu lớn, ETL.</div>
+            <div class="cd p"><b>Hệ sinh thái</b>Apache Hadoop, HDFS, Apache Spark. Mô hình thực thi của Spark tổng quát hơn MapReduce gốc.</div>
+          </div>
+          <p class="source">Nguồn: <a href="https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html" target="_blank" rel="noopener">Apache Hadoop — MapReduce Tutorial</a>.</p>
+        </section>
+
+        <section class="fit" style="--k:1.04">
+          <h2>MapReduce ngoài Word Count</h2>
+          <div class="cd-grid c4">
+            <div class="cd"><b>Phân tích doanh thu</b>Tổng theo tỉnh, theo ngày</div>
+            <div class="cd o"><b>Phân tích nhật ký</b>Đếm lỗi theo loại</div>
+            <div class="cd p"><b>Mạng xã hội</b>Đếm bạn chung, hashtag</div>
+            <div class="cd g"><b>Cảm biến</b>Trung bình theo giờ, theo trạm</div>
+          </div>
+          <div class="key-box"><span class="box-title">Câu hỏi</span> Doanh thu theo từng tỉnh từ hàng triệu giao dịch: <strong>khóa</strong> là gì, <strong>giá trị</strong> là gì?</div>
+          <div class="code-split even">
+            <div>{{code:b6_mapreduce|cls=xs}}</div>
+            <div>
+              {{out:b6_mapreduce|cls=sm}}
+              <div class="good-box" style="font-size:0.6em"><span class="box-title">Gợi ý</span> Khóa = tỉnh, giá trị = doanh thu. Map phát ra <code>(tỉnh, doanh_thu)</code>; Reduce cộng theo tỉnh. Ví dụ chạy trên ba "máy" bằng <code>multiprocessing</code>.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Vì sao cần nén dữ liệu?</h2>
+          <div class="cd-grid c4">
+            <div class="cd"><b>Lưu trữ</b>Hàng triệu ảnh, video, nhật ký</div>
+            <div class="cd o"><b>Truyền tải</b>Gửi qua Internet nhanh hơn</div>
+            <div class="cd p"><b>Cảm biến</b>Dữ liệu liên tục, băng thông hạn chế</div>
+            <div class="cd g"><b>Chi phí</b>Ít ổ đĩa, ít điện, ít cước mạng</div>
+          </div>
+          <div class="formula">\[\text{tỉ lệ nén}=\frac{10\ \text{MB}}{2\ \text{MB}}=5,\qquad \text{tiết kiệm}=1-\frac{2}{10}=80\%\]</div>
+          <p>Hai khái niệm thường gặp: <strong>Compression Ratio</strong> (tỉ lệ nén) và <strong>Bitrate</strong> (số bit mỗi giây của âm thanh, video). Nén chia thành hai nhóm: có mất mát và không mất mát.</p>
+        </section>
+
+        <section class="fit" style="--k:1.44">
+          <h2>Nén không mất mát và có mất mát</h2>
+          <div class="cd-grid c2">
+            <div class="cd g"><b>Không mất mát (Lossless)</b>Giải nén ra đúng từng bit như bản gốc.<br><i>ZIP, GZIP, PNG</i><br>Dùng cho văn bản, bảng dữ liệu, tệp chương trình.</div>
+            <div class="cd o"><b>Có mất mát (Lossy)</b>Bỏ thông tin ít nhạy cảm với giác quan để nén mạnh hơn.<br><i>JPEG, MP3, codec video</i><br>Dùng cho ảnh, âm thanh, video.</div>
+          </div>
+          <div class="try-box"><span class="lb">Thử</span> Vì sao không thể nén một tệp chương trình bằng phương pháp có mất mát?</div>
+          <div class="good-box"><span class="box-title">Gợi ý</span> Chỉ một bit sai trong mã máy cũng có thể làm chương trình chạy sai hoặc không chạy. Ảnh thì mắt người khó nhận ra vài điểm ảnh lệch.</div>
+        </section>
+
+        <section class="fit" style="--k:1.22">
+          <h2>Mã hóa độ dài chạy (RLE)</h2>
+          <div class="formula" style="font-size:0.75em"><span style="color:#C0392B">AAAAAAAAA</span><span style="color:#2A7291">BBBB</span><span style="color:#3E8E5A">CC</span><span style="color:#6D4AA8">DDDDDD</span> &nbsp;→&nbsp; <span style="color:#C0392B">9A</span><span style="color:#2A7291">4B</span><span style="color:#3E8E5A">2C</span><span style="color:#6D4AA8">6D</span> &nbsp;(21 ký tự → 8 ký tự)</div>
+          <div class="code-split even">
+            <div>{{code:b6_rle|cls=xs}}</div>
+            <div>
+              {{out:b6_rle|cls=sm}}
+              <div class="warn-box" style="font-size:0.6em"><span class="box-title">Cẩn thận</span> RLE chỉ hiệu quả khi có chuỗi lặp dài. Dữ liệu ít lặp bị <strong>dài ra</strong>. Bản đơn giản này cũng chưa xử lý ký tự số trong dữ liệu.</div>
+            </div>
+          </div>
+          <p class="source">Ứng dụng: một số ảnh bitmap, dữ liệu có nhiều đoạn lặp. Nguồn: <a href="https://doi.org/10.1109/TIT.1966.1053907" target="_blank" rel="noopener">S. W. Golomb, <em>Run-Length Encodings</em>, IEEE Trans. Inf. Theory 12(3), 399–401, 1966</a>.</p>
+        </section>
+
+        <section class="fit">
+          <h2>Mã hóa Huffman</h2>
+          <div class="alg-grid">
+            <figure>
+              <img src="img/bai06/huffman.png" alt="Cây Huffman cho năm ký tự A, B, C, D, E" style="max-height:330px">
+              <figcaption>Cây Huffman: nhánh trái 0, nhánh phải 1. Hình do biên soạn từ kết quả chạy.</figcaption>
+            </figure>
+            <div>
+              {{out:b6_huffman|cls=sm}}
+              <div class="alg-text">
+                <p><span class="lb">Ý tưởng</span> Ký tự xuất hiện nhiều được mã ngắn; gộp dần hai nút có tần số nhỏ nhất thành cây nhị phân.</p>
+                <p><span class="lb i">Mã tiền tố</span> Không mã nào là tiền tố của mã khác, nên giải mã không nhập nhằng.</p>
+              </div>
+            </div>
+          </div>
+          <div class="good-box"><span class="box-title">Kiểm lại</span> \(L=\sum p_i\,\ell_i=0{,}45\cdot1+0{,}25\cdot2+0{,}15\cdot3+0{,}10\cdot4+0{,}05\cdot4=2{,}00\) bit/ký tự, so với 3 bit nếu mã cố định cho năm ký tự. Đổi 0 và 1 ở các nhánh vẫn cho mã tối ưu.</div>
+          <p class="source">Nguồn: <a href="https://doi.org/10.1109/JRPROC.1952.273898" target="_blank" rel="noopener">D. A. Huffman, <em>A Method for the Construction of Minimum-Redundancy Codes</em>, Proc. IRE 40(9), 1098–1101, 1952</a>. Tần suất 45/25/15/10/5 là ví dụ minh họa.</p>
+        </section>
+
+        <section class="fit" style="--k:1.1">
+          <h2>Nén ảnh bằng SVD</h2>
+          <figure style="margin:0">
+            <img src="img/bai06/svd.png" alt="Ảnh chân dung gốc và ba phiên bản xấp xỉ hạng k bằng 5, 20, 50" style="max-height:215px;display:block;margin:0 auto">
+            <figcaption class="caption">{{cap:shannon|Ảnh gốc (trái) và xấp xỉ hạng \(k\) bằng 5, 20, 50. Chân dung Claude Shannon}}</figcaption>
+          </figure>
+          <div class="formula sm">\[A\in\mathbb{R}^{m\times n},\quad A=U\Sigma V^{T},\quad A_k=U_k\Sigma_kV_k^{T}\]</div>
+          <div class="code-split">
+            <div>{{out:b6_svd|cls=sm}}</div>
+            <div class="alg-text" style="margin-top:0.3em">
+              <p><span class="lb">Ý tưởng</span> Giữ \(k\) giá trị suy biến lớn nhất. \(k\) nhỏ: ít thông tin, biểu diễn gọn. \(k\) lớn: gần ảnh gốc hơn. Cần lưu \(k(m+n+1)\) số thay vì \(mn\).</p>
+              <p><span class="lb a">Liên hệ</span> Giảm chiều dữ liệu, PCA (liên quan chặt với SVD).</p>
+            </div>
+          </div>
+          <p class="source">Nguồn: <a href="https://doi.org/10.1098/rsta.2015.0202" target="_blank" rel="noopener">I. T. Jolliffe và J. Cadima, <em>Principal Component Analysis: A Review and Recent Developments</em>, Phil. Trans. R. Soc. A 374(2065), 20150202, 2016</a>. Đây là nén có mất mát, sai số giảm dần khi \(k\) tăng.</p>
+        </section>
+
+        <section class="fit" style="--k:1.32">
+          <h2>Lấy mẫu (Sampling)</h2>
+          <div class="alg-grid">
+            <figure>
+              <img src="img/bai06/sampling.png" alt="Ước lượng tỉ lệ hài lòng theo cỡ mẫu, sai số giảm khi mẫu lớn" style="max-height:310px">
+              <figcaption>Giả lập 60 lần lấy mẫu mỗi mức. Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Bài toán</span> Ước lượng mức độ hài lòng của 10 triệu khách hàng mà không khảo sát tất cả.</p>
+              <p><span class="lb i">Cách lấy</span> Ngẫu nhiên đơn giản; phân tầng (stratified); Reservoir Sampling cho luồng dữ liệu chưa biết độ dài.</p>
+              <p><span class="lb c">Sai số</span> \(SE=\sqrt{p(1-p)/n}\): giảm sai số 10 lần cần mẫu lớn gấp 100 lần.</p>
+              <p><span class="lb a">Ứng dụng</span> Khảo sát, phân tích dữ liệu lớn, đánh giá học máy, xử lý luồng.</p>
+            </div>
+          </div>
+          {{out:b6_sampling|cls=sm}}
+        </section>
+
+        <section class="fit" style="--k:1.18">
+          <h2>Tìm kiếm tương đồng (Similarity Search)</h2>
+          <p style="margin:0.05em 0;font-size:0.9em">Khách tải lên ảnh một đôi giày, hệ thống cần tìm các sản phẩm giống nó.</p>
+          <div class="step-row" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+            <div class="step"><b>1. Mã hóa</b>Ảnh thành vector đặc trưng (embedding)</div>
+            <div class="step"><b>2. So sánh</b>Với các vector đã lưu</div>
+            <div class="step"><b>3. Chọn</b>Vector gần nhất</div>
+            <div class="step hl"><b>4. Trả về</b>Sản phẩm tương ứng</div>
+          </div>
+          <div class="alg-grid wide">
+            <figure>
+              <img src="img/bai06/knn.png" alt="K láng giềng gần nhất và độ tương đồng cosine" style="max-height:290px">
+            </figure>
+            <div>
+              {{out:b6_knn}}
+              <div class="formula sm" style="font-size:0.7em">\[\operatorname{cosine}(A,B)=\frac{A\cdot B}{\|A\|\,\|B\|}\]</div>
+            </div>
+          </div>
+          <p class="source">Embedding trong ví dụ là vector 3 chiều giả định do biên soạn; embedding thật do mạng nơ-ron tạo, có hàng trăm chiều. KNN chính xác tốn kém khi dữ liệu lớn; ANN (xấp xỉ) đánh đổi một chút độ chính xác lấy tốc độ (<a href="https://doi.org/10.1145/276698.276876" target="_blank" rel="noopener">Indyk &amp; Motwani, STOC 1998</a>).</p>
+        </section>
+
+        <section class="fit" style="--k:1.1">
+          <h2>Xếp hạng (Ranking) và PageRank</h2>
+          <div class="alg-grid">
+            <figure>
+              <img src="img/bai06/pagerank.png" alt="Đồ thị có hướng với kích thước nút tỉ lệ với PageRank" style="max-height:290px">
+              <figcaption>Kích thước nút tỉ lệ với PageRank (damping 0,85). Hình do biên soạn từ kết quả chạy.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Ý tưởng</span> Một trang quan trọng khi được <strong>các trang quan trọng</strong> trỏ tới.</p>
+              <p><span class="lb i">Điểm tổng hợp</span> Sản phẩm xếp theo độ liên quan, độ phổ biến, đánh giá, độ mới, cá nhân hóa, mỗi yếu tố một trọng số.</p>
+              <p><span class="lb a">Ứng dụng</span> Phân tích mạng, độ quan trọng của nút, xếp hạng tài liệu, quan hệ thực thể.</p>
+            </div>
+          </div>
+          <div class="code-split even">
+            <div>{{code:b6_rank|cls=xs}}</div>
+            <div>{{out:b6_rank|cls=sm}}</div>
+          </div>
+          <p class="source">PageRank là thuật toán xếp hạng trên đồ thị liên kết (<a href="https://doi.org/10.1016/S0169-7552(98)00110-X" target="_blank" rel="noopener">Brin &amp; Page, 1998</a>), không phải toàn bộ cách xếp hạng của công cụ tìm kiếm hiện đại. Trọng số trong ví dụ chọn ngẫu hứng để minh họa.</p>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Từ thuật toán đến nghề nghiệp</h2>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Chủ đề</th><th>Vai trò nghề nghiệp liên quan</th></tr></thead>
+            <tbody>
+              <tr><td>Tìm kiếm, chỉ mục</td><td>Search Engine, truy xuất thông tin</td></tr>
+              <tr><td>Băm</td><td>Cơ sở dữ liệu, hệ thống cache</td></tr>
+              <tr><td>MapReduce</td><td>Big Data Engineer</td></tr>
+              <tr><td>Nén dữ liệu</td><td>Lưu trữ dữ liệu, xử lý ảnh</td></tr>
+              <tr><td>Lấy mẫu</td><td>Data Analyst, Data Scientist</td></tr>
+              <tr><td>Tìm kiếm tương đồng</td><td>Recommendation, AI Search</td></tr>
+              <tr><td>Xếp hạng</td><td>Search Engine, hệ gợi ý</td></tr>
+            </tbody>
+          </table>
+          <p class="source">Bảng mang tính gợi ý định hướng, không phải phân loại chính thức của ngành.</p>
+        </section>
+      </section>

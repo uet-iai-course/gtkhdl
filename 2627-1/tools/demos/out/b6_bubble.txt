@@ -1,0 +1,7 @@
+Lượt 1: [3, 5, 1, 8]
+Lượt 2: [3, 1, 5, 8]
+Lượt 3: [1, 3, 5, 8]
+Số lần so sánh: 6
+n=500: Bubble 0.07 s | sorted() 0.0002 s
+n=1000: Bubble 0.35 s | sorted() 0.0002 s
+n=2000: Bubble 1.33 s | sorted() 0.0005 s

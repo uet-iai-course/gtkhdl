@@ -1,0 +1,248 @@
+/* Bài 6 — Thuật toán trong khoa học dữ liệu. Chỉ dùng cho bai-06. */
+
+.reveal .alg-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 0.6em;
+    align-items: center;
+    margin: 0.15em 0 0.2em;
+}
+
+.reveal .alg-grid.wide { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+.reveal .alg-grid.half { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.reveal .alg-grid.top { align-items: start; }
+
+.reveal .alg-grid figure { margin: 0; }
+
+.reveal .alg-grid figure img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    max-height: 380px;
+    border: 0;
+    box-shadow: none;
+    background: #fff;
+    object-fit: contain;
+}
+
+.reveal .alg-grid figcaption {
+    margin-top: 0.2em;
+    color: #777;
+    font-size: 0.5em;
+    text-align: center;
+}
+
+.reveal .alg-text {
+    font-size: 0.62em;
+    line-height: 1.38;
+    text-align: left;
+}
+
+.reveal .alg-text p { margin: 0.32em 0; }
+
+.reveal .alg-text ul {
+    display: block;
+    margin: 0.2em 0 0.2em 1.1em;
+}
+
+.reveal .alg-text li { margin: 0.12em 0; }
+
+.reveal .lb {
+    display: inline-block;
+    margin-right: 0.35em;
+    padding: 0 0.5em;
+    border-radius: 5px;
+    background: #2A7291;
+    color: #fff;
+    font-size: 0.82em;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.reveal .lb.i { background: #6D4AA8; }
+.reveal .lb.c { background: #D9822B; }
+.reveal .lb.a { background: #3E8E5A; }
+.reveal .lb.t { background: #C0392B; }
+.reveal .lb.m { background: #8A8F98; }
+
+.reveal .try-box {
+    margin: 0.3em 0 0.1em;
+    padding: 0.22em 0.6em;
+    border-left: 6px solid #C0392B;
+    border-radius: 6px;
+    background: #FBEDEB;
+    font-size: 0.6em;
+    line-height: 1.38;
+    text-align: left;
+}
+
+.reveal .try-box .lb { background: #C0392B; }
+
+.reveal .cd-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4em;
+    margin: 0.2em 0;
+}
+
+.reveal .cd-grid.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reveal .cd-grid.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.reveal .cd {
+    padding: 0.35em 0.5em 0.4em;
+    border-top: 5px solid var(--c, #2A7291);
+    border-radius: 8px;
+    background: #F6F4EF;
+    font-size: 0.58em;
+    line-height: 1.34;
+    text-align: left;
+}
+
+.reveal .cd b {
+    display: block;
+    margin-bottom: 0.15em;
+    color: var(--c, #2A7291);
+    font-size: 1.1em;
+}
+
+.reveal .cd i { color: #777; font-style: normal; }
+.reveal .cd.o { --c: #D9822B; }
+.reveal .cd.p { --c: #6D4AA8; }
+.reveal .cd.g { --c: #3E8E5A; }
+.reveal .cd.r { --c: #C0392B; }
+.reveal .cd.m { --c: #8A8F98; }
+
+.reveal .cd pre { margin: 0.3em 0 0; }
+
+.reveal table.alg-table {
+    margin: 0.2em auto;
+    border-collapse: collapse;
+    font-size: 0.6em;
+}
+
+.reveal table.alg-table th,
+.reveal table.alg-table td {
+    padding: 0.18em 0.6em;
+    border: 1px solid #D9D6CC;
+    text-align: left;
+    vertical-align: top;
+}
+
+.reveal table.alg-table th {
+    background: #2A7291;
+    color: #fff;
+    font-weight: 700;
+}
+
+.reveal table.alg-table td.n,
+.reveal table.alg-table th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.reveal table.alg-table tr:nth-child(even) td { background: #F6F4EF; }
+.reveal table.alg-table.sm { font-size: 0.52em; }
+
+.reveal section.fit pre.demo-code.pseudo code {
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+}
+
+/* Sorting Visualizer */
+.reveal .sv-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    height: 250px;
+    margin: 0.2em 0;
+    padding: 6px;
+    border-radius: 8px;
+    background: #F6F4EF;
+}
+
+.reveal .sv-bars div {
+    flex: 1 1 0;
+    max-width: 34px;
+    border-radius: 3px 3px 0 0;
+    background: #2A7291;
+}
+
+.reveal .sv-bars div.cmp { background: #D9822B; }
+.reveal .sv-bars div.done { background: #3E8E5A; }
+
+.reveal .sv-ctl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.62em;
+}
+
+.reveal .sv-ctl button {
+    padding: 0.25em 0.9em;
+    border: 2px solid #2A7291;
+    border-radius: 6px;
+    background: #fff;
+    color: #1F5F73;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.reveal .sv-ctl button:hover { background: #DCEBF2; }
+.reveal .sv-ctl select { font: inherit; padding: 0.2em; }
+.reveal .sv-info { font-size: 0.6em; text-align: center; color: #444; margin: 0.2em 0; }
+.reveal .step { font-size: 0.54em; }
+
+/* Pathfinding Visualizer: Dijkstra và A* */
+.reveal .as-grid {
+    display: grid;
+    grid-template-columns: repeat(20, 29px);
+    grid-auto-rows: 29px;
+    gap: 1px;
+    padding: 1px;
+    background: #D8D4C8;
+    flex: 0 0 auto;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: crosshair;
+}
+.reveal .as-cell { background: #F6F4EF; font-size: 12px; font-weight: 800; line-height: 29px; text-align: center; color: #fff; }
+.reveal .as-cell.wt { box-shadow: inset 0 0 0 3px #B5651A; color: #B5651A; }
+.reveal .as-cell.op { background: #E6DDF3; }
+.reveal .as-cell.cl { background: #BFDDEB; }
+.reveal .as-cell.pa { background: #3E8E5A; }
+.reveal .as-cell.cu { background: #D9822B; }
+.reveal .as-cell.w { background: #3A3F47; }
+.reveal .as-cell.st { background: #2A7291; font-size: 15px; }
+.reveal .as-cell.go { background: #C0392B; font-size: 15px; }
+.reveal .as-side table { border-collapse: collapse; font-size: 1em; margin: 0.2em 0; }
+.reveal .as-side td { border: none; padding: 0.1em 0.5em 0.1em 0; }
+
+/* DP Visualizer: bảng quy hoạch động 2 chiều */
+.reveal .dp-main { display: flex; gap: 0.8em; align-items: flex-start; justify-content: center; margin: 0.25em 0; }
+.reveal .dp-main > .dp-side { flex: 1 1 0; min-width: 0; font-size: 0.56em; line-height: 1.35; }
+.reveal table.dp-table { border-collapse: separate; border-spacing: 2px; margin: 0; font-size: 15px; flex: 0 0 auto; }
+.reveal table.dp-table td, .reveal table.dp-table th {
+    width: 34px; height: 28px; padding: 0; text-align: center; vertical-align: middle;
+    border: none; border-radius: 4px; background: #F6F4EF; font-weight: 600; color: #222;
+}
+.reveal table.dp-table th { background: none; color: #1F5F73; font-weight: 800; }
+.reveal table.dp-table th.hl { background: #FBE7D0; color: #B5651A; border-radius: 4px; }
+.reveal table.dp-table td.base { background: #EEF0F2; color: #8A8F98; }
+.reveal table.dp-table td.fill { background: #DCEBF2; }
+.reveal table.dp-table td.dep { background: #E6DDF3; box-shadow: inset 0 0 0 2px #6D4AA8; }
+.reveal table.dp-table td.cur { background: #D9822B; color: #fff; }
+.reveal table.dp-table td.path { background: #3E8E5A; color: #fff; }
+.reveal .dp-side .dp-rule { background: #F6F4EF; border-radius: 6px; padding: 0.35em 0.6em; margin-bottom: 0.4em; }
+.reveal .dp-side .dp-rule code { font-size: 0.92em; background: none; padding: 0; }
+.reveal .dp-side .dp-legend span { display: inline-block; margin: 0 0.5em 0.2em 0; }
+.reveal .dp-side .dp-legend i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 3px; vertical-align: -0.1em; margin-right: 0.25em; }
+.reveal .dp-side .dp-msg { border-left: 4px solid #2A7291; padding: 0.2em 0 0.2em 0.6em; min-height: 3.9em; }
+
+.reveal pre.demo-code.xs { font-size: 0.38em; }
+.reveal pre.demo-code.sm { font-size: 0.42em; }
+.reveal pre.result-out.sm { font-size: 0.4em; }
+.reveal pre.result-out { font-size: 0.42em; }
+
+/* Phóng to nội dung (trừ tiêu đề) để lấp đầy slide; hệ số --k đặt trong từng slide */
+.reveal section[style*="--k"] > *:not(h2):not(script) { zoom: var(--k); }
+

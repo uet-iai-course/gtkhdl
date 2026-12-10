@@ -1,0 +1,5 @@
+Giày chạy bộ   cosine = 0.998
+Giày thể thao  cosine = 0.998
+Giày sneaker   cosine = 0.944
+Áo khoác       cosine = 0.460
+Giày da        cosine = 0.331

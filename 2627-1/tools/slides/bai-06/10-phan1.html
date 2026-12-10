@@ -1,0 +1,314 @@
+
+      <section>
+        <section>
+          <h1><span class="text-light">1.</span><br>Thuật toán và tư duy<br>giải quyết bài toán</h1>
+          <p class="text-light">Algorithms &amp; Problem Solving: định nghĩa, biểu diễn, độ phức tạp, thời gian và bộ nhớ</p>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Thế giới vận hành bằng thuật toán</h2>
+          <div class="q-grid">
+            <div class="q-item">Google Maps tìm ra tuyến đường ngắn nhất giữa hai địa điểm bằng cách nào?</div>
+            <div class="q-item">Google Search tìm trong hàng triệu trang web mà trả kết quả chưa đến một giây bằng cách nào?</div>
+            <div class="q-item">Netflix đoán được bộ phim bạn muốn xem tiếp theo bằng cách nào?</div>
+            <div class="q-item">Một sàn thương mại điện tử tìm được sản phẩm trong hàng triệu mặt hàng bằng cách nào?</div>
+          </div>
+          <div class="key-box"><span class="box-title">Thông điệp</span> Thuật toán là nền tảng đứng phía sau hầu hết các hệ thống phần mềm hiện đại.</div>
+        </section>
+
+        <section class="fit" style="--k:1.28">
+          <h2>Thuật toán là gì?</h2>
+          <div class="key-box"><span class="box-title">Định nghĩa</span> Thuật toán (algorithm) là một tập <strong>hữu hạn</strong> các bước <strong>có thứ tự</strong> và <strong>xác định rõ ràng</strong>, dùng để giải một bài toán hoặc hoàn thành một nhiệm vụ.</div>
+          <p>Ví dụ đời thường: thuật toán pha một tách trà.</p>
+          <div class="step-row" style="grid-template-columns:repeat(6,minmax(0,1fr))">
+            <div class="step"><b>Bước 1</b>Đun sôi nước</div>
+            <div class="step"><b>Bước 2</b>Cho trà vào tách</div>
+            <div class="step"><b>Bước 3</b>Rót nước nóng vào</div>
+            <div class="step"><b>Bước 4</b>Chờ vài phút</div>
+            <div class="step"><b>Bước 5</b>Lấy túi trà ra</div>
+            <div class="step hl"><b>Bước 6</b>Thưởng thức</div>
+          </div>
+          <p>Đổi thứ tự bước 3 và bước 1, kết quả sai. Vì vậy thứ tự và tính rõ ràng là điều kiện cần.</p>
+          <p class="source">Khái niệm: <a href="https://xlinux.nist.gov/dads/HTML/algorithm.html" target="_blank" rel="noopener">NIST — Dictionary of Algorithms and Data Structures: algorithm</a>.</p>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Năm tính chất của thuật toán</h2>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Tính chất</th><th>Ý nghĩa</th><th>Ví dụ: tìm giá thấp nhất trong <code>[120, 50, 90, 30, 150]</code></th></tr></thead>
+            <tbody>
+              <tr><td><strong>Input</strong> (đầu vào)</td><td>Có không hoặc nhiều dữ liệu vào</td><td>Dãy năm giá: 120, 50, 90, 30, 150</td></tr>
+              <tr><td><strong>Output</strong> (đầu ra)</td><td>Có ít nhất một kết quả</td><td>Giá thấp nhất: <code>30</code></td></tr>
+              <tr><td><strong>Definiteness</strong> (xác định)</td><td>Mỗi bước phải rõ ràng, không mơ hồ</td><td>"So sánh giá hiện tại với giá nhỏ nhất đã biết"</td></tr>
+              <tr><td><strong>Finiteness</strong> (hữu hạn)</td><td>Dừng sau một số hữu hạn bước</td><td>Dừng sau khi xét hết năm phần tử</td></tr>
+              <tr><td><strong>Effectiveness</strong> (khả thi)</td><td>Mỗi bước làm được bằng phép toán cơ bản</td><td>Chỉ dùng phép so sánh và gán</td></tr>
+            </tbody>
+          </table>
+          <div class="try-box"><span class="lb">Thử</span> Nếu bỏ tính chất hữu hạn thì điều gì xảy ra? Hãy kể một đoạn mã Python có thể không bao giờ dừng.</div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Thuật toán, chương trình, cấu trúc dữ liệu</h2>
+          <div class="cd-grid">
+            <div class="cd"><b>Cấu trúc dữ liệu</b>Cách <strong>tổ chức</strong> dữ liệu trong bộ nhớ.<br><i>Mảng (Array), Bảng băm (Hash Table)</i></div>
+            <div class="cd o"><b>Thuật toán</b>Các <strong>bước xử lý</strong> để giải bài toán, độc lập với ngôn ngữ.<br><i>Tìm tuần tự, Tra cứu băm</i></div>
+            <div class="cd p"><b>Chương trình</b>Phần <strong>cài đặt</strong> thuật toán bằng một ngôn ngữ cụ thể.<br><i>Mã Python, Java, C++</i></div>
+          </div>
+          <p>Bài toán: tìm sinh viên theo mã sinh viên.</p>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Cấu trúc dữ liệu</th><th>Thuật toán</th><th>Chi phí tìm một sinh viên</th></tr></thead>
+            <tbody>
+              <tr><td>Mảng (Array)</td><td>Tìm tuần tự (Linear Search)</td><td>\(O(n)\)</td></tr>
+              <tr><td>Bảng băm (Hash Table)</td><td>Tra cứu băm (Hash Lookup)</td><td>\(O(1)\) trung bình</td></tr>
+            </tbody>
+          </table>
+          <div class="try-box"><span class="lb">Thử</span> Nếu đổi cấu trúc dữ liệu, thuật toán có thể nhanh hơn mà mục tiêu bài toán không đổi không?</div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Từ bài toán thực tế đến thuật toán</h2>
+          <div class="key-box"><span class="box-title">Bài toán</span> Sàn có <strong>1 triệu sản phẩm</strong>. Tìm <strong>5 sản phẩm rẻ nhất</strong>.</div>
+          <div class="step-row" style="grid-template-columns:repeat(6,minmax(0,1fr))">
+            <div class="step"><b>1. Input</b>Danh sách 1 triệu giá</div>
+            <div class="step"><b>2. Output</b>5 giá nhỏ nhất</div>
+            <div class="step"><b>3. Ràng buộc</b>Thời gian, bộ nhớ, dữ liệu có đổi không</div>
+            <div class="step"><b>4. Thiết kế</b>Chọn cách giải</div>
+            <div class="step"><b>5. Kiểm tra đúng</b>So với tập nhỏ, kiểm thử biên</div>
+            <div class="step hl"><b>6. Đánh giá</b>Đo thời gian, bộ nhớ</div>
+          </div>
+          <div class="cd-grid c2">
+            <div class="cd"><b>Cách 1: sắp xếp toàn bộ rồi lấy 5 phần tử đầu</b>Đơn giản, dễ đúng. Chi phí \(O(n\log n)\) và phải sắp xếp cả 1 triệu giá.</div>
+            <div class="cd g"><b>Cách 2: chỉ giữ 5 giá nhỏ nhất bằng Heap</b>Duyệt một lần, luôn giữ 5 ứng viên tốt nhất. Chi phí \(O(n\log k)\) với \(k=5\).</div>
+          </div>
+          <p class="source">Cùng một kết quả, chi phí rất khác nhau. Heap là cấu trúc dữ liệu hàng đợi ưu tiên; ở Python dùng module <code>heapq</code>.</p>
+        </section>
+
+        <section class="fit" style="--k:1.3">
+          <h2>Hai lời giải, cùng một kết quả</h2>
+          <div class="code-split">
+            <div>{{code:b6_top5|cls=sm}}</div>
+            <div>
+              {{out:b6_top5|cls=sm}}
+              <div class="good-box" style="font-size:0.62em"><span class="box-title">Nhận xét</span> Kết quả giống nhau, nhưng cách Heap chỉ cần giữ 5 phần tử thay vì sắp xếp cả 1 triệu. Thời gian đo trên máy biên soạn; máy khác sẽ cho con số khác, tỉ lệ thì tương tự.</div>
+            </div>
+          </div>
+          <p class="source">Nguồn: <a href="https://docs.python.org/3/library/heapq.html" target="_blank" rel="noopener">Python — heapq</a>.</p>
+        </section>
+
+        <section class="fit" style="--k:1.26">
+          <h2>Cách biểu diễn thuật toán</h2>
+          <div class="alg-grid wide top">
+            <figure>
+              <img src="img/bai06/flow.png" alt="Lưu đồ thuật toán tìm giá trị lớn nhất" style="max-height:395px">
+              <figcaption>Lưu đồ (flowchart): tìm giá trị lớn nhất của dãy A. Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">Ngôn ngữ tự nhiên</span> "Lấy phần tử đầu làm giá trị lớn nhất. Xét từng phần tử còn lại, nếu lớn hơn thì cập nhật."</p>
+              <p><span class="lb i">Mã giả</span> (pseudocode)</p>
+<pre class="demo-code pseudo"><code class="language-plaintext" data-trim>INPUT  mảng A
+max_value = A[0]
+FOR each x in A:
+    IF x &gt; max_value:
+        max_value = x
+OUTPUT max_value</code></pre>
+              <div class="try-box"><span class="lb">Thử</span> Viết thuật toán tìm giá trị <strong>nhỏ nhất</strong> bằng mã giả.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.28">
+          <h2>Lưu đồ: ký hiệu và quy tắc vẽ</h2>
+          <div class="alg-grid wide top">
+            <figure>
+              <img src="img/bai06/flow-symbols.png" alt="Năm ký hiệu cơ bản của lưu đồ" style="max-height:380px">
+              <figcaption>Ký hiệu cơ bản (theo thông lệ, gần với ISO 5807). Hình do biên soạn.</figcaption>
+            </figure>
+            <div class="alg-text">
+              <p><span class="lb">1</span> Chỉ có <strong>một</strong> điểm <strong>Bắt đầu</strong>; mỗi nhánh phải kết thúc ở <strong>Kết thúc</strong>.</p>
+              <p><span class="lb i">2</span> Vẽ từ <strong>trên xuống dưới</strong>, từ trái sang phải; mọi mũi tên có hướng.</p>
+              <p><span class="lb a">3</span> Mỗi khối chứa <strong>một</strong> hành động ngắn, rõ ràng.</p>
+              <p><span class="lb t">4</span> Khối <strong>hình thoi</strong> có đúng hai lối ra, ghi nhãn <strong>Đúng/Sai</strong> (hoặc Có/Không).</p>
+              <p><span class="lb m">5</span> Vòng lặp: mũi tên <strong>quay ngược</strong> về trước khối điều kiện.</p>
+              <p><span class="lb c">6</span> Không để nhánh cụt hay vòng lặp không có lối thoát.</p>
+              <div class="try-box"><span class="lb">Thử</span> Vẽ lưu đồ cho: nhập một số, in "chẵn" hoặc "lẻ".</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Mã giả: quy tắc viết</h2>
+          <div class="alg-grid wide top">
+            <div>
+              <table class="alg-table sm" style="width:100%">
+                <thead><tr><th>Cấu trúc</th><th>Cách viết</th></tr></thead>
+                <tbody>
+                  <tr><td>Nhập, xuất</td><td><code>INPUT</code>, <code>OUTPUT</code></td></tr>
+                  <tr><td>Gán</td><td><code>x = 5</code> hoặc <code>x ← 5</code></td></tr>
+                  <tr><td>Rẽ nhánh</td><td><code>IF … ELSE … END IF</code></td></tr>
+                  <tr><td>Lặp biết số lần</td><td><code>FOR … END FOR</code></td></tr>
+                  <tr><td>Lặp theo điều kiện</td><td><code>WHILE … END WHILE</code></td></tr>
+                  <tr><td>Hàm, trả về</td><td><code>FUNCTION … RETURN … END FUNCTION</code></td></tr>
+                </tbody>
+              </table>
+              <div class="alg-text">
+                <p><span class="lb">1</span> Từ khóa <strong>viết hoa</strong>; <strong>thụt lề</strong> thể hiện khối lệnh.</p>
+                <p><span class="lb i">2</span> Mỗi dòng <strong>một</strong> hành động; đặt tên biến có nghĩa.</p>
+                <p><span class="lb a">3</span> Không phụ thuộc ngôn ngữ lập trình cụ thể; ghi chú bằng <code>#</code>.</p>
+                <p><span class="lb t">4</span> Phải xác định, hữu hạn, và có <code>OUTPUT</code> hoặc <code>RETURN</code>.</p>
+              </div>
+            </div>
+            <div class="alg-text">
+              <p><span class="lb c">Ví dụ</span> Tìm tuần tự (Linear Search)</p>
+<pre class="demo-code pseudo"><code class="language-plaintext" data-trim>FUNCTION LinearSearch(A, target)
+    # trả về vị trí của target, hoặc -1
+    FOR i = 0 TO length(A) - 1:
+        IF A[i] == target:
+            RETURN i
+        END IF
+    END FOR
+    RETURN -1
+END FUNCTION</code></pre>
+              <div class="try-box"><span class="lb">Thử</span> Viết mã giả đếm số phần tử chẵn trong mảng A.</div>
+            </div>
+          </div>
+          <p class="source" style="margin:0.2em 0 0">Không có chuẩn chung cho mã giả; quy ước ở đây chỉ để thống nhất trong lớp.</p>
+        </section>
+
+        <section class="fit">
+          <h2>Lập trình viên đầu tiên của thế giới</h2>
+          <div class="portrait-row">
+            {{pf:ada|Ada Lovelace (1815–1852)|Chân dung của A. E. Chalon, khoảng 1840}}
+            {{pf:babbage|Charles Babbage (1791–1871)|Ảnh năm 1860}}
+            {{pf:analytical-engine|Analytical Engine|Mô hình thử nghiệm một phần, Science Museum, London}}
+          </div>
+          <div class="cd-grid c2">
+            <div class="cd"><b>Máy của Babbage (thiết kế từ 1837)</b>Máy cơ khí đa dụng: "kho" lưu số, "xưởng" tính toán, lệnh đọc từ thẻ đục lỗ; có rẽ nhánh và vòng lặp.</div>
+            <div class="cd p"><b>Ada Lovelace, 1843</b>Dịch bài của L. Menabrea về máy này, thêm các Ghi chú A–G. Ghi chú G có chương trình tính <strong>số Bernoulli</strong>.</div>
+          </div>
+          <div class="warn-box"><span class="box-title">Lưu ý</span> Máy chưa bao giờ được chế tạo xong, nên chương trình của Ada chưa từng chạy trên máy thật. Danh hiệu "lập trình viên đầu tiên" còn được các sử gia bàn luận.</div>
+        </section>
+
+        <section class="fit" style="--k:1.18">
+          <h2>Chương trình đầu tiên: số Bernoulli</h2>
+          <div class="alg-grid wide top">
+            <div>
+              <figure style="margin:0">
+                <img src="{{i:note-g}}" alt="Bảng tính số Bernoulli trong Ghi chú G của Ada Lovelace, 1843" style="max-height:225px;display:block;margin:0 auto">
+                <figcaption class="caption">{{cap:note-g|Bảng 25 phép tính trong Ghi chú G (1843)}}</figcaption>
+              </figure>
+              <div class="alg-text">
+                <p><span class="lb">Số Bernoulli</span> \(B_n\) sinh bởi \(\dfrac{x}{e^x-1}=\sum_{n\ge 0}B_n\dfrac{x^n}{n!}\), xuất hiện trong công thức tổng lũy thừa \(1^p+2^p+\cdots+n^p\).</p>
+                <p>Quy ước \(B_1=-\tfrac12\): \(B_0=1,\ B_2=\tfrac16,\ B_4=-\tfrac1{30},\ B_6=\tfrac1{42},\ B_8=-\tfrac1{30}\); các \(B_n\) lẻ từ \(B_3\) đều bằng 0.</p>
+              </div>
+            </div>
+            <div class="alg-text">
+              <p><span class="lb i">Mã giả</span> diễn giải ý tưởng của Ghi chú G</p>
+<pre class="demo-code pseudo"><code class="language-plaintext" data-trim>INPUT  n &gt;= 2; B[1], B[3], ..., B[2n-3] đã biết
+A0 = -1/2 * (2n - 1) / (2n + 1)
+A  = 2n / 2
+total = A0 + B[1] * A
+FOR k = 3, 5, ..., 2n - 3:
+    A = A * (2n - k + 2) / k * (2n - k + 1) / (k + 1)
+    total = total + B[k] * A
+B[2n-1] = -total
+OUTPUT B[2n-1]</code></pre>
+              <p><span class="lb a">Đánh số</span> Ada gọi \(B_1, B_3, B_5, B_7\) cho các số ngày nay ghi \(B_2, B_4, B_6, B_8\); \(B_1=\tfrac16\), và với \(n=4\) bà tính được \(B_7=-\tfrac1{30}\).</p>
+              <p><span class="lb c">Vòng lặp</span> Bảng của bà lặp lại các phép 13 đến 23: một trong những vòng lặp đầu tiên trong chương trình.</p>
+              <div class="try-box"><span class="lb">Thử</span> Chạy tay mã giả với \(n=2\), \(B[1]=\tfrac16\). \(B[3]\) bằng bao nhiêu?</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit" style="--k:1.02">
+          <h2>Một bài toán, nhiều lời giải</h2>
+          <p style="margin:0.1em 0">Tìm một người trong danh sách <strong>1 triệu người</strong> (phần tử ở cuối danh sách, trường hợp xấu).</p>
+          <div class="alg-grid wide">
+            <figure>
+              <img src="img/bai06/search-bars.png" alt="So sánh thời gian ba cách tìm kiếm trên một triệu phần tử" style="max-height:300px">
+              <figcaption>Thời gian đo thật trên 1 triệu phần tử (thang log).</figcaption>
+            </figure>
+            <div>
+              {{out:b6_search}}
+              <div class="alg-text">
+                <p><span class="lb">1</span> Duyệt từng người: tới 1.000.000 bước.</p>
+                <p><span class="lb i">2</span> Sắp xếp rồi tìm nhị phân: khoảng 20 bước.</p>
+                <p><span class="lb a">3</span> Bảng băm: gần như 1 bước.</p>
+              </div>
+            </div>
+          </div>
+          <div class="key-box"><span class="box-title">Thông điệp</span> Các thuật toán cho cùng kết quả vẫn khác nhau rất nhiều về hiệu năng.</div>
+        </section>
+
+        <section class="fit">
+          <h2>Độ phức tạp thời gian và Big O</h2>
+          <div class="alg-grid half top">
+            <figure>
+              <img src="img/bai06/complexity.png" alt="Đồ thị tốc độ tăng của các lớp độ phức tạp" style="max-height:330px">
+              <figcaption>Số bước theo kích thước dữ liệu n. Hình do biên soạn.</figcaption>
+            </figure>
+            <table class="alg-table sm" style="width:100%">
+              <thead><tr><th>Big O</th><th>Tên</th><th>Ví dụ</th></tr></thead>
+              <tbody>
+                <tr><td>\(O(1)\)</td><td>Hằng số</td><td>Truy cập phần tử mảng</td></tr>
+                <tr><td>\(O(\log n)\)</td><td>Logarit</td><td>Binary Search</td></tr>
+                <tr><td>\(O(n)\)</td><td>Tuyến tính</td><td>Linear Search</td></tr>
+                <tr><td>\(O(n\log n)\)</td><td>Tuyến tính logarit</td><td>Merge Sort</td></tr>
+                <tr><td>\(O(n^2)\)</td><td>Bình phương</td><td>Bubble Sort</td></tr>
+                <tr><td>\(O(2^n)\)</td><td>Mũ</td><td>Vét cạn tổ hợp</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="key-box"><span class="box-title">Lưu ý</span> Big O không phải số giây. Nó mô tả <strong>xu hướng tăng</strong> của chi phí khi \(n\) lớn, bỏ qua hằng số và số hạng bậc thấp (ví dụ \(3n^2+5n+7\) coi là \(O(n^2)\)).</div>
+          <p class="source">Nguồn: Cormen, Leiserson, Rivest, Stein, <em>Introduction to Algorithms</em>, 4th ed., MIT Press, 2022, chương 3.</p>
+        </section>
+
+        <section class="fit" style="--k:1.48">
+          <h2>Big O tăng nhanh đến mức nào?</h2>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Big O</th><th class="n">n = 10</th><th class="n">n = 100</th><th class="n">n = 1.000</th><th class="n">n = 10.000</th></tr></thead>
+            <tbody>
+              <tr><td>\(O(1)\)</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td></tr>
+              <tr><td>\(O(\log_2 n)\)</td><td class="n">3</td><td class="n">7</td><td class="n">10</td><td class="n">13</td></tr>
+              <tr><td>\(O(n)\)</td><td class="n">10</td><td class="n">100</td><td class="n">1.000</td><td class="n">10.000</td></tr>
+              <tr><td>\(O(n\log_2 n)\)</td><td class="n">33</td><td class="n">664</td><td class="n">9.966</td><td class="n">132.877</td></tr>
+              <tr><td>\(O(n^2)\)</td><td class="n">100</td><td class="n">10.000</td><td class="n">1.000.000</td><td class="n">100.000.000</td></tr>
+            </tbody>
+          </table>
+          <div class="cd-grid c2">
+            <div class="cd g"><b>Dữ liệu lớn gấp 10 lần</b>\(O(n)\) chậm đi 10 lần. \(O(n^2)\) chậm đi <strong>100 lần</strong>.</div>
+            <div class="cd r"><b>Với \(O(2^n)\)</b>\(n=100\) đã cho \(2^{100}\approx 1{,}3\times10^{30}\) bước. Không thể chạy xong trong thực tế.</div>
+          </div>
+          <p class="source">Giá trị làm tròn đến số nguyên gần nhất. Số bước ở đây là đơn vị tương đối, không phải giây.</p>
+        </section>
+
+        <section class="fit" style="--k:1.42">
+          <h2>Thời gian và bộ nhớ</h2>
+          <table class="alg-table" style="width:100%">
+            <thead><tr><th>Thuật toán</th><th>Độ phức tạp thời gian</th><th>Bộ nhớ phụ</th></tr></thead>
+            <tbody>
+              <tr><td>Linear Search</td><td>\(O(n)\)</td><td>\(O(1)\)</td></tr>
+              <tr><td>Merge Sort</td><td>\(O(n\log n)\)</td><td>\(O(n)\) cho mảng</td></tr>
+              <tr><td>Bảng băm (tra cứu)</td><td>\(O(1)\) trung bình</td><td>\(O(n)\) để lưu bảng</td></tr>
+            </tbody>
+          </table>
+          <div class="key-box"><span class="box-title">Thông điệp</span> Nhanh hơn đôi khi cần nhiều bộ nhớ hơn. Bảng băm tra cứu nhanh nhưng phải giữ cả bảng trong bộ nhớ; Merge Sort nhanh hơn Bubble Sort nhưng cần mảng phụ.</div>
+          <div class="try-box"><span class="lb">Thử</span> Điện thoại có ít RAM nhưng cần tìm trong một danh sách nhỏ. Bạn chọn nhanh nhất hay tiết kiệm bộ nhớ nhất? Vì sao?</div>
+        </section>
+
+        <section class="fit" style="--k:1.22">
+          <h2>Dữ liệu lớn thay đổi cách thiết kế</h2>
+          <div class="two-col">
+            <div class="card-plain"><b>100 dòng CSV</b><br>Mở bằng Excel, mọi thuật toán đều đủ nhanh, không cần nghĩ nhiều.</div>
+            <div class="card-plain"><b>1 tỉ bản ghi cảm biến</b><br>Không vừa bộ nhớ một máy. Thuật toán \(O(n^2)\) không thể chạy.</div>
+          </div>
+          <div class="cd-grid">
+            <div class="cd"><b>Lưu trữ</b>Dữ liệu nằm ở đâu, định dạng nào</div>
+            <div class="cd"><b>Truy xuất</b>Tìm một bản ghi nhanh thế nào</div>
+            <div class="cd o"><b>Xử lý song song</b>Chia việc cho nhiều lõi, nhiều máy</div>
+            <div class="cd o"><b>Bộ nhớ</b>Không thể nạp tất cả vào RAM</div>
+            <div class="cd p"><b>Truyền qua mạng</b>Di chuyển dữ liệu tốn hơn tính toán</div>
+            <div class="cd p"><b>Chịu lỗi</b>Máy hỏng giữa chừng vẫn chạy tiếp</div>
+          </div>
+          <div class="key-box"><span class="box-title">Cầu nối</span> Phần 2 ôn lại thuật toán nền tảng của khoa học máy tính. Phần 3 là trọng tâm: những thuật toán sinh ra để xử lý dữ liệu lớn.</div>
+        </section>
+      </section>

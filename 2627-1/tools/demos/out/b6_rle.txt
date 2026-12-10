@@ -1,0 +1,3 @@
+AAAAAAAAABBBBCCDDDDDD -> 9A4B2C6D (21 -> 8 ký tự)
+Giải nén đúng: True
+ABCD -> 1A1B1C1D (ít lặp: dài ra gấp đôi)

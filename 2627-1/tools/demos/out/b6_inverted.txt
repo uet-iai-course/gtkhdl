@@ -1,0 +1,6 @@
+ai       -> ['D1', 'D2']
+data     -> ['D2', 'D3']
+world    -> ['D1', 'D3']
+science  -> ['D2']
+changing -> ['D1']
+data AND world -> ['D3']

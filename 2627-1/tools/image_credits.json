@@ -768,5 +768,49 @@
   "date": "2016-11-12",
   "description": "Illustration of hypothetical damage pattern on a WW2 bomber, dot pattern roughly based on that given at http://www.motherjones.com/kevin-drum/2010/09/counterintuitive-world which gives credit to Camer",
   "bytes": 181044
+ },
+ "ada": {
+  "file": "ada.jpg",
+  "folder": "bai06",
+  "commons_title": "File:Ada Lovelace portrait.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg",
+  "artist": "Alfred Edward Chalon",
+  "license": "Public domain",
+  "date": "circa 1840date QS:P571,+1840-00-00T00:00:00Z/9,P1480,Q5727902",
+  "description": "Watercolor portrait of Ada King, Countess of Lovelace (Ada Lovelace)",
+  "bytes": 140856
+ },
+ "babbage": {
+  "file": "babbage.jpg",
+  "folder": "bai06",
+  "commons_title": "File:Charles Babbage - 1860.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Charles_Babbage_-_1860.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "date": "1860",
+  "description": "Charles Babbage",
+  "bytes": 70991
+ },
+ "analytical-engine": {
+  "file": "analytical-engine.jpg",
+  "folder": "bai06",
+  "commons_title": "File:Analytical engine trial model, Charles Babbage, 1834-1871 - Science Museum, London - DSC05565.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Analytical_engine_trial_model,_Charles_Babbage,_1834-1871_-_Science_Museum,_London_-_DSC05565.jpg",
+  "artist": "Daderot",
+  "license": "CC0",
+  "date": "between 1834 and 1871date QS:P,+1850-00-00T00:00:00Z/7,P1319,+1834-00-00T00:00:00Z/9,P1326,+1871-00-00T00:00:00Z/9",
+  "description": "Exhibit in the Science Museum, London, UK.",
+  "bytes": 164829
+ },
+ "note-g": {
+  "file": "note-g.jpg",
+  "folder": "bai06",
+  "commons_title": "File:Diagram for the computation of Bernoulli numbers.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Diagram_for_the_computation_of_Bernoulli_numbers.jpg",
+  "artist": "Ada Lovelace",
+  "license": "Public domain",
+  "date": "1842",
+  "description": "Diagram of an algorithm for the Analytical Engine for the computation of Bernoulli numbers, from Sketch of The Analytical Engine Invented by Charles Babbage by Luigi Menabrea with notes by Ada Lovelac",
+  "bytes": 210578
  }
 }

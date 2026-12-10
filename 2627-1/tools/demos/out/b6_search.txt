@@ -1,0 +1,5 @@
+Tuần tự : 1.000.000 lần so sánh
+Nhị phân: 20 lần so sánh
+Tuần tự :   246559.7 micro giây
+Nhị phân:       39.1 micro giây
+Bảng băm:        4.4 micro giây
