@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" role="img" aria-label="Tỷ lệ nhận Berkeley 1973 theo giới">
+  <rect width="860" height="360" fill="#ffffff"/>
+  <text x="20" y="32" font-family="Segoe UI, Arial" font-size="20" font-weight="700" fill="#222">Berkeley 1973: nhìn tổng hợp thì nam được nhận nhiều hơn</text>
+  <text x="20" y="58" font-family="Segoe UI, Arial" font-size="14" fill="#666">Số liệu tổng hợp từ Bickel, Hammel và O’Connell (1975). Đây là tỷ lệ trên toàn bộ hồ sơ, chưa tách khoa.</text>
+  <rect x="80" y="100" width="120" height="176" fill="#2A7291"/>
+  <rect x="260" y="136" width="120" height="140" fill="#E8890C"/>
+  <text x="140" y="92" text-anchor="middle" font-family="Segoe UI, Arial" font-size="22" font-weight="700" fill="#2A7291">44%</text>
+  <text x="320" y="128" text-anchor="middle" font-family="Segoe UI, Arial" font-size="22" font-weight="700" fill="#E8890C">35%</text>
+  <text x="140" y="300" text-anchor="middle" font-family="Segoe UI, Arial" font-size="16" fill="#222">Nam</text>
+  <text x="320" y="300" text-anchor="middle" font-family="Segoe UI, Arial" font-size="16" fill="#222">Nữ</text>
+  <text x="140" y="322" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" fill="#666">8.442 hồ sơ</text>
+  <text x="320" y="322" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" fill="#666">4.321 hồ sơ</text>
+  <rect x="470" y="100" width="350" height="200" rx="10" fill="#F3F2EC"/>
+  <text x="490" y="136" font-family="Segoe UI, Arial" font-size="16" font-weight="700" fill="#222">Khi tách theo khoa</text>
+  <text x="490" y="170" font-family="Segoe UI, Arial" font-size="15" fill="#333">Nam và nữ nộp vào các khoa khác nhau.</text>
+  <text x="490" y="198" font-family="Segoe UI, Arial" font-size="15" fill="#333">Mỗi khoa có tỷ lệ nhận khác nhau.</text>
+  <text x="490" y="226" font-family="Segoe UI, Arial" font-size="15" fill="#333">Ở nhiều khoa, tỷ lệ nhận của nữ không thấp hơn.</text>
+  <text x="490" y="262" font-family="Segoe UI, Arial" font-size="15" fill="#E62727">Biến “khoa” làm đổi cách đọc hai tỷ lệ tổng.</text>
+</svg>

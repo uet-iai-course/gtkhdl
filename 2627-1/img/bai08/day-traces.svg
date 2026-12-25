@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" role="img" aria-label="Dấu vết dữ liệu trong một ngày">
+  <rect width="920" height="300" fill="#ffffff"/>
+  <g font-family="Segoe UI, Arial">
+    <rect x="20" y="40" width="200" height="220" rx="12" fill="#E4F2F5"/>
+    <text x="120" y="90" text-anchor="middle" font-size="18" font-weight="700" fill="#2A7291">Điện thoại</text>
+    <text x="120" y="130" text-anchor="middle" font-size="14" fill="#1F5F73">giấc ngủ, bước chân,</text>
+    <text x="120" y="152" text-anchor="middle" font-size="14" fill="#1F5F73">ứng dụng đã mở</text>
+    <rect x="245" y="40" width="200" height="220" rx="12" fill="#F1EAFA"/>
+    <text x="345" y="90" text-anchor="middle" font-size="18" font-weight="700" fill="#6D4AA8">Mạng xã hội</text>
+    <text x="345" y="130" text-anchor="middle" font-size="14" fill="#553582">xem gì, dừng bao lâu,</text>
+    <text x="345" y="152" text-anchor="middle" font-size="14" fill="#553582">thích chủ đề nào</text>
+    <rect x="470" y="40" width="200" height="220" rx="12" fill="#FDF3E3"/>
+    <text x="570" y="90" text-anchor="middle" font-size="18" font-weight="700" fill="#8A5A08">Di chuyển</text>
+    <text x="570" y="130" text-anchor="middle" font-size="14" fill="#8A5A08">vị trí, quãng đường,</text>
+    <text x="570" y="152" text-anchor="middle" font-size="14" fill="#8A5A08">thời gian đi</text>
+    <rect x="695" y="40" width="200" height="220" rx="12" fill="#EAF5EF"/>
+    <text x="795" y="90" text-anchor="middle" font-size="18" font-weight="700" fill="#1E6B40">Mua sắm</text>
+    <text x="795" y="130" text-anchor="middle" font-size="14" fill="#1E6B40">đã xem, đã mua,</text>
+    <text x="795" y="152" text-anchor="middle" font-size="14" fill="#1E6B40">lúc nào, bao nhiêu</text>
+  </g>
+</svg>

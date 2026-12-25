@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Khoa học dữ liệu | Bài 8: DIKW và CRISP-DM</title>
+  <link rel="stylesheet" href="revealjs/dist/reset.css">
+  <link rel="stylesheet" href="revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="revealjs/dist/theme/white.css">
+  <link rel="stylesheet" href="plugin/highlight/zenburn.css">
+  <link rel="stylesheet" href="lecture-style.css">
+  <link rel="stylesheet" href="lecture-01.css?v=30">
+  <link rel="stylesheet" href="bai-08.css?v=38">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <section>
+        <section>
+          <h1>Giới thiệu<br>khoa học dữ liệu</h1>
+          <p class="text-light">Học kỳ I, năm học 2026–2027</p>
+          <p class="text-light">Trường Đại học Công nghệ, ĐHQGHN</p>
+        </section>
+
+        <section>
+          <h1><span class="text-light">Bài 8</span><br>Tháp tri thức DIKW<br>và vòng đời CRISP-DM</h1>
+          <p class="text-light">Từ dữ liệu đến hiểu biết, rồi đến một quyết định có ích trong đời sống thật.</p>
+        </section>
+
+        <section class="fit">
+          <h2>Tổng quan buổi học</h2>
+          <ol>
+            <li>Chúng ta đang sống trong một thế giới được đo bằng dữ liệu, nhưng nhiều dữ liệu chưa chắc giúp hiểu thế giới rõ hơn.</li>
+            <li>Mô hình DIKW giúp đi từ dữ liệu đến thông tin, tri thức và cách hành động.</li>
+            <li>CRISP-DM mô tả sáu giai đoạn của một dự án khoa học dữ liệu, từ hiểu bài toán đến triển khai và theo dõi.</li>
+            <li>Cuối buổi, ta nhìn lại dự án theo DIKW và CRISP-DM, rồi chốt bằng bốn nhận xét và bảy câu hỏi.</li>
+          </ol>
+          <p class="source">Thời lượng gợi ý: 120 phút. Cứ khoảng 7–10 phút, nên dừng lại để hỏi, xem một bảng số, hoặc để sinh viên dự đoán.</p>
+        </section>
+
+        <section>
+          <h2>Nguyên tắc của buổi học</h2>
+          <blockquote class="historical-quote">
+            <p>Trước khi học cách chạy thuật toán, cần học cách suy nghĩ về dữ liệu. Trước khi xây mô hình, cần học cách đặt câu hỏi. Một dự án chỉ hoàn thành khi kết quả tạo ra giá trị cho người dùng trong thế giới thực.</p>
+            <footer>Nguyên tắc xuyên suốt bài 8</footer>
+          </blockquote>
+        </section>
+      </section>
+
+      <section>
+        <section>
+          <h1><span class="text-light">1.</span><br>Một thế giới<br>dữ liệu</h1>
+          <p class="text-light">Chúng ta có nhiều dữ liệu hơn trước. Câu hỏi là hiểu biết có tăng theo hay không.</p>
+        </section>
+
+        <section class="fit">
+          <h2>Dấu vết số</h2>
+          <p><span class="keyword">Dấu vết số</span> là bản ghi mà một hoạt động để lại trên hệ thống số, chẳng hạn thời điểm, vị trí, nội dung đã xem hoặc giao dịch đã thực hiện.</p>
+          <div class="trace-photos">
+            <figure>
+              <img src="img/bai08/phone-user.jpg" alt="Người đang dùng điện thoại thông minh">
+              <figcaption>Điện thoại ghi thời gian, bước chân và ứng dụng đã mở.</figcaption>
+            </figure>
+            <figure>
+              <img src="img/bai08/social-scroll.jpg" alt="Ngón tay đang lướt nội dung trên điện thoại">
+              <figcaption>Mạng xã hội ghi nội dung đã xem và thời gian dừng lại.</figcaption>
+            </figure>
+            <figure>
+              <img src="img/bai08/hanoi-traffic.jpg" alt="Dòng xe máy trên đường phố Hà Nội">
+              <figcaption>Di chuyển để lại vị trí, quãng đường và thời điểm.</figcaption>
+            </figure>
+            <figure>
+              <img src="img/bai08/supermarket.jpg" alt="Khách hàng thanh toán tại quầy siêu thị">
+              <figcaption>Mua sắm ghi sản phẩm, thời điểm và giá trị đơn hàng.</figcaption>
+            </figure>
+          </div>
+          <p>Ngay cả khi không chủ động tạo dữ liệu, các hoạt động thường ngày vẫn để lại bản ghi.</p>
+          <p class="source">Ảnh: Adrian disini, CC BY 4.0; Japanexperterna.se, CC BY-SA 2.0; Northboer, CC BY-SA 3.0; ProjectManhattan, CC BY-SA 3.0. Wikimedia Commons.</p>
+        </section>
+
+        <section class="fit guess-slide">
+          <h2>Theo các bạn, mỗi phút trên Internet có bao nhiêu lượt tìm kiếm, tin nhắn và video được xem?</h2>
+          <div class="fragment">
+            <div class="dns-split">
+              <figure class="fig dns-chart">
+                <img src="img/bai08/data-never-sleeps-minute.jpg" alt="Biểu đồ Data Never Sleeps 12.0 của Domo về các tương tác số trong mỗi phút">
+              </figure>
+              <ul class="dns-stats">
+                <li>Mỗi giây: khoảng <strong>6,9 petabyte</strong> dữ liệu</li>
+                <li>Mỗi giờ: khoảng <strong>25 exabyte</strong></li>
+                <li>Mỗi ngày: khoảng <strong>598 exabyte</strong></li>
+                <li>Mỗi tuần: khoảng <strong>4,2 zettabyte</strong></li>
+                <li>Năm 2025: khoảng <strong>218 zettabyte</strong> dữ liệu được tạo, thu thập, sao chép hoặc dùng</li>
+                <li>Mỗi ngày: hơn <strong>20 triệu</strong> video được tải lên YouTube</li>
+                <li>Mỗi ngày: hơn <strong>200 tỷ</strong> lượt xem YouTube Shorts</li>
+                <li>Năm 2025: lưu lượng Internet băng rộng cố định khoảng <strong>7,3 zettabyte</strong></li>
+              </ul>
+            </div>
+            <p class="dns-note">Biểu đồ: <a href="https://www.domo.com/learn/infographic/data-never-sleeps-12" target="_blank" rel="noopener">Domo, 2024</a>. Cột số: <a href="https://www.idc.com/resource-center/definitions/what-are-the-global-datasphere-and-global-storagesphere/" target="_blank" rel="noopener">IDC, 2026</a>; <a href="https://blog.youtube/press/" target="_blank" rel="noopener">YouTube</a>; <a href="https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-traffic/" target="_blank" rel="noopener">ITU, 2025</a>. Các mức theo giây, giờ, ngày và tuần là trung bình tính từ tổng năm 2025 của IDC.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Nhiều dữ liệu hơn chưa chắc giúp hiểu hơn</h2>
+          <ul>
+            <li>Một bệnh viện có thể lưu hàng triệu hồ sơ, nhưng vẫn chưa dự báo tốt số bệnh nhân trong tháng tới.</li>
+            <li>Một trường đại học có thể lưu hàng tỷ bản ghi học tập, nhưng vẫn chưa biết chắc sinh viên nào đang gặp khó khăn.</li>
+            <li>Một doanh nghiệp có thể thu thập hàng triệu giao dịch, nhưng vẫn chưa hiểu vì sao khách hàng rời đi.</li>
+          </ul>
+          <div class="key-box"><span class="box-title">Vấn đề chính</span> Câu hỏi ngày nay là làm thế nào để biến dữ liệu thành hiểu biết có thể dùng được.</div>
+        </section>
+
+        <section>
+          <h2>Ổ cứng 10 TB mà không ai khai thác</h2>
+          <div class="question-box">
+            <div class="question-title">Điểm xuất phát của khoa học dữ liệu</div>
+            <div class="question-content">
+              <p>Nếu có một ổ cứng chứa 10 TB dữ liệu nhưng không ai biết cách khai thác, ổ cứng đó có giá trị gì?</p>
+            </div>
+          </div>
+          <p>Dữ liệu nằm im chưa trở thành thông tin, chưa trở thành tri thức, và chưa giúp ai ra quyết định. Giá trị xuất hiện khi có người đặt câu hỏi, kiểm tra chất lượng dữ liệu, rồi dùng bằng chứng để hành động.</p>
+        </section>
+
+        <section>
+          <h2>Ai học tốt hơn: sinh viên A hay sinh viên B?</h2>
+          <div class="two-col">
+            <div class="card-plain">
+              <p><strong>Sinh viên A</strong></p>
+              <p>Đăng nhập hệ thống LMS 100 lần trong một học kỳ.</p>
+            </div>
+            <div class="card-plain">
+              <p><strong>Sinh viên B</strong></p>
+              <p>Đăng nhập hệ thống LMS 10 lần trong cùng học kỳ.</p>
+            </div>
+          </div>
+          <div class="question-box">
+            <div class="question-title">Bình chọn</div>
+            <div class="question-content"><p>Nếu chỉ có hai con số này, các bạn chọn ai học tốt hơn? Các bạn dựa vào điều gì để chọn?</p></div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Khi có thêm ngữ cảnh, nhận định có thể đổi</h2>
+          <ul>
+            <li>Sinh viên A đăng nhập nhiều lần, nhưng chủ yếu chỉ xem lại trang chủ.</li>
+            <li>Sinh viên B tải tài liệu về máy, học khi không kết nối, và chỉ đăng nhập khi cần nộp bài.</li>
+            <li>Sinh viên A nộp bài muộn nhiều lần.</li>
+            <li>Sinh viên B hoàn thành mọi bài tập đúng hạn.</li>
+          </ul>
+          <div class="key-box"><span class="box-title">Câu hỏi</span> Các bạn có đổi người được chọn không? Số lần đăng nhập đang đo điều gì, và chưa đo được điều gì?</div>
+        </section>
+
+        <section class="fit">
+          <h2>Tính hợp lệ cấu trúc</h2>
+          <p><span class="keyword">Tính hợp lệ cấu trúc</span> (Tiếng Anh: Construct validity) là mức độ mà một phép đo thật sự phản ánh khái niệm ta muốn đo. Nếu chỉ số đo được lệch khỏi khái niệm đó, kết luận rút ra từ dữ liệu cũng dễ bị sai.</p>
+          <table class="compact-table">
+            <thead><tr><th>Thứ ta đo được</th><th>Thứ ta thật sự muốn biết</th></tr></thead>
+            <tbody>
+              <tr><td>Số lần đăng nhập LMS</td><td>Sinh viên học tập nghiêm túc đến mức nào</td></tr>
+              <tr><td>Số giờ ngồi trước máy tính</td><td>Công việc có năng suất hay không</td></tr>
+              <tr><td>Số lượt xem một nội dung</td><td>Người xem có hài lòng hay không</td></tr>
+              <tr><td>Điểm thi</td><td>Năng lực đầy đủ của một người</td></tr>
+            </tbody>
+          </table>
+          <div class="warn-box"><span class="box-title">Ghi nhớ</span> Ta thường không đo trực tiếp được điều mình quan tâm. Ta đo những đại lượng đại diện cho điều đó, nên phải kiểm tra đại lượng ấy có phù hợp hay không.</div>
+        </section>
+      </section>
+
+      <section>
+        <section>
+          <h1><span class="text-light">2.</span><br>Tháp DIKW</h1>
+          <p class="text-light">Data, Information, Knowledge, Wisdom</p>
+        </section>
+
+        <section>
+          <h2>Dữ liệu không tự giải thích mọi chuyện</h2>
+          <p>Một bảng điểm có thể chứa hàng nghìn con số, nhưng bảng điểm không tự giải thích vì sao một số sinh viên học kém. Một camera có thể ghi hàng triệu khung hình, nhưng camera không tự nói giao thông đang gặp vấn đề ở đâu.</p>
+          <p>Mô hình <span class="keyword">DIKW</span> là một khung tư duy trong khoa học thông tin và quản trị tri thức. Khung này giúp đi từ chỗ biết điều gì đang xảy ra, đến hiểu vì sao điều đó xảy ra, rồi biết nên làm gì.</p>
+          <div class="layer-grid">
+            <div class="layer data"><b>Data · Dữ liệu</b><span>Ta quan sát được gì?</span></div>
+            <div class="layer info"><b>Information · Thông tin</b><span>Điều gì đang xảy ra?</span></div>
+            <div class="layer know"><b>Knowledge · Tri thức</b><span>Vì sao lại như vậy?</span></div>
+            <div class="layer wise"><b>Wisdom · Trí tuệ</b><span>Ta nên làm gì?</span></div>
+          </div>
+        </section>
+
+        <section class="fit">
+          <h2>Tháp DIKW</h2>
+          <div class="two-col dikw-web">
+            <figure class="fig">
+              <img src="img/bai08/dikw.svg" alt="Tháp DIKW: Data ở đáy rộng nhất, rồi Information, Knowledge, và Wisdom ở đỉnh nhỏ nhất">
+              <figcaption class="caption">Longlivetheux, Wikimedia Commons, CC BY-SA 4.0.</figcaption>
+            </figure>
+            <div class="key-box">
+              <span class="box-title">Hình dạng tháp</span>
+              <p>Tháp có đáy rộng và hẹp dần về phía đỉnh. Ta đọc tháp từ dưới lên. Mỗi tầng phía trên nhỏ hơn tầng ngay dưới nó.</p>
+              <ol>
+                <li><strong>Data · Dữ liệu</strong>: tầng đáy, rộng nhất. Đây là những gì quan sát được.</li>
+                <li><strong>Information · Thông tin</strong>: tầng kế trên, hẹp hơn đáy. Dữ liệu đã được đặt vào ngữ cảnh.</li>
+                <li><strong>Knowledge · Tri thức</strong>: tầng tiếp theo, hẹp hơn nữa. Ta hiểu vì sao và làm thế nào.</li>
+                <li><strong>Wisdom · Trí tuệ</strong>: đỉnh tháp, nhỏ nhất. Ta biết nên làm gì.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Data: những gì hệ thống ghi lại được</h2>
+          <p>Mỗi ngày, hệ thống LMS của nhà trường có thể lưu các bản ghi sau:</p>
+          <ul>
+            <li>Sinh viên nào đăng nhập, và đăng nhập lúc nào.</li>
+            <li>Sinh viên đã mở tài liệu nào.</li>
+            <li>Sinh viên đã nộp bài hay chưa, và điểm bài tập là bao nhiêu.</li>
+            <li>Sinh viên đã tham gia buổi học nào.</li>
+          </ul>
+          <div class="key-box"><span class="box-title">Tầng dữ liệu</span> Đây là những dấu vết quan sát được. Ở bước này, dữ liệu chưa được tổ chức để trả lời một câu hỏi cụ thể.</div>
+        </section>
+
+        <section class="fit">
+          <h2>Dữ liệu không nhất thiết phải là các con số</h2>
+          <div class="two-col two-col--wide-left">
+            <figure class="fig">
+              <img src="img/lec04/social-network.png" alt="Đồ thị mạng quan hệ" style="max-height:250px">
+              <figcaption class="caption">Một đồ thị quan hệ cũng là dữ liệu. Martin Grandjean, CC BY-SA 3.0.</figcaption>
+            </figure>
+            <ul>
+              <li>Một ảnh X-quang là dữ liệu.</li>
+              <li>Một đoạn âm thanh là dữ liệu.</li>
+              <li>Một bình luận trên mạng xã hội là dữ liệu.</li>
+              <li>Một tọa độ GPS là dữ liệu.</li>
+              <li>Một giao dịch ngân hàng là dữ liệu.</li>
+              <li>Một đồ thị bạn bè cũng là dữ liệu.</li>
+            </ul>
+          </div>
+          <p>Khoa học dữ liệu làm việc với văn bản, hình ảnh, video, âm thanh, dữ liệu cảm biến và dữ liệu không gian. Công việc này rộng hơn việc xử lý một bảng Excel.</p>
+        </section>
+
+        <section class="fit observe-slide">
+          <h2>Giới hạn quan sát</h2>
+          <div class="two-col two-col--wide-left">
+            <figure class="fig">
+              <img src="img/bai08/blind-men-elephant.jpg" alt="Những người quan sát voi: mỗi người chỉ chạm một phần nên kết luận khác nhau">
+              <figcaption class="caption">Mỗi người chỉ chạm một phần của con voi, nên mỗi người kết luận khác nhau. Ảnh: Speaking of Research, 2017.</figcaption>
+            </figure>
+            <ul>
+              <li>Người sờ tai nghĩ đó là cái quạt. Người sờ đuôi nghĩ đó là sợi dây. Mỗi kết luận chỉ dựa trên phần đã quan sát được.</li>
+              <li>Nếu camera đặt ở cổng trường, dữ liệu đó không cho biết sinh viên có vào thư viện hay không. Hệ thống LMS cũng không ghi đủ việc học ngoài hệ thống.</li>
+            </ul>
+          </div>
+          <div class="warn-box"><span class="box-title">Giới hạn quan sát</span> Dữ liệu phản ánh cách ta đo thế giới. Dữ liệu không tự chứa toàn bộ thế giới.</div>
+        </section>
+
+        <section class="fit">
+          <h2>Năm thuật ngữ về chất lượng dữ liệu</h2>
+          <table class="compact-table term-table">
+            <thead><tr><th>Thuật ngữ tiếng Việt</th><th>Thuật ngữ</th><th>Câu hỏi cần đặt ra</th><th>Ví dụ</th></tr></thead>
+            <tbody>
+              <tr><td>Nguồn gốc dữ liệu</td><td><span class="keyword">Data provenance</span></td><td>Dữ liệu đến từ đâu, và đã đi qua những bước xử lý nào?</td><td>Điểm lấy từ hệ thống giáo vụ, hay từ bảng tính do trợ giảng tự tổng hợp?</td></tr>
+              <tr><td>Chất lượng dữ liệu</td><td><span class="keyword">Data quality</span></td><td>Dữ liệu đã đủ đúng, đủ đầy đủ và đủ kịp thời cho câu hỏi đang xét chưa?</td><td>Điểm bị ghi nhầm từ hệ 10 sang hệ 4.</td></tr>
+              <tr><td>Dữ liệu thiếu</td><td><span class="keyword">Missing data</span></td><td>Ô trống nghĩa là chưa đo, hay đã đo nhưng bị mất?</td><td>Sinh viên không nộp bài, nên ô điểm để trống.</td></tr>
+              <tr><td>Sai số đo</td><td><span class="keyword">Measurement error</span></td><td>Sai số đến từ dụng cụ, người ghi, hay từ hệ thống?</td><td>Máy điểm danh ghi sai giờ sinh viên vào lớp.</td></tr>
+              <tr><td>Thiên lệch mẫu</td><td><span class="keyword">Sampling bias</span></td><td>Mẫu dữ liệu có đại diện cho nhóm mà ta muốn kết luận không?</td><td>Chỉ khảo sát sinh viên đang dùng LMS thường xuyên.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="fit">
+          <h2>Information: khi dữ liệu bắt đầu kể một câu chuyện</h2>
+          <p>Nếu có 100.000 bản ghi hoạt động học tập, việc đọc từng dòng gần như không giúp hiểu điều gì đang xảy ra. Khi tổng hợp dữ liệu và đặt vào ngữ cảnh của lớp học, ta có thể thấy:</p>
+          <ul>
+            <li>18% sinh viên chưa nộp bài tập.</li>
+            <li>Điểm trung bình của lớp là 6,8.</li>
+            <li>Tỷ lệ hoàn thành bài tập giảm dần theo từng tuần.</li>
+            <li>Một số học phần có tỷ lệ bỏ học cao hơn các học phần khác.</li>
+          </ul>
+          <div class="key-box"><span class="box-title">Tầng thông tin</span> Ở tầng này, dữ liệu đã được tổ chức và đặt trong ngữ cảnh. Câu hỏi chính là: điều gì đang xảy ra?</div>
+        </section>
+
+        <section class="fit">
+          <h2>Hạn chế của thông tin</h2>
+          <figure class="fig">
+            <img src="img/bai08/two-class-means.svg" alt="Hai lớp cùng trung bình 7 nhưng phân bố khác nhau" style="max-height:210px">
+            <figcaption class="caption">Lớp A gồm các điểm 7, 7, 7, 7, 7, 7, 7. Lớp B gồm các điểm 2, 3, 5, 7, 9, 11, 12. Cả hai lớp đều có trung bình bằng 7.</figcaption>
+          </figure>
+          <p>Với lớp B, cần hỏi thêm về phân bố điểm, độ phân tán, và việc thang điểm có hợp lệ hay không. Từ đây, ta thấy vai trò của trung vị (<span class="keyword">median</span>), phương sai (<span class="keyword">variance</span>), độ lệch chuẩn (<span class="keyword">standard deviation</span>) và trực quan hóa dữ liệu.</p>
+          <div class="key-box"><span class="box-title">Information chưa đủ</span> Biết điều gì đang diễn ra vẫn chưa trả lời được vì sao điều đó diễn ra.</div>
+        </section>
+
+        <section class="fit">
+          <h2>Knowledge: tìm quy luật và lời giải thích</h2>
+          <p>Giả sử ta thấy sinh viên hoàn thành ít bài tập thường có điểm cuối kỳ thấp hơn. Đây là một phát hiện đáng chú ý. Câu hỏi tiếp theo là: vì sao lại như vậy?</p>
+          <ul>
+            <li>Sinh viên có thể chưa hiểu kiến thức.</li>
+            <li>Sinh viên có thể không đủ thời gian vì phải đi làm thêm.</li>
+            <li>Sinh viên có thể đang gặp vấn đề cá nhân.</li>
+            <li>Sinh viên có thể chưa biết cách dùng hệ thống.</li>
+            <li>Bài tập có thể quá khó hoặc chưa phù hợp với người học.</li>
+          </ul>
+          <div class="warn-box"><span class="box-title">Phát hiện thống kê</span> Một mối quan hệ trong dữ liệu là điểm bắt đầu của quá trình nghiên cứu. Đó chưa phải kết luận cuối cùng.</div>
+        </section>
+
+        <section>
+          <h2>Ba loại quan hệ</h2>
+          <table class="compact-table term-table">
+            <thead><tr><th>Thuật ngữ tiếng Việt</th><th>Khái niệm</th><th>Câu hỏi</th><th>Ví dụ trong học tập</th></tr></thead>
+            <tbody>
+              <tr><td>Tương quan</td><td><span class="keyword">Correlation</span></td><td>Hai biến đi cùng nhau ở mức nào?</td><td>Nộp bài thấp thường đi cùng điểm thấp.</td></tr>
+              <tr><td>Dự báo</td><td><span class="keyword">Prediction</span></td><td>Ta có đoán được kết quả sắp tới không?</td><td>Từ tuần thứ tư, sinh viên nào có nguy cơ không hoàn thành học phần?</td></tr>
+              <tr><td>Nhân quả</td><td><span class="keyword">Causation</span></td><td>Nếu can thiệp vào A, B có thay đổi không?</td><td>Buổi hỗ trợ học tập có làm kết quả tốt hơn không?</td></tr>
+            </tbody>
+          </table>
+          <div class="key-box"><span class="box-title">Tầng tri thức</span> Ở tầng tri thức, ta cần hiểu cấu trúc dữ liệu, các giả định đang dùng, và giới hạn của lời giải thích.</div>
+        </section>
+
+        <section class="fit">
+          <h2>Simpson’s Paradox qua dữ liệu tuyển sinh Berkeley năm 1973</h2>
+          <div class="two-col two-col--wide-left">
+            <figure class="fig">
+              <img src="img/bai08/berkeley-rates.svg" alt="Tỷ lệ nhận hồ sơ Berkeley 1973: nam 44 phần trăm, nữ 35 phần trăm" style="max-height:280px">
+              <figcaption class="caption">Số liệu tổng hợp lấy từ Bickel, Hammel và O’Connell, 1975.</figcaption>
+            </figure>
+            <div>
+              <p>Khi nhìn toàn trường, tỷ lệ được nhận của nam cao hơn tỷ lệ được nhận của nữ. Khi tách riêng từng khoa, bức tranh trở nên khác: nam và nữ nộp hồ sơ vào các khoa khác nhau, và mỗi khoa có tỷ lệ nhận khác nhau.</p>
+              <p>Cả hai cách tính đều có thể đúng về mặt số học, nhưng chúng kể hai câu chuyện khác nhau.</p>
+            </div>
+          </div>
+          <p class="source">Nguồn: <a href="https://www.science.org/doi/10.1126/science.187.4175.398" target="_blank" rel="noopener">Bickel, Hammel, O’Connell, Science, 1975</a> · <a href="https://discovery.cs.illinois.edu/learn/Basics-of-Data-Science-with-Python/Simpsons-Paradox/" target="_blank" rel="noopener">UIUC Data Science Discovery, Simpson’s Paradox</a>.</p>
+        </section>
+
+        <section class="fit confound-slide">
+          <h2>Biến gây nhiễu</h2>
+          <div class="two-col two-col--wide-left">
+            <figure class="fig">
+              <img src="img/bai08/confounding-variable.jpg" alt="Biến gây nhiễu: nắng nóng làm tăng cả doanh số kem và số vụ cá mập tấn công">
+              <figcaption class="caption">Nắng nóng làm tăng cả doanh số kem và số vụ cá mập tấn công, nên hai biến này trông như có quan hệ với nhau. Anne Helmenstine, Science Notes, 2020.</figcaption>
+            </figure>
+            <div>
+              <p>Một biến thứ ba có thể làm thay đổi cách ta đọc mối quan hệ giữa hai biến. Trong nghiên cứu, biến đó được gọi là <span class="keyword">confounding variable</span>, hay biến gây nhiễu.</p>
+              <div class="question-box">
+                <div class="question-title">Tranh luận</div>
+                <div class="question-content"><p>Nếu sinh viên học trực tuyến có điểm thấp hơn sinh viên học trực tiếp, ta đã kết luận được rằng học trực tuyến kém hiệu quả hơn chưa?</p></div>
+              </div>
+            </div>
+          </div>
+          <p class="source">Gợi ý: cần xem ngành học, nền tảng kiến thức, điều kiện học tập, cách đánh giá, và việc ai đã chọn hình thức học nào. Nguồn ảnh: <a href="https://sciencenotes.org/what-is-a-confounding-variable-definition-and-examples/" target="_blank" rel="noopener">Science Notes — Confounding Variable</a>.</p>
+        </section>
+
+        <section class="fit">
+          <h2>Phân biệt ba loại biến</h2>
+          <p>Khi đọc quan hệ giữa biến X và biến Y, cần phân biệt ba loại biến thứ ba sau.</p>
+          <table class="compact-table term-table third-var-table">
+            <thead>
+              <tr>
+                <th>Thuật ngữ tiếng Việt</th>
+                <th>Thuật ngữ</th>
+                <th>Vai trò</th>
+                <th>Ví dụ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Biến gây nhiễu</td>
+                <td><span class="keyword">Confounding variable</span></td>
+                <td>Ảnh hưởng cả X và Y, nhưng không nằm trên đường đi nhân quả từ X đến Y. Nếu bỏ qua biến này, ta dễ thấy một quan hệ giả.</td>
+                <td>Nắng nóng làm tăng cả doanh số kem và số vụ cá mập tấn công.</td>
+              </tr>
+              <tr>
+                <td>Biến trung gian</td>
+                <td><span class="keyword">Mediating variable</span></td>
+                <td>Nằm trên đường đi nhân quả X → M → Y, và giải thích cơ chế tác động.</td>
+                <td>Buổi hỗ trợ làm tăng thời gian làm bài, rồi thời gian làm bài giúp điểm cao hơn.</td>
+              </tr>
+              <tr>
+                <td>Biến điều tiết</td>
+                <td><span class="keyword">Moderating variable</span></td>
+                <td>Làm thay đổi độ mạnh, độ yếu hoặc chiều hướng của một quan hệ đã có.</td>
+                <td>Cùng một buổi hỗ trợ có thể giúp sinh viên năm nhất nhiều hơn sinh viên năm cuối.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="fit">
+          <h2>5 kỹ thuật nâng cao</h2>
+          <table class="compact-table term-table tech-table">
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Thuật ngữ tiếng Việt</th>
+                <th>Thuật ngữ</th>
+                <th>Kỹ thuật này dùng để làm gì</th>
+                <th>Công cụ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Kiểm định giả thuyết</td>
+                <td><span class="keyword">Hypothesis testing</span></td>
+                <td>Dùng dữ liệu để kiểm tra một giả thuyết.</td>
+                <td>Kiểm định t, kiểm định χ², p-value</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Suy luận thống kê</td>
+                <td><span class="keyword">Statistical inference</span></td>
+                <td>Từ một mẫu, suy ra điều gì về tổng thể, đồng thời nói rõ mức bất định.</td>
+                <td>Khoảng tin cậy, bootstrap</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Phân tích hồi quy</td>
+                <td><span class="keyword">Regression analysis</span></td>
+                <td>Mô tả mối quan hệ giữa các biến.</td>
+                <td>Hồi quy tuyến tính, hồi quy logistic</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Suy luận nhân quả</td>
+                <td><span class="keyword">Causal inference</span></td>
+                <td>Hỏi về tác động của một can thiệp, chứ không chỉ về mối quan hệ.</td>
+                <td>A/B testing, biến công cụ</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Thiết kế thí nghiệm</td>
+                <td><span class="keyword">Experimental design</span></td>
+                <td>Thiết kế cách thu thập bằng chứng trước khi kết luận.</td>
+                <td>Phân nhóm ngẫu nhiên, A/B testing</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="fit">
+          <h2>Wisdom: biết nên làm gì với những gì đã biết</h2>
+          <p>Giả sử ta đã thấy rằng sinh viên nộp ít bài và thường xuyên vắng học có nguy cơ không hoàn thành học phần cao hơn. Đó là tri thức. Câu hỏi tiếp theo là: nhà trường nên làm gì?</p>
+          <ul>
+            <li>Gửi cảnh báo sớm cho sinh viên và giảng viên.</li>
+            <li>Tổ chức các buổi hỗ trợ học tập.</li>
+            <li>Điều chỉnh cách hướng dẫn bài tập.</li>
+            <li>Bố trí cố vấn học tập cho những trường hợp cần hỗ trợ.</li>
+            <li>Cung cấp thêm tài liệu phù hợp.</li>
+          </ul>
+          <div class="key-box"><span class="box-title">Tầng trí tuệ</span> Trí tuệ ở đây là chọn hành động phù hợp với hoàn cảnh thật, với nguồn lực hiện có và với người sẽ chịu tác động.</div>
+        </section>
+
+        <section class="fit">
+          <h2>Khi có 500 người cần giúp, nhưng chỉ hỗ trợ được 30 người</h2>
+          <div class="question-box">
+            <div class="question-title">Quyết định trong giới hạn nguồn lực</div>
+            <div class="question-content">
+              <p>Hệ thống cảnh báo 500 sinh viên có nguy cơ. Nhà trường chỉ tư vấn được cho 30 người. Các bạn sẽ ưu tiên thế nào?</p>
+            </div>
+          </div>
+          <ul>
+            <li>Có thể ưu tiên những trường hợp có nguy cơ cao nhất, đồng thời xem mức độ khó khăn, nguyên nhân và khả năng hỗ trợ thật sự.</li>
+            <li>Nếu cảnh báo sai, sinh viên có thể bị áp lực hoặc bị đánh giá không công bằng.</li>
+          </ul>
+          <div class="warn-box"><span class="box-title">Một quyết định tốt</span> Cần dữ liệu và mô hình đáng tin, đồng thời cần hiểu hoàn cảnh của người sẽ bị ảnh hưởng bởi quyết định đó.</div>
+        </section>
+
+        <section>
+          <h2>DIKW có phải một quy luật tuyệt đối không?</h2>
+          <p><span class="keyword">DIKW</span> là một mô hình khái niệm. Mô hình này giúp phân biệt dữ liệu, thông tin, tri thức và trí tuệ. Các nhà nghiên cứu vẫn chưa thống nhất về định nghĩa của từng tầng, và về cách đi từ tầng này sang tầng khác.</p>
+          <ul>
+            <li>Jennifer Rowley (2007) đọc lại nhiều tài liệu về DIKW và thấy rằng chưa có cách hiểu chung về quá trình chuyển giữa các tầng.</li>
+            <li>Martin Frické (2009) phê bình các giả định đứng sau hình ảnh “tháp tri thức”.</li>
+          </ul>
+          <p class="source">Nguồn: <a href="https://doi.org/10.1177/0165551506070706" target="_blank" rel="noopener">Rowley, Journal of Information Science, 2007</a> · <a href="https://doi.org/10.1177/0165551508094050" target="_blank" rel="noopener">Frické, Journal of Information Science, 2009</a>.</p>
+        </section>
+
+        <section class="fit">
+          <h2>Tri thức và dữ liệu</h2>
+          <div class="question-box">
+            <div class="question-title">Câu hỏi tranh luận</div>
+            <div class="question-content"><p>Theo các bạn, tri thức luôn xuất hiện sau dữ liệu, hay đôi khi tri thức có trước rồi mới dẫn tới việc thu thập dữ liệu?</p></div>
+          </div>
+          <p>Một nhà vật lý có thể xây dựng giả thuyết từ lý thuyết và tri thức sẵn có, rồi mới thiết kế thí nghiệm để thu thập dữ liệu kiểm chứng. Vì vậy, tri thức và dữ liệu không phải lúc nào cũng được tạo ra theo một chiều duy nhất.</p>
+          <div class="good-box"><span class="box-title">Cách dùng DIKW</span> Hãy dùng DIKW như một chiếc la bàn để hiểu giá trị mình muốn tạo ra. Để tạo ra giá trị đó trong một dự án thật, ta cần một phương pháp làm việc rõ ràng.</div>
+        </section>
+      </section>
+
+      <section>
+        <section>
+          <h1><span class="text-light">3.</span><br>Vòng đời dự án<br>khoa học dữ liệu</h1>
+          <p class="text-light">CRISP-DM giúp tổ chức các bước từ hiểu bài toán đến triển khai, theo dõi và nhìn lại cả dự án.</p>
+        </section>
+
+        <section>
+          <h2>Một dự án khoa học dữ liệu bắt đầu từ đâu?</h2>
+          <p>Ban giám hiệu nói rằng nhà trường muốn dùng AI để giảm tỷ lệ sinh viên không hoàn thành học phần.</p>
+          <div class="question-box">
+            <div class="question-title">Việc đầu tiên</div>
+            <div class="question-content"><p>Nếu các bạn là người làm khoa học dữ liệu, việc đầu tiên là mở Python và gọi thư viện mô hình, hay là làm một việc khác?</p></div>
+          </div>
+          <div class="key-box"><span class="box-title">Việc đầu tiên</span> Cần hiểu vấn đề trước. Nếu mở thư viện quá sớm, nhóm rất dễ giải rất tốt một bài toán không đúng với nhu cầu thật.</div>
+        </section>
+
+        <section>
+          <h2>Câu hỏi sai và câu hỏi đúng khi bắt đầu dự án</h2>
+          <div class="compare">
+            <div class="bad">
+              <p><strong>Câu hỏi đến quá sớm</strong></p>
+              <p>Tôi nên dùng thuật toán nào?</p>
+            </div>
+            <div class="goodish">
+              <p><strong>Câu hỏi cần đặt trước</strong></p>
+              <p>Tôi đang giải quyết vấn đề gì, và tôi cần bằng chứng nào để trả lời vấn đề đó?</p>
+            </div>
+          </div>
+          <div class="warn-box"><span class="box-title">Một kiểu thất bại thường gặp</span> Nếu bài toán bị hiểu sai, một thuật toán rất tốt vẫn dẫn tới kết quả không dùng được.</div>
+        </section>
+
+        <section class="fit crisp-intro">
+          <h2>CRISP-DM: khái niệm và lịch sử</h2>
+          <div class="two-col two-col--wide-right">
+            <figure class="fig">
+              <img src="img/bai08/crisp-dm.png" alt="Sơ đồ vòng đời CRISP-DM với sáu giai đoạn xoay quanh dữ liệu">
+              <figcaption class="caption">Sơ đồ quy trình CRISP-DM. Kenneth Jensen, Wikimedia Commons, CC BY-SA 3.0.</figcaption>
+            </figure>
+            <div>
+              <p><span class="keyword">CRISP-DM</span> là quy trình chuẩn liên ngành cho khai phá dữ liệu, viết tắt của <em>Cross-Industry Standard Process for Data Mining</em>. Đây là mô hình mở, dùng để tổ chức dự án từ lúc hiểu bài toán đến lúc đưa kết quả vào sử dụng.</p>
+              <ul>
+                <li><strong>1996:</strong> Daimler-Benz, ISL và NCR đề xuất một quy trình chung, không phụ thuộc ngành hay phần mềm.</li>
+                <li><strong>1997:</strong> nhóm hợp tác được lập với tài trợ của Ủy ban châu Âu. OHRA thử nghiệm mô hình trong lĩnh vực bảo hiểm.</li>
+                <li><strong>2000:</strong> Chapman và cộng sự công bố <em>CRISP-DM 1.0</em>, bản tham chiếu vẫn dùng đến nay.</li>
+              </ul>
+              <div class="key-box"><span class="box-title">CRISP-DM dùng để làm gì</span> CRISP-DM không chọn hộ thuật toán. Mô hình này cho biết dự án cần làm những việc gì, và khi nào được quay lại bước trước.</div>
+              <p class="source">Nguồn: <a href="https://public.dhe.ibm.com/software/analytics/spss/documentation/modeler/14.2/en/CRISP-DM.pdf" target="_blank" rel="noopener">Chapman et al., CRISP-DM 1.0, 2000</a>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="fit">
+          <h2>Sáu giai đoạn CRISP-DM</h2>
+          <table class="compact-table phase-table">
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Giai đoạn</th>
+                <th>Việc cần làm</th>
+                <th>Kết quả cần có</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><span class="keyword">Business Understanding</span><span class="vi-name">Hiểu bài toán</span></td>
+                <td>Làm rõ mục tiêu của tổ chức, đánh giá nguồn lực và ràng buộc, chuyển mục tiêu đó thành bài toán dữ liệu, rồi lập kế hoạch dự án.</td>
+                <td>Mục tiêu nghiệp vụ, tiêu chí thành công, và kế hoạch thực hiện.</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><span class="keyword">Data Understanding</span><span class="vi-name">Hiểu dữ liệu</span></td>
+                <td>Thu thập dữ liệu ban đầu, mô tả dữ liệu, khám phá dữ liệu, và kiểm tra chất lượng dữ liệu.</td>
+                <td>Báo cáo mô tả dữ liệu, phát hiện ban đầu, và báo cáo chất lượng dữ liệu.</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><span class="keyword">Data Preparation</span><span class="vi-name">Chuẩn bị dữ liệu</span></td>
+                <td>Chọn bảng, bản ghi và thuộc tính; làm sạch dữ liệu; tạo thuộc tính mới; tích hợp nhiều nguồn; định dạng lại dữ liệu cho bước mô hình hóa.</td>
+                <td>Tập dữ liệu cuối cùng sẵn sàng cho mô hình, kèm mô tả tập dữ liệu đó.</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><span class="keyword">Modeling</span><span class="vi-name">Xây dựng mô hình</span></td>
+                <td>Chọn kỹ thuật mô hình hóa, thiết kế cách kiểm tra, xây dựng mô hình, rồi hiệu chỉnh tham số.</td>
+                <td>Mô hình, thiết lập tham số, mô tả mô hình, và đánh giá kỹ thuật của mô hình.</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><span class="keyword">Evaluation</span><span class="vi-name">Đánh giá</span></td>
+                <td>Đối chiếu kết quả với mục tiêu nghiệp vụ, xem lại toàn bộ quy trình, rồi quyết định bước tiếp theo.</td>
+                <td>Đánh giá theo tiêu chí thành công, danh sách hành động, và quyết định triển khai hay làm lại.</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><span class="keyword">Deployment</span><span class="vi-name">Triển khai</span></td>
+                <td>Lập kế hoạch đưa kết quả vào sử dụng, lập kế hoạch theo dõi và bảo trì, viết báo cáo cuối, rồi nhìn lại bài học của dự án.</td>
+                <td>Kế hoạch triển khai, kế hoạch giám sát, báo cáo cuối, và tài liệu kinh nghiệm.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="source">Nguồn: <a href="https://public.dhe.ibm.com/software/analytics/spss/documentation/modeler/14.2/en/CRISP-DM.pdf" target="_blank" rel="noopener">Chapman et al., CRISP-DM 1.0, 2000</a>. Thứ tự các giai đoạn không cứng nhắc: nhóm có thể quay lại bước trước khi dữ liệu hoặc bài toán thay đổi.</p>
+        </section>
+
+        <section>
+          <h2>Business Understanding: hiểu vấn đề trước khi hiểu dữ liệu</h2>
+          <p>Nhà trường muốn giảm tỷ lệ sinh viên không hoàn thành học phần. Trước khi tìm dữ liệu, cần hỏi tiếp:</p>
+          <ul>
+            <li>Tỷ lệ hiện tại là bao nhiêu, học phần nào đang gặp vấn đề, và nhóm sinh viên nào thường gặp khó khăn?</li>
+            <li>Nhà trường muốn dự báo sớm, hay muốn tìm nguyên nhân?</li>
+            <li>Nhà trường có thể can thiệp bằng những nguồn lực nào?</li>
+            <li>Thành công của dự án sẽ được đo bằng chỉ số nào?</li>
+          </ul>
+          <p class="source">CRISP-DM đặt giai đoạn này ở đầu dự án: hiểu mục tiêu của tổ chức, chuyển mục tiêu đó thành bài toán dữ liệu, rồi lập kế hoạch thực hiện. <a href="https://public.dhe.ibm.com/software/analytics/spss/documentation/modeler/14.2/en/CRISP-DM.pdf" target="_blank" rel="noopener">CRISP-DM 1.0</a>.</p>
+        </section>
+
+        <section class="fit">
+          <h2>Bốn nhiệm vụ chính của Business Understanding</h2>
+          <table class="compact-table bu-table">
+            <thead>
+              <tr>
+                <th>Nhiệm vụ</th>
+                <th>Chi tiết công việc</th>
+                <th>Đầu ra (Deliverables)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Xác định mục tiêu kinh doanh<span class="en-name">Determine Business Objectives</span></td>
+                <td>
+                  <ul>
+                    <li>Tìm hiểu bối cảnh hiện tại của doanh nghiệp.</li>
+                    <li>Xác định vấn đề cốt lõi cần giải quyết.</li>
+                    <li>Đặt ra tiêu chí thành công về mặt kinh doanh (KPIs).</li>
+                  </ul>
+                </td>
+                <td>
+                  <ul>
+                    <li>Bối cảnh doanh nghiệp (Background).</li>
+                    <li>Mục tiêu kinh doanh (Business Objectives).</li>
+                    <li>Tiêu chí thành công kinh doanh (Business Success Criteria).</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td>2. Đánh giá tình hình hiện tại<span class="en-name">Assess Situation</span></td>
+                <td>
+                  <ul>
+                    <li>Kiểm kê nguồn lực: nhân sự, dữ liệu, hạ tầng phần cứng và phần mềm.</li>
+                    <li>Liệt kê các yêu cầu, giả định và ràng buộc về thời gian, ngân sách, pháp lý và bảo mật.</li>
+                    <li>Đánh giá rủi ro và lên phương án dự phòng.</li>
+                  </ul>
+                </td>
+                <td>
+                  <ul>
+                    <li>Danh mục nguồn lực (Inventory of Resources).</li>
+                    <li>Yêu cầu, giả định và ràng buộc.</li>
+                    <li>Rủi ro và phương án dự phòng.</li>
+                    <li>Phân tích chi phí – lợi ích (Cost-Benefit Analysis).</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td>3. Xác định mục tiêu khai phá dữ liệu<span class="en-name">Determine Data Mining Goals</span></td>
+                <td>
+                  <ul>
+                    <li>Dịch mục tiêu kinh doanh sang mục tiêu kỹ thuật. Ví dụ: “Giảm tỷ lệ rời bỏ” thành “Dự đoán xác suất khách hàng rời bỏ trong 30 ngày tới”.</li>
+                    <li>Đặt ra tiêu chí thành công về mặt kỹ thuật, chẳng hạn độ chính xác, F1-score, hoặc độ trễ phản hồi.</li>
+                  </ul>
+                </td>
+                <td>
+                  <ul>
+                    <li>Mục tiêu kỹ thuật (Data Mining Goals).</li>
+                    <li>Tiêu chí thành công kỹ thuật (Data Mining Success Criteria).</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td>4. Lập kế hoạch dự án<span class="en-name">Produce Project Plan</span></td>
+                <td>
+                  <ul>
+                    <li>Chia nhỏ dự án thành các giai đoạn với mốc thời gian cụ thể.</li>
+                    <li>Phân công nhân sự và lựa chọn bộ công cụ, kỹ thuật dự kiến cho từng giai đoạn.</li>
+                  </ul>
+                </td>
+                <td>
+                  <ul>
+                    <li>Kế hoạch dự án chi tiết (Project Plan).</li>
+                    <li>Đánh giá sơ bộ về công cụ và kỹ thuật.</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="source">Nguồn: <a href="https://public.dhe.ibm.com/software/analytics/spss/documentation/modeler/14.2/en/CRISP-DM.pdf" target="_blank" rel="noopener">Chapman et al., CRISP-DM 1.0, 2000</a>.</p>
+        </section>
+
+        <section>
+          <h2>Ba mức khai thác dữ liệu</h2>
+          <table class="compact-table">
+            <thead><tr><th>Loại câu hỏi</th><th>Nội dung câu hỏi</th><th>Ví dụ</th></tr></thead>
+            <tbody>
+              <tr><td><span class="keyword">Descriptive</span></td><td>Điều gì đang xảy ra?</td><td>Tỷ lệ trượt môn của từng lớp là bao nhiêu?</td></tr>
+              <tr><td><span class="keyword">Predictive</span></td><td>Điều gì có thể xảy ra?</td><td>Sinh viên nào có nguy cơ trượt môn?</td></tr>
+              <tr><td><span class="keyword">Prescriptive</span></td><td>Ta nên làm gì?</td><td>Nên đề xuất hoạt động hỗ trợ nào cho từng nhóm?</td></tr>
+            </tbody>
+          </table>
+          <div class="good-box"><span class="box-title">Không phải dự án nào cũng cần AI</span> Có những việc chỉ cần thống kê mô tả là đủ. Machine learning nên được dùng khi bài toán thật sự cần đến nó.</div>
+        </section>
+
+        <section>
+          <h2>Data Understanding: dữ liệu đến từ đâu?</h2>
+          <div class="question-box">
+            <div class="question-title">Sinh viên đề xuất</div>
+            <div class="question-content"><p>Nếu xây dựng mô hình dự báo nguy cơ không hoàn thành học phần, các bạn nghĩ cần những dữ liệu gì?</p></div>
+          </div>
+          <ul>
+            <li>Thông tin học phần, điểm bài tập và điểm giữa kỳ.</li>
+            <li>Lịch sử nộp bài, tỷ lệ chuyên cần và hoạt động trên LMS.</li>
+            <li>Kết quả học tập của sinh viên ở các học phần trước.</li>
+          </ul>
+          <div class="key-box"><span class="box-title">Câu hỏi quan trọng hơn danh sách dữ liệu</span> Những dữ liệu này có thật sự tồn tại không, và nhóm dự án có quyền sử dụng chúng không?</div>
+        </section>
+
+        <section class="fit">
+          <h2>Bốn nhiệm vụ chính của Data Understanding</h2>
+          <table class="compact-table bu-table du-table">
+            <thead>
+              <tr>
+                <th>Nhiệm vụ</th>
+                <th>Chi tiết công việc</th>
+                <th>Đầu ra (Deliverables)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Thu thập dữ liệu ban đầu<span class="en-name">Collect Initial Data</span></td>
+                <td>Kết nối, trích xuất và nạp dữ liệu từ các nguồn như cơ sở dữ liệu, file CSV hoặc API vào môi trường phân tích.</td>
+                <td>Báo cáo thu thập dữ liệu ban đầu, kèm mô tả nguồn gốc dữ liệu (Initial Data Collection Report).</td>
+              </tr>
+              <tr>
+                <td>2. Mô tả dữ liệu<span class="en-name">Describe Data</span></td>
+                <td>Kiểm tra các đặc tính bề mặt như số lượng dòng và cột, kiểu dữ liệu số, chuỗi hoặc thời gian, định dạng lưu trữ, và giải thích ý nghĩa từng biến.</td>
+                <td>Báo cáo mô tả dữ liệu (Data Description Report).</td>
+              </tr>
+              <tr>
+                <td>3. Khám phá dữ liệu<span class="en-name">Explore Data</span></td>
+                <td>Dùng truy vấn, thống kê mô tả và biểu đồ như histogram, scatter plot, box plot để kiểm tra phân phối, tương quan giữa các biến và tìm kiếm quy luật.</td>
+                <td>Báo cáo khám phá dữ liệu (Data Exploration Report).</td>
+              </tr>
+              <tr>
+                <td>4. Xác minh chất lượng dữ liệu<span class="en-name">Verify Data Quality</span></td>
+                <td>Lập danh sách các vấn đề về dữ liệu, chẳng hạn tỷ lệ giá trị rỗng, bản ghi trùng lặp, mâu thuẫn logic giữa các cột, rồi đánh giá mức độ ảnh hưởng của chúng.</td>
+                <td>Báo cáo chất lượng dữ liệu (Data Quality Report).</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="source">Nguồn: <a href="https://public.dhe.ibm.com/software/analytics/spss/documentation/modeler/14.2/en/CRISP-DM.pdf" target="_blank" rel="noopener">Chapman et al., CRISP-DM 1.0, 2000</a>.</p>
+        </section>
+
+        <section class="fit">
+          <h2>Sự quan trọng của dữ liệu</h2>
+          <p>Nhiều dự án thất bại vì dữ liệu không tiếp cận được, chất lượng chưa đủ, hoặc dữ liệu không khớp với mục tiêu. Thuật toán yếu chỉ là một trong nhiều nguyên nhân.</p>
+          <ul>
+            <li>Việc thu thập và làm sạch dữ liệu có thể tốn nhiều thời gian hơn việc xây dựng mô hình.</li>
+            <li>Người làm dữ liệu cần làm việc với chuyên gia lĩnh vực, quản trị hệ thống, người quản lý dữ liệu và người dùng cuối.</li>
+          </ul>
+          <div class="good-box"><span class="box-title">Người làm khoa học dữ liệu giỏi</span> Cần biết lập trình, đồng thời cần biết đặt câu hỏi cho những người hiểu nghiệp vụ.</div>
+        </section>
+
+        <section>
+          <h2>Data Preparation: bước ít hào nhoáng nhưng rất quan trọng</h2>
+          <table class="compact-table">
+            <thead><tr><th>Sinh viên</th><th>Chuyên cần</th><th>Bài tập</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td>90%</td><td>10/10</td></tr>
+              <tr><td>B</td><td>110%</td><td>8/10</td></tr>
+              <tr><td>C</td><td>Thiếu dữ liệu</td><td>6/10</td></tr>
+              <tr><td>D</td><td>75%</td><td>6/10</td></tr>
+              <tr><td>D</td><td>75%</td><td>6/10</td></tr>
+            </tbody>
+          </table>
+          <div class="question-box">
+            <div class="question-title">Có gì bất thường trong bảng này?</div>
+            <div class="question-content"><p>Tỷ lệ chuyên cần 110% là không hợp lệ. Một ô bị thiếu. Một bản ghi của sinh viên D bị lặp. Nếu đưa thẳng bảng này vào mô hình, mô hình sẽ học từ dữ liệu sai.</p></div>
+          </div>
+        </section>
+
+        <section class="fit">
+          <h2>Năm công việc trong xử lý dữ liệu</h2>
+          <table class="compact-table term-table prep-table">
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Thuật ngữ tiếng Việt</th>
+                <th>Thuật ngữ</th>
+                <th>Chi tiết công việc</th>
+                <th>Ví dụ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Làm sạch dữ liệu</td>
+                <td><span class="keyword">Cleaning</span></td>
+                <td>Sửa hoặc loại các giá trị sai, thiếu hoặc bị trùng, để bảng dữ liệu phản ánh đúng thực tế.</td>
+                <td>Tỷ lệ chuyên cần 110% là giá trị không hợp lệ; một ô điểm bị thiếu; một bản ghi của sinh viên D bị lặp.</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Tích hợp dữ liệu</td>
+                <td><span class="keyword">Integration</span></td>
+                <td>Ghép nhiều nguồn dữ liệu về cùng một đơn vị phân tích, sao cho mỗi dòng nói về cùng một đối tượng.</td>
+                <td>Ghép điểm bài tập, chuyên cần và hoạt động trên LMS theo cùng một mã sinh viên.</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Biến đổi dữ liệu</td>
+                <td><span class="keyword">Transformation</span></td>
+                <td>Đổi đơn vị, thang đo hoặc dạng biểu diễn của biến, để các giá trị so sánh được với nhau.</td>
+                <td>Đổi điểm từ thang 10 sang thang 100, hoặc đổi ngày nộp bài thành số ngày nộp trễ.</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Tạo đặc trưng</td>
+                <td><span class="keyword">Feature engineering</span></td>
+                <td>Tạo thêm thuộc tính mới có nghĩa với bài toán, từ những biến đã có.</td>
+                <td>Tính tỷ lệ nộp bài đúng hạn từ số bài đã nộp và hạn nộp của từng bài.</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Lựa chọn thuộc tính</td>
+                <td><span class="keyword">Selection</span></td>
+                <td>Chọn những thuộc tính sẽ dùng cho phân tích hoặc mô hình, và loại những thuộc tính gây hại hoặc không được phép dùng.</td>
+                <td>Giữ tỷ lệ chuyên cần và điểm bài tập; loại điểm cuối kỳ nếu mục tiêu là dự báo từ tuần thứ tư.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="fit gigo-slide">
+          <h2>GIGO: Garbage In, Garbage Out</h2>
+          <div class="two-col">
+            <figure class="fig">
+              <img src="img/bai08/gigo.png" alt="Minh họa GIGO: đưa rác vào máy tính thì kết quả in ra cũng là rác">
+              <figcaption class="caption">Đưa rác vào máy tính thì kết quả đi ra cũng là rác. D. Wardell, GraphicImprov.</figcaption>
+            </figure>
+            <div>
+              <p><span class="keyword">GIGO</span> là viết tắt của <span class="keyword">Garbage In, Garbage Out</span>, nghĩa là rác vào thì rác ra. Nếu dữ liệu đầu vào sai, thiếu, trùng hoặc không phù hợp với bài toán, kết quả phân tích và mô hình cũng dễ sai theo.</p>
+              <ul>
+                <li>Máy tính chỉ xử lý những gì được đưa vào. Thuật toán mạnh không tự biến dữ liệu xấu thành kết luận đáng tin.</li>
+                <li>Ví dụ: nếu bảng điểm có chuyên cần 110%, ô thiếu và bản ghi trùng mà vẫn đưa vào mô hình, mô hình sẽ học từ dữ liệu sai.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="warn-box"><span class="box-title">Ghi nhớ</span> Trước khi chọn thuật toán, cần kiểm tra và làm sạch dữ liệu. Kết quả đẹp trên máy tính vẫn có thể vô nghĩa nếu đầu vào đã sai.</div>
+          <p class="source">Nguồn: <a href="https://en.wikipedia.org/wiki/Garbage_in,_garbage_out" target="_blank" rel="noopener">Wikipedia, Garbage in, garbage out</a> · Ảnh: <a href="https://www.graphicimprov.ca/garbage-in-garbage-out/" target="_blank" rel="noopener">D. Wardell, GraphicImprov</a>.</p>
+        </section>
+
+        <section class="fit">
+          <h2>Data leakage</h2>
+          <p><span class="keyword">Data leakage</span> (Tiếng Việt: rò rỉ dữ liệu) là hiện tượng mô hình được huấn luyện hoặc đánh giá bằng thông tin mà tại thời điểm cần ra quyết định, thông tin đó chưa thể biết hoặc không được phép dùng. Khi đó, kết quả trên máy tính có thể rất tốt, nhưng không phản ánh năng lực thật của mô hình ngoài thực tế.</p>
+          <figure class="fig">
+            <img src="img/bai08/data-leakage.svg" alt="Trục thời gian: tuần 4 cần dự báo, điểm cuối kỳ chưa có" style="max-height:168px">
+            <figcaption class="caption">Nếu cần dự báo từ tuần thứ tư mà lại đưa điểm cuối kỳ vào dữ liệu huấn luyện, mô hình đang trả lời một câu hỏi chưa thể biết tại thời điểm đó.</figcaption>
+          </figure>
+          <div class="warn-box"><span class="box-title">Độ chính xác rất cao vẫn có thể vô nghĩa</span> Điều này xảy ra khi thuộc tính chỉ xuất hiện sau thời điểm cần ra quyết định. Kết quả đẹp trên máy tính sẽ không dùng được ngoài thực tế.</div>
+          <p class="source">Nguồn: <a href="https://developers.google.com/machine-learning/guides/rules-of-ml" target="_blank" rel="noopener">Google, Rules of Machine Learning</a> · <a href="https://docs.cloud.google.com/architecture/guidelines-for-developing-high-quality-ml-solutions" target="_blank" rel="noopener">Google Cloud, guidelines for high-quality ML solutions</a>.</p>
+        </section>
+
+        <section>
+          <h2>EDA: hãy để dữ liệu trả lời trước khi chọn thuật toán</h2>
+          <p>Trước khi chọn Random Forest, mạng nơ-ron hay một thuật toán khác, người làm dữ liệu nên hỏi chính tập dữ liệu. Random Forest là mô hình gồm nhiều cây quyết định; buổi này chỉ cần biết tên gọi đó.</p>
+          <ul>
+            <li>Các giá trị phân bố như thế nào?</li>
+            <li>Có điểm bất thường nào không?</li>
+            <li>Các biến liên hệ với nhau ra sao?</li>
+            <li>Có nhóm nào khác biệt rõ so với phần còn lại không?</li>
+            <li>Có xu hướng thay đổi theo thời gian không?</li>
+          </ul>
+          <p><span class="keyword">EDA</span> là viết tắt của exploratory data analysis, tức phân tích khám phá dữ liệu. Đây là bước để hiểu dữ liệu trước khi xây mô hình.</p>
+        </section>
+
+        <section>
+          <h2>Năm cách đặt câu hỏi cho dữ liệu bằng hình</h2>
+          <table class="compact-table">
+            <thead><tr><th>Phương pháp</th><th>Câu hỏi mà hình giúp trả lời</th></tr></thead>
+            <tbody>
+              <tr><td>Histogram</td><td>Các giá trị phân bố ra sao?</td></tr>
+              <tr><td>Boxplot</td><td>Có giá trị ngoại lệ hay không?</td></tr>
+              <tr><td>Scatter plot</td><td>Hai biến quan hệ với nhau như thế nào?</td></tr>
+              <tr><td>Correlation matrix</td><td>Những biến nào thường đi cùng nhau?</td></tr>
+              <tr><td>Group comparison</td><td>Các nhóm khác nhau ở điểm nào?</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="fit">
+          <h2>Anscombe’s Quartet năm 1973</h2>
+          <figure class="fig">
+            <img src="img/bai08/anscombe.svg" alt="Bốn tập Anscombe với thống kê gần giống nhưng hình khác nhau" style="max-height:360px">
+            <figcaption class="caption">Số liệu của Anscombe (1973). Trung bình, phương sai, tương quan và đường hồi quy của bốn tập gần như trùng nhau.</figcaption>
+          </figure>
+          <div class="key-box"><span class="box-title">Đừng chỉ tin các số tổng hợp</span> Bốn tập dữ liệu có thống kê gần giống nhau nhưng hình dạng rất khác. Vì vậy, luôn cần trực quan hóa dữ liệu trước khi kết luận.</div>
+          <p class="source">Nguồn: <a href="https://www.jstor.org/stable/2682899" target="_blank" rel="noopener">Anscombe, Graphs in Statistical Analysis, The American Statistician, 1973</a>.</p>
+        </section>
+
+        <section>
+          <h2>Modeling: chọn phương pháp theo loại bài toán</h2>
+          <table class="compact-table">
+            <thead><tr><th>Họ bài toán</th><th>Đầu ra cần tìm</th><th>Ví dụ trong học tập</th></tr></thead>
+            <tbody>
+              <tr><td><span class="keyword">Regression</span></td><td>Một giá trị liên tục</td><td>Dự báo điểm thi của sinh viên.</td></tr>
+              <tr><td><span class="keyword">Classification</span></td><td>Một nhãn hoặc một lớp</td><td>Sinh viên có nguy cơ không hoàn thành học phần hay không.</td></tr>
+              <tr><td><span class="keyword">Clustering</span></td><td>Các nhóm chưa biết trước</td><td>Tìm các nhóm sinh viên có hành vi học tập tương đồng.</td></tr>
+              <tr><td><span class="keyword">Forecasting</span></td><td>Giá trị thay đổi theo thời gian</td><td>Dự báo số sinh viên cần hỗ trợ trong các tuần tới.</td></tr>
+            </tbody>
+          </table>
+          <p class="text-light">Trong buổi này, các bạn cần nhận diện loại bài toán. Công thức của từng thuật toán sẽ được học ở các bài sau.</p>
+        </section>
+
+        <section>
+          <h2>Vì sao không dùng deep learning cho mọi bài toán?</h2>
+          <ul>
+            <li>Một thuật toán phức tạp hơn không bảo đảm cho kết quả tốt hơn.</li>
+            <li>Với vài trăm dòng dữ liệu dạng bảng, hồi quy logistic hoặc cây quyết định có thể hợp lý hơn, dễ giải thích hơn và dễ triển khai hơn.</li>
+            <li>Phương pháp cần được chọn theo bài toán, dữ liệu hiện có, tài nguyên tính toán và yêu cầu giải thích kết quả.</li>
+          </ul>
+          <div class="key-box"><span class="box-title">Mô hình phục vụ câu hỏi</span> Mục tiêu là trả lời đúng câu hỏi của dự án. Việc dùng mô hình phức tạp chỉ có ý nghĩa khi nó giúp trả lời câu hỏi đó tốt hơn.</div>
+        </section>
+
+        <section class="fit">
+          <h2>Evaluation: khi độ chính xác 95% vẫn chưa đủ để kết luận</h2>
+          <div class="question-box">
+            <div class="question-title">Mô hình 95% có tốt không?</div>
+            <div class="question-content"><p>Một mô hình dự báo sinh viên không hoàn thành học phần đạt accuracy 95%. Các bạn có kết luận ngay rằng mô hình này tốt không?</p></div>
+          </div>
+          <p>Giả sử có 1.000 sinh viên, trong đó 950 người hoàn thành học phần và 50 người không hoàn thành. Nếu một mô hình luôn dự báo rằng mọi người đều hoàn thành, accuracy của mô hình đó là bao nhiêu?</p>
+          <div class="warn-box"><span class="box-title">Accuracy bằng 95%</span> Mô hình này vẫn không phát hiện được sinh viên nào đang gặp nguy cơ. Vì vậy, accuracy cao chưa đủ để nói mô hình hữu ích.</div>
+        </section>
+
+        <section class="fit">
+          <h2>Khi một lớp chiếm đa số, accuracy dễ gây hiểu nhầm</h2>
+          <figure class="fig">
+            <img src="img/bai08/confusion-matrix.svg" alt="Ma trận nhầm lẫn của mô hình luôn dự báo hoàn thành" style="max-height:300px">
+            <figcaption class="caption">Ví dụ giảng dạy với 950 sinh viên hoàn thành và 50 sinh viên không hoàn thành. Accuracy cao, nhưng recall của lớp nguy cơ bằng 0.</figcaption>
+          </figure>
+          <p><span class="keyword">Confusion matrix</span> tách kết quả đúng và sai theo từng lớp. <span class="keyword">Precision</span> cho biết trong các cảnh báo, bao nhiêu cảnh báo là đúng. <span class="keyword">Recall</span> cho biết trong các trường hợp thật sự cần hỗ trợ, mô hình tìm ra được bao nhiêu. <span class="keyword">F1-score</span> kết hợp hai chỉ số đó thành một số.</p>
+        </section>
+
+        <section class="fit">
+          <h2>Ba cách đưa kết quả đến người sử dụng</h2>
+          <div class="two-col two-col--wide-left">
+            <figure class="fig">
+              <img src="img/lec01/dashboard.png" alt="Dashboard doanh thu quán cà phê" style="max-height:260px">
+              <figcaption class="caption">Dashboard là một dạng triển khai: người dùng theo dõi số liệu rồi hành động. Hình lấy từ bài 1.</figcaption>
+            </figure>
+            <ol>
+              <li><strong>Báo cáo</strong>: gửi kết quả phân tích cho ban giám hiệu để họ nắm tình hình.</li>
+              <li><strong>Dashboard</strong>: giúp giảng viên theo dõi những trường hợp cần hỗ trợ.</li>
+              <li><strong>Ứng dụng hoặc API</strong>: tích hợp mô hình vào hệ thống quản lý học tập để cảnh báo được tạo tự động. API là cách để các phần mềm trao đổi dữ liệu với nhau.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section>
+          <h2>Khoa học dữ liệu cần đi cùng kỹ nghệ phần mềm</h2>
+          <p>Một mô hình chạy tốt trên máy tính cá nhân chưa chắc chạy tốt trên hệ thống thật của nhà trường. Khi đưa vào sử dụng, cần quan tâm đến:</p>
+          <ul>
+            <li>Khả năng xử lý nhiều yêu cầu cùng lúc và thời gian phản hồi.</li>
+            <li>Bảo mật dữ liệu và cách cập nhật dữ liệu mới.</li>
+            <li>Ghi nhật ký hệ thống và theo dõi chất lượng theo thời gian.</li>
+            <li>Cách triển khai phiên bản mới và cách quay lại phiên bản cũ khi có sự cố.</li>
+          </ul>
+          <p>Đây là chỗ khoa học dữ liệu gặp kỹ nghệ phần mềm và <span class="keyword">MLOps</span>, tức quy trình đưa mô hình vào vận hành rồi duy trì mô hình đó theo thời gian.</p>
+        </section>
+
+        <section class="fit">
+          <h2>Monitoring: mô hình có thể trở nên lỗi thời</h2>
+          <p>Một mô hình dự báo kết quả học tập năm 2024 chạy tốt. Đến năm 2026, nhà trường chuyển sang học kết hợp, sinh viên dùng nhiều nền tảng khác nhau, và cách đánh giá cũng thay đổi. Mô hình cũ còn chính xác không?</p>
+          <div class="key-box"><span class="box-title">Chưa thể biết</span> Muốn trả lời, cần đánh giá lại mô hình trên dữ liệu mới.</div>
+          <ul>
+            <li><span class="keyword">Data drift</span>: phân bố của dữ liệu đầu vào đã thay đổi so với lúc huấn luyện.</li>
+            <li><span class="keyword">Concept drift</span>: quan hệ giữa dữ liệu đầu vào và kết quả cần dự báo đã thay đổi.</li>
+            <li><span class="keyword">Model degradation</span>: chất lượng dự báo của mô hình giảm dần theo thời gian.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Cùng một chỉ số, ý nghĩa có thể đã đổi</h2>
+          <p>Trước đây, việc đăng nhập LMS thường xuyên có thể là dấu hiệu sinh viên học tập tích cực. Khi sinh viên chuyển sang học trên một ứng dụng khác, số lần đăng nhập LMS giảm đi không còn nghĩa là sinh viên học kém hơn.</p>
+          <div class="warn-box"><span class="box-title">Khi dữ liệu đổi, cách hiểu dữ liệu cũng phải đổi</span> Một đặc trưng từng hữu ích có thể trở thành tín hiệu gây hiểu nhầm nếu bối cảnh sử dụng đã thay đổi.</div>
+          <p class="source">Nguồn: <a href="https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring" target="_blank" rel="noopener">Google Machine Learning Crash Course, Monitoring ML systems</a>.</p>
+        </section>
+
+        <section>
+          <h2>Vòng phản hồi: một dự án khoa học dữ liệu không kết thúc sau lần chạy đầu</h2>
+          <p>Giả sử mô hình cảnh báo 50 sinh viên có nguy cơ. Sau 8 tuần hỗ trợ, nhà trường thấy:</p>
+          <ul>
+            <li>30 sinh viên đã cải thiện kết quả học tập.</li>
+            <li>10 sinh viên vẫn đang gặp khó khăn.</li>
+            <li>10 sinh viên không tham gia chương trình hỗ trợ.</li>
+          </ul>
+          <p>Lúc này nhóm đã có dữ liệu mới, và cũng có những câu hỏi mới: hình thức hỗ trợ nào hiệu quả, sinh viên nào cần hỗ trợ riêng, thời điểm nào nên can thiệp, và có nên điều chỉnh mô hình hay không.</p>
+        </section>
+
+        <section>
+          <h2>Quyết định của chu kỳ trước trở thành dữ liệu của chu kỳ sau</h2>
+          <figure class="fig">
+            <img src="img/bai08/lifecycle-loop.svg" alt="Vòng từ Data tới Wisdom, quyết định, rồi dữ liệu mới" style="max-height:240px">
+            <figcaption class="caption">Theo tư duy vòng đời, quyết định hôm nay sẽ tạo ra dấu vết để lần phân tích sau kiểm tra lại.</figcaption>
+          </figure>
+          <p class="source">Tham khảo thêm: <a href="https://www.thoughtworks.com/insights/articles/intelligent-enterprise-series-cd4ml" target="_blank" rel="noopener">Thoughtworks, Continuous Delivery for Machine Learning</a>.</p>
+        </section>
+
+        <section>
+          <h2>Dự báo được rủi ro chưa chứng minh được biện pháp hỗ trợ có hiệu quả</h2>
+          <p>Nếu mô hình dự báo sinh viên A có nguy cơ trượt môn, điều đó chưa chứng minh rằng một biện pháp hỗ trợ cụ thể sẽ giúp sinh viên A cải thiện.</p>
+          <ul>
+            <li>Cần thử một chương trình hỗ trợ trên một nhóm sinh viên.</li>
+            <li>Cần so sánh với một nhóm phù hợp không nhận chương trình đó.</li>
+            <li>Cần đo sự thay đổi của kết quả học tập.</li>
+            <li>Cần kiểm soát các yếu tố gây nhiễu có thể làm lệch kết luận.</li>
+          </ul>
+          <p>Đây là chỗ khoa học dữ liệu gặp thiết kế thí nghiệm, <span class="keyword">A/B testing</span> và suy luận nhân quả.</p>
+        </section>
+
+        <section>
+          <h2>Nhìn lại toàn bộ hành trình của một dự án</h2>
+          <ol>
+            <li>Dự án bắt đầu từ một vấn đề thực tế cần giải quyết.</li>
+            <li>Nhóm tìm hiểu vấn đề và xác định dữ liệu cần thu thập.</li>
+            <li>Từ dữ liệu, nhóm khám phá và tạo ra thông tin.</li>
+            <li>Từ thông tin, nhóm phân tích, kiểm chứng và tìm ra tri thức.</li>
+            <li>Từ tri thức, nhóm hỗ trợ con người đưa ra quyết định.</li>
+            <li>Sau đó, nhóm theo dõi tác động của quyết định và thu thập dữ liệu mới.</li>
+          </ol>
+        </section>
+
+        <section class="fit">
+          <h2>Liên hệ tháp tri thức DIKW với vòng đời dự án KHDL CRISP-DM</h2>
+          <ul class="map-questions">
+            <li>DIKW trả lời: Dự án đang tạo ra giá trị tri thức ở cấp độ nào?</li>
+            <li>CRISP-DM trả lời: Nhóm dự án cần thực hiện những công việc nào để tạo ra giá trị đó?</li>
+          </ul>
+          <table class="crisp-dikw-table">
+            <thead>
+              <tr>
+                <th>CRISP-DM</th>
+                <th>Đóng góp vào DIKW</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="wise">
+                <td>1. Business Understanding</td>
+                <td><b>WISDOM – Định hướng</b><span>Xác định quyết định cần hỗ trợ, mục tiêu và giá trị mong muốn.</span></td>
+              </tr>
+              <tr class="info">
+                <td>2. Data Understanding</td>
+                <td><b>DATA → INFORMATION</b><span>Thu thập, mô tả, khám phá và diễn giải dữ liệu.</span></td>
+              </tr>
+              <tr class="info">
+                <td>3. Data Preparation</td>
+                <td><b>DATA → INFORMATION</b><span>Làm sạch, tích hợp, chuyển đổi và tạo thuộc tính.</span></td>
+              </tr>
+              <tr class="know">
+                <td>4. Modeling</td>
+                <td><b>INFORMATION → KNOWLEDGE</b><span>Tìm quy luật, kiểm định giả thuyết, xây dựng mô hình.</span></td>
+              </tr>
+              <tr class="know">
+                <td>5. Evaluation</td>
+                <td><b>KNOWLEDGE → WISDOM</b><span>Kiểm tra tri thức có đáng tin và hữu ích để quyết định không.</span></td>
+              </tr>
+              <tr class="loop">
+                <td>6. Deployment</td>
+                <td><b>WISDOM → ACTION</b><span>Chuyển kết quả thành hành động, theo dõi và tạo dữ liệu mới.</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>Bốn nhận xét trước khi kết thúc phần lý thuyết</h2>
+          <div class="fact-grid">
+            <div class="fact"><b>1. Dữ liệu lớn chưa phải dữ liệu tốt</b><span>Một tỷ bản ghi vẫn có thể bị lệch nặng. Một nghìn bản ghi được thu thập và thiết kế tốt đôi khi trả lời đúng câu hỏi hơn.</span></div>
+            <div class="fact"><b>2. Mô hình phức tạp hơn chưa chắc thông minh hơn</b><span>Một mô hình có hàng triệu tham số không tự động tốt hơn một mô hình tuyến tính. Còn phải xem khả năng tổng quát hóa, độ tin cậy, chi phí và khả năng giải thích.</span></div>
+            <div class="fact"><b>3. Có những câu hỏi mà dữ liệu quan sát không tự trả lời được</b><span>Nếu khách nhận phiếu giảm giá mua nhiều hơn, điều đó chưa chứng minh phiếu giảm giá đã làm họ mua nhiều hơn.</span></div>
+            <div class="fact"><b>4. Một hệ thống chạy tốt vẫn có thể gây hại</b><span>Nếu mô hình tuyển dụng học từ dữ liệu lịch sử đã lệch, hệ thống có thể tiếp tục tái tạo sự lệch đó. Đây là vấn đề của AI có trách nhiệm và tính công bằng của thuật toán.</span></div>
+          </div>
+          <div class="question-box">
+            <div class="question-title">Các bạn sẽ chọn thế nào?</div>
+            <div class="question-content"><p>Khi phải chọn, các bạn ưu tiên một tập dữ liệu thật lớn, hay một tập dữ liệu đại diện cho câu hỏi đang cần trả lời?</p></div>
+          </div>
+        </section>
+
+        <section class="fit">
+          <h2>Bảy câu hỏi khi nhận một dự án khoa học dữ liệu</h2>
+          <div class="q7-grid">
+            <div class="q7"><b>1.</b><span>Tôi đang giải quyết vấn đề gì?</span></div>
+            <div class="q7"><b>2.</b><span>Ai là người cần kết quả của dự án này?</span></div>
+            <div class="q7"><b>3.</b><span>Tôi cần những dữ liệu gì, và dữ liệu đó đến từ đâu?</span></div>
+            <div class="q7"><b>4.</b><span>Dữ liệu có đáng tin và có đại diện cho nhóm cần kết luận không?</span></div>
+            <div class="q7"><b>5.</b><span>Tôi cần tìm ra thông tin và tri thức gì?</span></div>
+            <div class="q7"><b>6.</b><span>Tôi sẽ kiểm chứng kết quả bằng cách nào?</span></div>
+            <div class="q7"><b>7.</b><span>Kết quả này có thể thay đổi quyết định hoặc hành động nào?</span></div>
+          </div>
+          <div class="good-box"><span class="box-title">Nền tảng tư duy</span> Nếu trả lời được bảy câu hỏi này, các bạn đã bắt đầu dự án từ đúng chỗ: hiểu vấn đề trước khi chọn công cụ.</div>
+        </section>
+      </section>
+
+      <section>
+        <section>
+          <h2>Lời kết</h2>
+          <p>Khoa học dữ liệu nằm ở chỗ giao nhau của toán học, thống kê, khoa học máy tính và nhiều lĩnh vực ứng dụng.</p>
+          <p>Ngành này bắt đầu từ sự tò mò trước một vấn đề thật. Người làm dữ liệu quan sát, đặt câu hỏi, thu thập bằng chứng, phân tích, kiểm chứng, rồi hỗ trợ việc ra quyết định.</p>
+          <div class="good-box"><span class="box-title">Người làm khoa học dữ liệu tốt</span> Là người chọn đúng vấn đề, đặt đúng câu hỏi, và dùng bằng chứng để tạo ra giá trị. Việc biết nhiều thuật toán chỉ hữu ích khi đi cùng ba việc đó.</div>
+        </section>
+
+        <section class="fit">
+          <h2>Tổng kết buổi 8</h2>
+          <ul>
+            <li><strong>DIKW</strong> là một chiếc la bàn để nhìn giá trị: từ dữ liệu đến thông tin, tri thức và cách hành động. Đây là khung tư duy, chưa phải một quy luật một chiều tuyệt đối.</li>
+            <li>Một chỉ số đo được chưa chắc đo đúng khái niệm ta quan tâm. Điểm trung bình và accuracy đều có thể khiến ta hiểu sai.</li>
+            <li><strong>CRISP-DM</strong> gồm sáu giai đoạn, đi theo vòng lặp, và bắt đầu từ việc hiểu bài toán.</li>
+            <li>Rò rỉ dữ liệu, mẫu lệch, chỉ số đánh giá sai, dữ liệu đổi theo thời gian và thiếu giám sát đều có thể làm một mô hình đẹp trên giấy thất bại ngoài thực tế.</li>
+            <li>Dự báo rủi ro khác với chứng minh một biện pháp can thiệp có hiệu quả. Dự án hoàn thành ở quyết định và tác động, rồi mở sang chu kỳ mới.</li>
+          </ul>
+        </section>
+
+        <section class="fit">
+          <h2>Học liệu tham khảo</h2>
+          <div class="portrait-row two tall" style="grid-template-columns:repeat(2,1fr)">
+            <figure>
+              <img src="img/bai08/books/veridical-data-science.jpg" alt="Bìa sách Veridical Data Science" style="height:270px;max-height:270px;width:auto">
+              <figcaption><b>Veridical Data Science</b>Bin Yu và Rebecca L. Barter, MIT Press, 2024. Sách hướng dẫn phân tích dữ liệu có trách nhiệm: dữ liệu chỉ là một xấp xỉ của thực tế, và kết quả cần được kiểm tra độ tin cậy trong suốt vòng đời dự án. Bản đọc mở tại <a href="https://vdsbook.com/" target="_blank" rel="noopener">vdsbook.com</a>. Bìa sách © MIT Press.</figcaption>
+            </figure>
+            <figure>
+              <img src="img/bai08/books/thinking-clearly-with-data.jpg" alt="Bìa sách Thinking Clearly with Data" style="height:270px;max-height:270px;width:auto">
+              <figcaption><b>Thinking Clearly with Data</b>Ethan Bueno de Mesquita và Anthony Fowler, Princeton University Press, 2021. Sách dạy cách suy nghĩ với dữ liệu: phân biệt tương quan với nhân quả, đọc thống kê một cách thận trọng, và dùng bằng chứng để hỗ trợ quyết định. Bìa sách © Princeton University Press, <a href="https://press.princeton.edu/books/paperback/9780691214351/thinking-clearly-with-data" target="_blank" rel="noopener">press.princeton.edu</a>.</figcaption>
+            </figure>
+          </div>
+          <p class="source">Nguồn: <a href="https://mitpress.mit.edu/9780262049191/veridical-data-science/" target="_blank" rel="noopener">MIT Press — Veridical Data Science</a> · <a href="https://vdsbook.com/" target="_blank" rel="noopener">bản đọc mở vdsbook.com</a> · <a href="https://press.princeton.edu/books/paperback/9780691214351/thinking-clearly-with-data" target="_blank" rel="noopener">Princeton University Press — Thinking Clearly with Data</a>. Ảnh bìa dùng với mục đích giới thiệu học liệu.</p>
+        </section>
+
+        <section class="fit">
+          <h2>Tài liệu tham khảo</h2>
+          <ul style="font-size:0.62em;line-height:1.35">
+            <li>Rowley (2007), <a href="https://doi.org/10.1177/0165551506070706" target="_blank" rel="noopener"><em>The Wisdom Hierarchy</em></a>, Journal of Information Science.</li>
+            <li>Frické (2009), <a href="https://doi.org/10.1177/0165551508094050" target="_blank" rel="noopener"><em>The Knowledge Pyramid: A Critique</em></a>, Journal of Information Science.</li>
+            <li>Chapman et al. (2000), <a href="https://public.dhe.ibm.com/software/analytics/spss/documentation/modeler/14.2/en/CRISP-DM.pdf" target="_blank" rel="noopener"><em>CRISP-DM 1.0</em></a>.</li>
+            <li>Schröer, Kruse, Gómez (2021), <a href="https://doi.org/10.1016/j.procs.2021.01.199" target="_blank" rel="noopener">tổng quan áp dụng CRISP-DM</a>, Procedia Computer Science.</li>
+            <li>Bickel, Hammel, O’Connell (1975), <a href="https://www.science.org/doi/10.1126/science.187.4175.398" target="_blank" rel="noopener">Berkeley admissions and sex bias</a>, Science.</li>
+            <li>Anscombe (1973), <a href="https://www.jstor.org/stable/2682899" target="_blank" rel="noopener"><em>Graphs in Statistical Analysis</em></a>.</li>
+            <li>Google, <a href="https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring" target="_blank" rel="noopener">Monitoring ML systems</a>.</li>
+            <li>Domo (2024), <a href="https://www.domo.com/learn/infographic/data-never-sleeps-12" target="_blank" rel="noopener"><em>Data Never Sleeps 12.0</em></a>.</li>
+            <li>IDC (2026), <a href="https://www.idc.com/resource-center/definitions/what-are-the-global-datasphere-and-global-storagesphere/" target="_blank" rel="noopener">Global DataSphere</a>.</li>
+            <li>ITU (2025), <a href="https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-traffic/" target="_blank" rel="noopener">Facts and Figures: Internet traffic</a>.</li>
+            <li>YouTube, <a href="https://blog.youtube/press/" target="_blank" rel="noopener">YouTube for Press</a>.</li>
+            <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Garbage_in,_garbage_out" target="_blank" rel="noopener">Garbage in, garbage out</a>.</li>
+          </ul>
+        </section>
+      </section>
+
+      <div class="footer">
+        Giới thiệu khoa học dữ liệu · Bài 8: DIKW và CRISP-DM
+      </div>
+    </div>
+  </div>
+
+  <script src="revealjs/dist/reveal.js"></script>
+  <script src="plugin/highlight/highlight.js"></script>
+  <script>
+    Reveal.initialize({
+      controlsLayout: "edges",
+      slideNumber: true,
+      hash: true,
+      hashOneBasedIndex: true,
+      plugins: [RevealHighlight],
+      width: 1100,
+      height: 700,
+      margin: 0.04
+    });
+  </script>
+</body>
+
+</html>

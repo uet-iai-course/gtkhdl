@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" role="img" aria-label="Tháp DIKW">
+  <rect width="920" height="520" fill="#ffffff"/>
+  <polygon points="460,28 620,148 300,148" fill="#FDF3E3" stroke="#E8890C" stroke-width="3"/>
+  <polygon points="300,148 620,148 700,268 220,268" fill="#EAF5EF" stroke="#2E8B57" stroke-width="3"/>
+  <polygon points="220,268 700,268 780,388 140,388" fill="#E4F2F5" stroke="#2A7291" stroke-width="3"/>
+  <polygon points="140,388 780,388 860,508 60,508" fill="#F3F2EC" stroke="#8A8A8A" stroke-width="3"/>
+  <text x="460" y="108" text-anchor="middle" font-family="Segoe UI, Arial" font-size="28" font-weight="700" fill="#8A5A08">WISDOM</text>
+  <text x="460" y="132" text-anchor="middle" font-family="Segoe UI, Arial" font-size="16" fill="#553582">Trí tuệ · nên làm gì?</text>
+  <text x="460" y="214" text-anchor="middle" font-family="Segoe UI, Arial" font-size="28" font-weight="700" fill="#1E6B40">KNOWLEDGE</text>
+  <text x="460" y="240" text-anchor="middle" font-family="Segoe UI, Arial" font-size="16" fill="#1E6B40">Tri thức · vì sao?</text>
+  <text x="460" y="334" text-anchor="middle" font-family="Segoe UI, Arial" font-size="28" font-weight="700" fill="#1F5F73">INFORMATION</text>
+  <text x="460" y="360" text-anchor="middle" font-family="Segoe UI, Arial" font-size="16" fill="#1F5F73">Thông tin · điều gì đang xảy ra?</text>
+  <text x="460" y="454" text-anchor="middle" font-family="Segoe UI, Arial" font-size="28" font-weight="700" fill="#333">DATA</text>
+  <text x="460" y="480" text-anchor="middle" font-family="Segoe UI, Arial" font-size="16" fill="#333">Dữ liệu · quan sát được gì?</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" role="img" aria-label="Vòng đời từ dữ liệu tới quyết định rồi dữ liệu mới">
+  <rect width="920" height="280" fill="#ffffff"/>
+  <g font-family="Segoe UI, Arial" font-size="15" font-weight="700">
+    <rect x="20" y="90" width="140" height="70" rx="10" fill="#F3F2EC" stroke="#8A8A8A" stroke-width="2"/>
+    <text x="90" y="132" text-anchor="middle" fill="#333">Data</text>
+    <rect x="190" y="90" width="150" height="70" rx="10" fill="#E4F2F5" stroke="#2A7291" stroke-width="2"/>
+    <text x="265" y="132" text-anchor="middle" fill="#2A7291">Information</text>
+    <rect x="370" y="90" width="150" height="70" rx="10" fill="#EAF5EF" stroke="#2E8B57" stroke-width="2"/>
+    <text x="445" y="132" text-anchor="middle" fill="#1E6B40">Knowledge</text>
+    <rect x="550" y="90" width="140" height="70" rx="10" fill="#FDF3E3" stroke="#E8890C" stroke-width="2"/>
+    <text x="620" y="132" text-anchor="middle" fill="#8A5A08">Wisdom</text>
+    <rect x="720" y="90" width="180" height="70" rx="10" fill="#F1EAFA" stroke="#6D4AA8" stroke-width="2"/>
+    <text x="810" y="122" text-anchor="middle" fill="#6D4AA8">Quyết định</text>
+    <text x="810" y="144" text-anchor="middle" fill="#6D4AA8" font-size="13">và theo dõi</text>
+  </g>
+  <g fill="#2A7291">
+    <polygon points="168,125 188,125 188,118 200,132 188,146 188,139 168,139"/>
+    <polygon points="348,125 368,125 368,118 380,132 368,146 368,139 348,139"/>
+    <polygon points="528,125 548,125 548,118 560,132 548,146 548,139 528,139"/>
+    <polygon points="698,125 718,125 718,118 730,132 718,146 718,139 698,139"/>
+  </g>
+  <path d="M810 160 C810 230 90 230 90 160" fill="none" stroke="#6D4AA8" stroke-width="2.5"/>
+  <polygon points="90,160 82,176 98,176" fill="#6D4AA8"/>
+  <text x="450" y="258" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" fill="#6D4AA8">Wisdom của chu kỳ trước trở thành Data của chu kỳ sau</text>
+</svg>

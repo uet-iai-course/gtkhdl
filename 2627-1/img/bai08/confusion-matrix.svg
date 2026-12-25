@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" role="img" aria-label="Ma trận nhầm lẫn ví dụ mất cân bằng lớp">
+  <rect width="860" height="360" fill="#ffffff"/>
+  <text x="20" y="32" font-family="Segoe UI, Arial" font-size="20" font-weight="700" fill="#222">Mô hình “ai cũng hoàn thành”: Accuracy 95%, Recall lớp nguy cơ = 0</text>
+  <g font-family="Segoe UI, Arial">
+    <text x="250" y="78" text-anchor="middle" font-size="15" fill="#444">Dự báo hoàn thành</text>
+    <text x="470" y="78" text-anchor="middle" font-size="15" fill="#444">Dự báo nguy cơ</text>
+    <text x="70" y="150" font-size="15" fill="#444">Thật sự</text>
+    <text x="70" y="172" font-size="15" fill="#444">hoàn thành</text>
+    <text x="70" y="250" font-size="15" fill="#444">Thật sự</text>
+    <text x="70" y="272" font-size="15" fill="#444">không hoàn thành</text>
+    <rect x="160" y="100" width="180" height="90" fill="#EAF5EF" stroke="#2E8B57" stroke-width="2"/>
+    <text x="250" y="142" text-anchor="middle" font-size="28" font-weight="700" fill="#1E6B40">950</text>
+    <text x="250" y="168" text-anchor="middle" font-size="14" fill="#1E6B40">đúng · true negative</text>
+    <rect x="360" y="100" width="180" height="90" fill="#F3F2EC" stroke="#8A8A8A" stroke-width="2"/>
+    <text x="450" y="142" text-anchor="middle" font-size="28" font-weight="700" fill="#333">0</text>
+    <text x="450" y="168" text-anchor="middle" font-size="14" fill="#333">false positive</text>
+    <rect x="160" y="210" width="180" height="90" fill="#FBEAEA" stroke="#E62727" stroke-width="2"/>
+    <text x="250" y="252" text-anchor="middle" font-size="28" font-weight="700" fill="#E62727">50</text>
+    <text x="250" y="278" text-anchor="middle" font-size="14" fill="#E62727">bỏ sót · false negative</text>
+    <rect x="360" y="210" width="180" height="90" fill="#F3F2EC" stroke="#8A8A8A" stroke-width="2"/>
+    <text x="450" y="252" text-anchor="middle" font-size="28" font-weight="700" fill="#333">0</text>
+    <text x="450" y="278" text-anchor="middle" font-size="14" fill="#333">true positive</text>
+    <text x="580" y="150" font-size="16" fill="#222">Accuracy = 950/1000 = 95%</text>
+    <text x="580" y="185" font-size="16" fill="#222">Recall lớp nguy cơ = 0/50 = 0</text>
+    <text x="580" y="220" font-size="16" fill="#222">Precision: không xác định</text>
+    <text x="580" y="255" font-size="16" fill="#222">vì mô hình không cảnh báo ai</text>
+  </g>
+</svg>

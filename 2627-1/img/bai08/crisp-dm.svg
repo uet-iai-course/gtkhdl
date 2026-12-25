@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-label="Sáu giai đoạn CRISP-DM">
+  <rect width="980" height="560" fill="#ffffff"/>
+  <circle cx="490" cy="280" r="78" fill="#F3F2EC" stroke="#6D4AA8" stroke-width="3"/>
+  <text x="490" y="272" text-anchor="middle" font-family="Segoe UI, Arial" font-size="18" font-weight="700" fill="#6D4AA8">CRISP-DM</text>
+  <text x="490" y="298" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" fill="#553582">vòng lặp, không phải</text>
+  <text x="490" y="316" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" fill="#553582">đường thẳng một chiều</text>
+  <g font-family="Segoe UI, Arial">
+    <rect x="360" y="28" width="260" height="78" rx="12" fill="#E4F2F5" stroke="#2A7291" stroke-width="2.5"/>
+    <text x="490" y="60" text-anchor="middle" font-size="18" font-weight="700" fill="#2A7291">1. Business Understanding</text>
+    <text x="490" y="84" text-anchor="middle" font-size="14" fill="#1F5F73">Hiểu bài toán và tiêu chí thành công</text>
+
+    <rect x="700" y="128" width="250" height="78" rx="12" fill="#E4F2F5" stroke="#2A7291" stroke-width="2.5"/>
+    <text x="825" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#2A7291">2. Data Understanding</text>
+    <text x="825" y="184" text-anchor="middle" font-size="14" fill="#1F5F73">Nguồn, chất lượng, quyền dùng</text>
+
+    <rect x="700" y="354" width="250" height="78" rx="12" fill="#FDF3E3" stroke="#E8890C" stroke-width="2.5"/>
+    <text x="825" y="386" text-anchor="middle" font-size="18" font-weight="700" fill="#8A5A08">3. Data Preparation</text>
+    <text x="825" y="410" text-anchor="middle" font-size="14" fill="#8A5A08">Làm sạch, tích hợp, tạo đặc trưng</text>
+
+    <rect x="360" y="454" width="260" height="78" rx="12" fill="#EAF5EF" stroke="#2E8B57" stroke-width="2.5"/>
+    <text x="490" y="486" text-anchor="middle" font-size="18" font-weight="700" fill="#1E6B40">4. Modeling</text>
+    <text x="490" y="510" text-anchor="middle" font-size="14" fill="#1E6B40">Chọn phương pháp theo bài toán</text>
+
+    <rect x="30" y="354" width="250" height="78" rx="12" fill="#EAF5EF" stroke="#2E8B57" stroke-width="2.5"/>
+    <text x="155" y="386" text-anchor="middle" font-size="18" font-weight="700" fill="#1E6B40">5. Evaluation</text>
+    <text x="155" y="410" text-anchor="middle" font-size="14" fill="#1E6B40">Metric khớp chi phí sai lầm</text>
+
+    <rect x="30" y="128" width="250" height="78" rx="12" fill="#F1EAFA" stroke="#6D4AA8" stroke-width="2.5"/>
+    <text x="155" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#6D4AA8">6. Deployment</text>
+    <text x="155" y="184" text-anchor="middle" font-size="14" fill="#553582">Đưa kết quả tới người dùng</text>
+  </g>
+  <path d="M490 106 C620 106 760 128 760 128" fill="none" stroke="#2A7291" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M825 206 C825 280 825 354 825 354" fill="none" stroke="#E8890C" stroke-width="2.5"/>
+  <path d="M700 393 C620 454 560 454 560 454" fill="none" stroke="#2E8B57" stroke-width="2.5"/>
+  <path d="M360 493 C250 493 155 432 155 432" fill="none" stroke="#2E8B57" stroke-width="2.5"/>
+  <path d="M155 354 C155 250 155 206 155 206" fill="none" stroke="#6D4AA8" stroke-width="2.5"/>
+  <path d="M280 167 C360 106 430 106 430 106" fill="none" stroke="#6D4AA8" stroke-width="2.5"/>
+  <path d="M200 393 C280 250 360 210 410 230" fill="none" stroke="#E62727" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="300" y="300" font-family="Segoe UI, Arial" font-size="13" fill="#E62727">quay lại khi dữ liệu hoặc bài toán đổi</text>
+</svg>

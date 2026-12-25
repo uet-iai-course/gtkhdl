@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" role="img" aria-label="Rò rỉ dữ liệu khi dùng điểm cuối kỳ để dự báo tuần 4">
+  <rect width="880" height="280" fill="#ffffff"/>
+  <text x="20" y="32" font-family="Segoe UI, Arial" font-size="20" font-weight="700" fill="#222">Data leakage: dùng thông tin chưa thể biết lúc ra quyết định</text>
+  <line x1="60" y1="150" x2="820" y2="150" stroke="#444" stroke-width="3"/>
+  <circle cx="140" cy="150" r="10" fill="#2A7291"/>
+  <circle cx="400" cy="150" r="10" fill="#E8890C"/>
+  <circle cx="740" cy="150" r="10" fill="#2E8B57"/>
+  <text x="140" y="190" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" fill="#222">Tuần 1</text>
+  <text x="400" y="190" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" fill="#222">Tuần 4 · cần dự báo</text>
+  <text x="740" y="190" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" fill="#222">Cuối kỳ · có điểm thi</text>
+  <rect x="300" y="70" width="200" height="50" rx="8" fill="#FDF3E3" stroke="#E8890C"/>
+  <text x="400" y="100" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#8A5A08">Chỉ được dùng dữ liệu tới đây</text>
+  <rect x="620" y="70" width="220" height="50" rx="8" fill="#FBEAEA" stroke="#E62727"/>
+  <text x="730" y="100" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#E62727">Điểm cuối kỳ chưa tồn tại</text>
+  <text x="20" y="250" font-family="Segoe UI, Arial" font-size="15" fill="#333">Nếu đưa điểm cuối kỳ vào mô hình tuần 4, độ chính xác có thể rất cao, nhưng câu trả lời ấy không dùng được.</text>
+</svg>
