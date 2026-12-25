@@ -1021,5 +1021,60 @@
   "date": "",
   "description": "Cartoon of garbage being fed into a computer and garbage coming out, illustrating Garbage In, Garbage Out",
   "bytes": 472702
+ },
+ "eda": {
+  "file": "eda.png",
+  "folder": "bai08",
+  "commons_title": "",
+  "page": "https://livephysics.com/infographics/statistics-exploratory-data-analysis/",
+  "artist": "LivePhysics",
+  "license": "CC BY-NC 4.0",
+  "date": "",
+  "description": "EDA infographic: look at raw data with a magnifying glass, then summarize, visualize, and question before modeling",
+  "bytes": 1119098
+ },
+ "data-drift": {
+  "file": "data-drift.png",
+  "folder": "bai08",
+  "commons_title": "",
+  "page": "https://doi.org/10.3390/info15120786",
+  "artist": "Gurgen Hovakimyan and Jorge Miguel Bravo",
+  "license": "CC BY 4.0",
+  "date": "2024",
+  "description": "Original data distribution versus virtual drift: input clusters shift while the class boundary stays the same",
+  "bytes": 590235
+ },
+ "concept-drift": {
+  "file": "concept-drift.png",
+  "folder": "bai08",
+  "commons_title": "",
+  "page": "https://doi.org/10.3390/info15120786",
+  "artist": "Gurgen Hovakimyan and Jorge Miguel Bravo",
+  "license": "CC BY 4.0",
+  "date": "2024",
+  "description": "Original data distribution versus real drift: the relationship between inputs and labels changes",
+  "bytes": 620307
+ },
+  "model-degradation": {
+  "file": "model-degradation.png",
+  "folder": "bai08",
+  "commons_title": "",
+  "page": "https://livephysics.com/infographics/ai-what-is-model-drift/",
+  "artist": "LivePhysics",
+  "license": "CC BY-NC 4.0",
+  "date": "",
+  "description": "Accuracy gauges showing model quality falling from high to lower over time",
+  "bytes": 76954
+ },
+ "mlops": {
+  "file": "mlops.png",
+  "folder": "bai08",
+  "commons_title": "",
+  "page": "https://livephysics.com/infographics/ai-what-is-mlops/",
+  "artist": "LivePhysics",
+  "license": "CC BY-NC 4.0",
+  "date": "",
+  "description": "MLOps pipeline cycle: collect data, clean and prepare, train, test and evaluate, deploy, monitor, then improve and retrain",
+  "bytes": 649684
  }
 }

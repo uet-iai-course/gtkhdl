@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="plugin/highlight/zenburn.css">
   <link rel="stylesheet" href="lecture-style.css">
   <link rel="stylesheet" href="lecture-01.css?v=30">
-  <link rel="stylesheet" href="bai-08.css?v=38">
+  <link rel="stylesheet" href="bai-08.css?v=49">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 
@@ -855,17 +855,25 @@
           <p class="source">Nguồn: <a href="https://developers.google.com/machine-learning/guides/rules-of-ml" target="_blank" rel="noopener">Google, Rules of Machine Learning</a> · <a href="https://docs.cloud.google.com/architecture/guidelines-for-developing-high-quality-ml-solutions" target="_blank" rel="noopener">Google Cloud, guidelines for high-quality ML solutions</a>.</p>
         </section>
 
-        <section>
+        <section class="fit eda-slide">
           <h2>EDA: hãy để dữ liệu trả lời trước khi chọn thuật toán</h2>
-          <p>Trước khi chọn Random Forest, mạng nơ-ron hay một thuật toán khác, người làm dữ liệu nên hỏi chính tập dữ liệu. Random Forest là mô hình gồm nhiều cây quyết định; buổi này chỉ cần biết tên gọi đó.</p>
-          <ul>
-            <li>Các giá trị phân bố như thế nào?</li>
-            <li>Có điểm bất thường nào không?</li>
-            <li>Các biến liên hệ với nhau ra sao?</li>
-            <li>Có nhóm nào khác biệt rõ so với phần còn lại không?</li>
-            <li>Có xu hướng thay đổi theo thời gian không?</li>
-          </ul>
-          <p><span class="keyword">EDA</span> là viết tắt của exploratory data analysis, tức phân tích khám phá dữ liệu. Đây là bước để hiểu dữ liệu trước khi xây mô hình.</p>
+          <p><span class="keyword">EDA</span> (Tiếng Việt: phân tích khám phá dữ liệu) là viết tắt của <span class="keyword">exploratory data analysis</span>. Đây là bước tóm tắt và quan sát một tập dữ liệu bằng số liệu mô tả cùng hình vẽ, nhằm hiểu các đặc điểm chính của dữ liệu trước khi chọn mô hình hay thuật toán.</p>
+          <div class="two-col two-col--wide-left">
+            <figure class="fig">
+              <img src="img/bai08/eda.png" alt="Minh họa EDA: nhìn dữ liệu bằng kính lúp, tóm tắt, vẽ histogram, boxplot, scatter plot rồi đặt câu hỏi">
+              <figcaption class="caption">EDA bắt đầu từ dữ liệu thô: nhìn kỹ, tóm tắt, vẽ hình rồi đặt câu hỏi. LivePhysics, CC BY-NC 4.0.</figcaption>
+            </figure>
+            <div>
+              <ul>
+                <li>Các giá trị phân bố như thế nào?</li>
+                <li>Có điểm bất thường nào không?</li>
+                <li>Các biến liên hệ với nhau ra sao?</li>
+                <li>Có nhóm nào khác biệt rõ so với phần còn lại không?</li>
+                <li>Có xu hướng thay đổi theo thời gian không?</li>
+              </ul>
+            </div>
+          </div>
+          <p class="source">Nguồn: <a href="https://en.wikipedia.org/wiki/Exploratory_data_analysis" target="_blank" rel="noopener">Wikipedia, Exploratory data analysis</a> · Ảnh: <a href="https://livephysics.com/infographics/statistics-exploratory-data-analysis/" target="_blank" rel="noopener">LivePhysics</a>, CC BY-NC 4.0.</p>
         </section>
 
         <section>
@@ -926,13 +934,113 @@
           <div class="warn-box"><span class="box-title">Accuracy bằng 95%</span> Mô hình này vẫn không phát hiện được sinh viên nào đang gặp nguy cơ. Vì vậy, accuracy cao chưa đủ để nói mô hình hữu ích.</div>
         </section>
 
-        <section class="fit">
-          <h2>Khi một lớp chiếm đa số, accuracy dễ gây hiểu nhầm</h2>
+        <section class="fit cm-slide">
+          <h2>Confusion matrix</h2>
+          <p><span class="keyword">Confusion matrix</span> (Tiếng Việt: ma trận nhầm lẫn) là bảng đối chiếu kết quả dự báo của mô hình phân loại với kết quả thật. Mỗi ô đếm một loại kết quả đúng hoặc sai, theo từng lớp.</p>
           <figure class="fig">
-            <img src="img/bai08/confusion-matrix.svg" alt="Ma trận nhầm lẫn của mô hình luôn dự báo hoàn thành" style="max-height:300px">
-            <figcaption class="caption">Ví dụ giảng dạy với 950 sinh viên hoàn thành và 50 sinh viên không hoàn thành. Accuracy cao, nhưng recall của lớp nguy cơ bằng 0.</figcaption>
+              <img src="img/bai08/confusion-matrix.svg?v=2" alt="Ma trận nhầm lẫn của mô hình luôn dự báo hoàn thành">
+            <figcaption class="caption">True negative: dự báo đúng người hoàn thành. False positive: cảnh báo nhầm. False negative: bỏ sót người không hoàn thành. True positive: tìm đúng người không hoàn thành.</figcaption>
           </figure>
-          <p><span class="keyword">Confusion matrix</span> tách kết quả đúng và sai theo từng lớp. <span class="keyword">Precision</span> cho biết trong các cảnh báo, bao nhiêu cảnh báo là đúng. <span class="keyword">Recall</span> cho biết trong các trường hợp thật sự cần hỗ trợ, mô hình tìm ra được bao nhiêu. <span class="keyword">F1-score</span> kết hợp hai chỉ số đó thành một số.</p>
+          <p class="source">Nguồn: <a href="https://developers.google.com/machine-learning/crash-course/classification/thresholding" target="_blank" rel="noopener">Google ML Crash Course, confusion matrix</a> · <a href="https://developers.google.com/machine-learning/glossary/fundamentals" target="_blank" rel="noopener">Google ML Glossary</a>.</p>
+        </section>
+
+        <section class="fit metric-slide">
+          <h2>Các chỉ số đánh giá mô hình phân loại</h2>
+          <p>Từ confusion matrix, người làm dữ liệu tính các chỉ số khác nhau. Mỗi chỉ số trả lời một câu hỏi khác nhau trong giai đoạn Evaluation.</p>
+          <table class="compact-table term-table metric-table">
+            <thead>
+              <tr>
+                <th>Thuật ngữ tiếng Việt</th>
+                <th>Thuật ngữ</th>
+                <th>Định nghĩa</th>
+                <th>Mục tiêu evaluation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Độ chính xác</td>
+                <td><span class="keyword">Accuracy</span></td>
+                <td>Tỷ lệ dự báo đúng trên toàn bộ trường hợp: (TP + TN) / tổng số.</td>
+                <td>Đánh giá mức độ đúng nói chung của mô hình.</td>
+              </tr>
+              <tr>
+                <td>Độ chuẩn xác</td>
+                <td><span class="keyword">Precision</span></td>
+                <td>Trong các trường hợp mô hình cảnh báo, tỷ lệ cảnh báo đúng: TP / (TP + FP).</td>
+                <td>Đánh giá độ tin cậy khi mô hình đưa ra cảnh báo.</td>
+              </tr>
+              <tr>
+                <td>Độ phủ</td>
+                <td><span class="keyword">Recall</span></td>
+                <td>Trong các trường hợp thật sự cần hỗ trợ, tỷ lệ mô hình tìm ra được: TP / (TP + FN).</td>
+                <td>Đánh giá khả năng không bỏ sót các trường hợp cần quan tâm.</td>
+              </tr>
+              <tr>
+                <td>Điểm F1</td>
+                <td><span class="keyword">F1-score</span></td>
+                <td>Trung bình điều hòa của precision và recall: 2 × precision × recall / (precision + recall).</td>
+                <td>Đánh giá sự cân bằng giữa cảnh báo đúng và không bỏ sót.</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="warn-box"><span class="box-title">Trên ví dụ 1.000 sinh viên</span> Accuracy bằng 95% vì mô hình đoán đúng 950 người hoàn thành. Recall của lớp nguy cơ bằng 0 vì mô hình bỏ sót cả 50 sinh viên cần hỗ trợ. Precision không xác định vì mô hình không cảnh báo ai.</div>
+          <p class="source">Nguồn: <a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall" target="_blank" rel="noopener">Google ML Crash Course, accuracy, precision và recall</a>.</p>
+        </section>
+
+        <section class="fit deploy-slide">
+          <h2>Deployment: đưa kết quả vào sử dụng</h2>
+          <p><span class="keyword">Deployment</span> (Tiếng Việt: triển khai) là giai đoạn đưa kết quả của dự án vào sử dụng thực tế. Mô hình chỉ tạo ra giá trị khi người dùng có thể hành động dựa trên kết quả đó.</p>
+          <div class="deploy-goals">
+            <div>
+              <b>Biến kết quả thành hành động</b>
+              <span>Chuyển output của mô hình thành quyết định nghiệp vụ, quy trình tự động, hoặc thông tin dễ dùng cho người cuối.</span>
+            </div>
+            <div>
+              <b>Duy trì giá trị theo thời gian</b>
+              <span>Theo dõi data drift và hiệu năng thực tế, để mô hình vẫn bám sát mục tiêu ban đầu.</span>
+            </div>
+            <div>
+              <b>Bàn giao có kiểm soát</b>
+              <span>Đóng gói tài liệu, quy trình và trách nhiệm vận hành rõ ràng trước khi khép lại chu kỳ dự án.</span>
+            </div>
+          </div>
+          <table class="compact-table deploy-table">
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Nhiệm vụ</th>
+                <th>Chi tiết công việc</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Lập kế hoạch triển khai</td>
+                <td>Chọn hình thức phù hợp, chẳng hạn báo cáo, dashboard, chấm điểm theo lô (batch scoring), API, hoặc tích hợp vào hệ thống lõi như Core Banking hay nền tảng đám mây.</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Xây dựng và tích hợp pipeline</td>
+                <td>Viết mã chấm điểm (scoring), kết nối nguồn dữ liệu, kiểm thử độ trễ và tải, rồi đưa mô hình lên môi trường vận hành thật (production).</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Lập kế hoạch giám sát và bảo trì</td>
+                <td>Thiết lập cảnh báo, ngưỡng suy giảm, lịch huấn luyện lại (retraining), và phương án quay lại phiên bản cũ (rollback).</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Lập báo cáo cuối cùng</td>
+                <td>Tổng kết kết quả đạt được, hạn chế, rủi ro và bài học kinh nghiệm của dự án.</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Rà soát dự án</td>
+                <td>Đánh giá tổng thể những việc làm tốt và những điểm cần cải thiện cho vòng lặp tiếp theo.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="source">Nguồn: <a href="https://public.dhe.ibm.com/software/analytics/spss/documentation/modeler/14.2/en/CRISP-DM.pdf" target="_blank" rel="noopener">Chapman et al., CRISP-DM 1.0, 2000</a>.</p>
         </section>
 
         <section class="fit">
@@ -950,27 +1058,83 @@
           </div>
         </section>
 
-        <section>
-          <h2>Khoa học dữ liệu cần đi cùng kỹ nghệ phần mềm</h2>
-          <p>Một mô hình chạy tốt trên máy tính cá nhân chưa chắc chạy tốt trên hệ thống thật của nhà trường. Khi đưa vào sử dụng, cần quan tâm đến:</p>
-          <ul>
-            <li>Khả năng xử lý nhiều yêu cầu cùng lúc và thời gian phản hồi.</li>
-            <li>Bảo mật dữ liệu và cách cập nhật dữ liệu mới.</li>
-            <li>Ghi nhật ký hệ thống và theo dõi chất lượng theo thời gian.</li>
-            <li>Cách triển khai phiên bản mới và cách quay lại phiên bản cũ khi có sự cố.</li>
-          </ul>
-          <p>Đây là chỗ khoa học dữ liệu gặp kỹ nghệ phần mềm và <span class="keyword">MLOps</span>, tức quy trình đưa mô hình vào vận hành rồi duy trì mô hình đó theo thời gian.</p>
+        <section class="fit mlops-slide">
+          <h2>MLOps</h2>
+          <p><span class="keyword">MLOps</span> (Tiếng Việt: vận hành học máy) là viết tắt của <span class="keyword">Machine Learning Operations</span>. Đây là tập hợp thực hành nhằm đưa mô hình học máy vào vận hành thực tế một cách tin cậy, rồi theo dõi, duy trì và cải thiện mô hình đó theo thời gian.</p>
+          <div class="two-col two-col--wide-left">
+            <figure class="fig">
+              <img src="img/bai08/mlops.png" alt="Vòng đời MLOps: thu thập dữ liệu, làm sạch, huấn luyện, kiểm thử, triển khai, giám sát rồi cải thiện và huấn luyện lại">
+              <figcaption class="caption">MLOps theo dõi cả vòng đời mô hình: từ dữ liệu đến triển khai, giám sát và huấn luyện lại. LivePhysics, CC BY-NC 4.0.</figcaption>
+            </figure>
+            <div>
+              <p>Một mô hình chạy tốt trên máy tính cá nhân chưa chắc chạy tốt trên hệ thống thật của nhà trường. Khi đưa vào sử dụng, cần quan tâm đến:</p>
+              <ul>
+                <li>Khả năng xử lý nhiều yêu cầu cùng lúc và thời gian phản hồi.</li>
+                <li>Bảo mật dữ liệu và cách cập nhật dữ liệu mới.</li>
+                <li>Ghi nhật ký hệ thống và theo dõi chất lượng theo thời gian.</li>
+                <li>Cách triển khai phiên bản mới và cách quay lại phiên bản cũ khi có sự cố.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="source">Nguồn: <a href="https://en.wikipedia.org/wiki/MLOps" target="_blank" rel="noopener">Wikipedia, MLOps</a> · <a href="https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning" target="_blank" rel="noopener">Google Cloud, MLOps</a> · Ảnh: <a href="https://livephysics.com/infographics/ai-what-is-mlops/" target="_blank" rel="noopener">LivePhysics</a>, CC BY-NC 4.0.</p>
         </section>
 
         <section class="fit">
           <h2>Monitoring: mô hình có thể trở nên lỗi thời</h2>
           <p>Một mô hình dự báo kết quả học tập năm 2024 chạy tốt. Đến năm 2026, nhà trường chuyển sang học kết hợp, sinh viên dùng nhiều nền tảng khác nhau, và cách đánh giá cũng thay đổi. Mô hình cũ còn chính xác không?</p>
           <div class="key-box"><span class="box-title">Chưa thể biết</span> Muốn trả lời, cần đánh giá lại mô hình trên dữ liệu mới.</div>
-          <ul>
-            <li><span class="keyword">Data drift</span>: phân bố của dữ liệu đầu vào đã thay đổi so với lúc huấn luyện.</li>
-            <li><span class="keyword">Concept drift</span>: quan hệ giữa dữ liệu đầu vào và kết quả cần dự báo đã thay đổi.</li>
-            <li><span class="keyword">Model degradation</span>: chất lượng dự báo của mô hình giảm dần theo thời gian.</li>
-          </ul>
+          <p>Khi theo dõi mô hình theo thời gian, cần phân biệt ba hiện tượng sau: <span class="keyword">data drift</span>, <span class="keyword">concept drift</span> và <span class="keyword">model degradation</span>.</p>
+        </section>
+
+        <section class="fit drift-slide">
+          <h2>Data drift</h2>
+          <p><span class="keyword">Data drift</span> (Tiếng Việt: lệch phân bố dữ liệu đầu vào) là hiện tượng phân bố của dữ liệu đầu vào đã thay đổi so với lúc huấn luyện. Mô hình vẫn nhận các biến quen thuộc, nhưng các giá trị mới không còn giống tập dữ liệu mà mô hình đã học.</p>
+          <div class="two-col two-col--wide-left">
+            <figure class="fig">
+              <img src="img/bai08/data-drift.png" alt="Hai biểu đồ scatter: phân bố gốc và phân bố sau khi dữ liệu đầu vào dịch chuyển">
+              <figcaption class="caption">Bên trái là phân bố lúc huấn luyện. Bên phải, các cụm điểm đã dịch chuyển. Hovakimyan và Bravo, 2024.</figcaption>
+            </figure>
+            <div>
+              <p>Khi data drift xảy ra, mô hình đang gặp những tình huống khác với dữ liệu đã học. Dự báo dễ kém tin cậy hơn ở những vùng dữ liệu mà mô hình ít được thấy.</p>
+              <p><strong>Ví dụ:</strong> năm 2024, phần lớn sinh viên học trên máy tính và đăng nhập LMS vào buổi tối. Năm 2026, nhiều bạn học trên điện thoại và ứng dụng khác, nên phân bố số lần đăng nhập, thời lượng phiên học và thiết bị truy cập đã khác lúc huấn luyện.</p>
+            </div>
+          </div>
+          <div class="key-box"><span class="box-title">Ghi nhớ</span> Muốn phát hiện data drift, hãy so phân bố dữ liệu mới với phân bố dữ liệu lúc huấn luyện. Việc so sánh này có thể làm được ngay cả khi chưa có nhãn kết quả.</div>
+          <p class="source">Nguồn: <a href="https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring" target="_blank" rel="noopener">Google ML Crash Course</a> · Ảnh: <a href="https://doi.org/10.3390/info15120786" target="_blank" rel="noopener">Hovakimyan và Bravo, 2024</a>, CC BY 4.0.</p>
+        </section>
+
+        <section class="fit drift-slide">
+          <h2>Concept drift</h2>
+          <p><span class="keyword">Concept drift</span> (Tiếng Việt: trôi khái niệm) là hiện tượng quan hệ giữa dữ liệu đầu vào và kết quả cần dự báo đã thay đổi. Cùng một tín hiệu đầu vào, ý nghĩa đối với kết quả cần dự báo có thể đã khác so với lúc huấn luyện.</p>
+          <div class="two-col two-col--wide-left">
+            <figure class="fig">
+              <img src="img/bai08/concept-drift.png" alt="Hai biểu đồ scatter: ranh giới gốc và ranh giới sau khi quan hệ giữa đầu vào và nhãn thay đổi">
+              <figcaption class="caption">Bên trái, đường chéo tách hai nhóm. Bên phải, ranh giới đã đổi thành đường ngang. Hovakimyan và Bravo, 2024.</figcaption>
+            </figure>
+            <div>
+              <p>Với concept drift, thay đổi nằm ở ý nghĩa của dữ liệu. Đầu vào vẫn có thể quen thuộc, trong khi quy luật nối đầu vào với kết quả cần dự báo đã khác.</p>
+              <p><strong>Ví dụ:</strong> mô hình dự báo điểm cuối kỳ từ số giờ học trực tuyến và điểm chuyên cần. Khi nhà trường đổi cách đánh giá, cùng một mức chuyên cần không còn dẫn tới cùng kết quả như trước.</p>
+            </div>
+          </div>
+          <div class="warn-box"><span class="box-title">Ghi nhớ</span> Cần kiểm tra quan hệ giữa đầu vào và kết quả thật trên dữ liệu mới. Muốn phát hiện concept drift, thường phải đối chiếu dự báo với kết quả thật.</div>
+          <p class="source">Nguồn: <a href="https://en.wikipedia.org/wiki/Concept_drift" target="_blank" rel="noopener">Wikipedia, Concept drift</a> · Ảnh: <a href="https://doi.org/10.3390/info15120786" target="_blank" rel="noopener">Hovakimyan và Bravo, 2024</a>, CC BY 4.0.</p>
+        </section>
+
+        <section class="fit drift-slide">
+          <h2>Model degradation</h2>
+          <p><span class="keyword">Model degradation</span> (Tiếng Việt: suy giảm chất lượng mô hình) là hiện tượng chất lượng dự báo của mô hình giảm dần theo thời gian. Accuracy, recall hoặc các chỉ số khác trên dữ liệu mới thấp hơn so với lúc mô hình mới được đưa vào sử dụng.</p>
+          <div class="two-col">
+            <figure class="fig">
+              <img src="img/bai08/model-degradation.png" alt="Đồng hồ đo accuracy: từ mức cao chuyển sang mức thấp theo thời gian">
+              <figcaption class="caption">Accuracy giảm từ mức cao xuống mức thấp khi mô hình không được cập nhật. LivePhysics.</figcaption>
+            </figure>
+            <div>
+              <p>Suy giảm chất lượng là hệ quả mà người dùng nhìn thấy. Nguyên nhân có thể là data drift, concept drift, dữ liệu vận hành bị lỗi, hoặc mô hình đã quá cũ so với bối cảnh mới.</p>
+              <p><strong>Ví dụ:</strong> mô hình cảnh báo sinh viên có nguy cơ năm 2024 đạt recall khoảng 0,82. Đến năm 2026, trên dữ liệu mới, recall giảm còn khoảng 0,61. Chất lượng dự báo đã suy giảm, dù mã nguồn mô hình không đổi.</p>
+            </div>
+          </div>
+          <div class="key-box"><span class="box-title">Ghi nhớ</span> Cần theo dõi chất lượng mô hình theo thời gian. Khi chất lượng giảm, hãy tìm nguyên nhân, rồi đánh giá lại hoặc huấn luyện lại mô hình trên dữ liệu mới.</div>
+          <p class="source">Nguồn: <a href="https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring" target="_blank" rel="noopener">Google ML Crash Course</a> · Ảnh: <a href="https://livephysics.com/infographics/ai-what-is-model-drift/" target="_blank" rel="noopener">LivePhysics</a>, CC BY-NC 4.0.</p>
         </section>
 
         <section>
@@ -998,18 +1162,6 @@
             <figcaption class="caption">Theo tư duy vòng đời, quyết định hôm nay sẽ tạo ra dấu vết để lần phân tích sau kiểm tra lại.</figcaption>
           </figure>
           <p class="source">Tham khảo thêm: <a href="https://www.thoughtworks.com/insights/articles/intelligent-enterprise-series-cd4ml" target="_blank" rel="noopener">Thoughtworks, Continuous Delivery for Machine Learning</a>.</p>
-        </section>
-
-        <section>
-          <h2>Dự báo được rủi ro chưa chứng minh được biện pháp hỗ trợ có hiệu quả</h2>
-          <p>Nếu mô hình dự báo sinh viên A có nguy cơ trượt môn, điều đó chưa chứng minh rằng một biện pháp hỗ trợ cụ thể sẽ giúp sinh viên A cải thiện.</p>
-          <ul>
-            <li>Cần thử một chương trình hỗ trợ trên một nhóm sinh viên.</li>
-            <li>Cần so sánh với một nhóm phù hợp không nhận chương trình đó.</li>
-            <li>Cần đo sự thay đổi của kết quả học tập.</li>
-            <li>Cần kiểm soát các yếu tố gây nhiễu có thể làm lệch kết luận.</li>
-          </ul>
-          <p>Đây là chỗ khoa học dữ liệu gặp thiết kế thí nghiệm, <span class="keyword">A/B testing</span> và suy luận nhân quả.</p>
         </section>
 
         <section>
@@ -1144,6 +1296,16 @@
             <li>ITU (2025), <a href="https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-traffic/" target="_blank" rel="noopener">Facts and Figures: Internet traffic</a>.</li>
             <li>YouTube, <a href="https://blog.youtube/press/" target="_blank" rel="noopener">YouTube for Press</a>.</li>
             <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Garbage_in,_garbage_out" target="_blank" rel="noopener">Garbage in, garbage out</a>.</li>
+            <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Exploratory_data_analysis" target="_blank" rel="noopener">Exploratory data analysis</a>.</li>
+            <li>LivePhysics, <a href="https://livephysics.com/infographics/statistics-exploratory-data-analysis/" target="_blank" rel="noopener">Statistics, Exploratory Data Analysis</a>, CC BY-NC 4.0.</li>
+            <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Concept_drift" target="_blank" rel="noopener">Concept drift</a>.</li>
+            <li>Hovakimyan và Bravo (2024), <a href="https://doi.org/10.3390/info15120786" target="_blank" rel="noopener"><em>Evolving Strategies in Machine Learning: A Systematic Review of Concept Drift Detection</em></a>, Information, CC BY 4.0.</li>
+            <li>LivePhysics, <a href="https://livephysics.com/infographics/ai-what-is-model-drift/" target="_blank" rel="noopener">What Is Model Drift</a>, CC BY-NC 4.0.</li>
+            <li>Google, <a href="https://developers.google.com/machine-learning/crash-course/classification/thresholding" target="_blank" rel="noopener">Thresholds and the confusion matrix</a>.</li>
+            <li>Google, <a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall" target="_blank" rel="noopener">Classification: Accuracy, recall, precision, and related metrics</a>.</li>
+            <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/MLOps" target="_blank" rel="noopener">MLOps</a>.</li>
+            <li>Google Cloud, <a href="https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning" target="_blank" rel="noopener">MLOps: Continuous delivery and automation pipelines in machine learning</a>.</li>
+            <li>LivePhysics, <a href="https://livephysics.com/infographics/ai-what-is-mlops/" target="_blank" rel="noopener">What Is MLOps</a>, CC BY-NC 4.0.</li>
           </ul>
         </section>
       </section>
